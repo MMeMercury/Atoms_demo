@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Atoms — AI 驱动的应用生成工作台" />
+  <title>Atoms — AI App Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/auth.css" />
+  <link rel="stylesheet" href="/assets/auth-otp.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">A</span><span>atoms</span><button class="icon-button collapse" aria-label="收起侧栏">‹</button></div>
+      <button class="new-project" id="newProject"><span>＋</span> 新建应用 <kbd>⌘ K</kbd></button>
+      <nav>
+        <p class="eyebrow">工作区</p>
+        <button class="nav-item active"><span>◫</span> 所有项目 <b>3</b></button>
+        <button class="nav-item"><span>☆</span> 收藏</button>
+        <p class="eyebrow project-label">最近项目</p>
+        <button class="project-item active" data-prompt="设计一个 SaaS 数据分析仪表盘，包含收入、用户趋势和转化漏斗">
+          <span class="project-icon violet">◈</span><span><strong>SaaS Analytics</strong><small>刚刚编辑</small></span><i>•••</i>
+        </button>
+        <button class="project-item" data-prompt="创建一个极简风格的任务管理看板，包含三个状态列">
+          <span class="project-icon amber">✓</span><span><strong>Task Flow</strong><small>昨天</small></span><i>•••</i>
+        </button>
+        <button class="project-item" data-prompt="制作一个旅行目的地落地页，展示热门城市和探索按钮">
+          <span class="project-icon cyan">✦</span><span><strong>Wander</strong><small>3 天前</small></span><i>•••</i>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="usage"><span>本月用量 <strong>68%</strong></span><div><i></i></div></div>
+        <button class="profile" id="profileButton"><span class="avatar" id="profileAvatar">?</span><span><strong id="profileName">未登录</strong><small id="profileEmail">登录后云端保存</small></span><i>⌄</i></button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="status-dot"></span><strong id="projectTitle">SaaS Analytics</strong><span>/</span><span>main</span></div>
+        <div class="top-actions"><span class="saved" id="saveStatus">✓ 已保存</span><button class="secondary" id="shareButton">↗ 分享</button><button class="deploy" id="deployButton">部署 <span>⌄</span></button></div>
+      </header>
+
+      <section class="builder">
+        <section class="agent-panel">
+          <div class="panel-heading"><div><span class="agent-glyph">✣</span><span><strong>Atoms Agent</strong><small><i></i> 准备就绪</small></span></div><button class="icon-button" id="clearChat" aria-label="清空对话">↻</button></div>
+          <div class="messages" id="messages">
+            <div class="message agent-message">
+              <div class="agent-avatar">✣</div>
+              <div class="bubble"><p class="message-label">ATOMS AGENT</p><h2>把想法变成产品。</h2><p>描述你想创建的应用。我会规划结构、编写代码，并在右侧生成可交互的实时预览。</p><div class="suggestion-grid">
+                <button class="suggestion" data-prompt="设计一个 SaaS 数据分析仪表盘，包含收入、用户趋势和转化漏斗"><span class="violet-icon">◫</span><span><strong>数据仪表盘</strong><small>指标、图表与洞察</small></span></button>
+                <button class="suggestion" data-prompt="创建一个极简风格的任务管理看板，包含待办、进行中、已完成三列"><span class="amber-icon">✓</span><span><strong>任务管理器</strong><small>看板与进度跟踪</small></span></button>
+                <button class="suggestion" data-prompt="制作一个精品咖啡品牌落地页，包含产品、故事和订阅区域"><span class="cyan-icon">✦</span><span><strong>品牌落地页</strong><small>故事、产品与转化</small></span></button>
+              </div></div>
+            </div>
+          </div>
+          <div class="composer-wrap">
+            <div class="composer"><textarea id="promptInput" rows="3" placeholder="描述你想创建的应用…"></textarea><div class="composer-actions"><div><button class="tool-button" title="添加附件">＋</button><button class="model-select">✣ Atoms 1.0 <span>⌄</span></button></div><button class="send-button" id="sendPrompt" aria-label="发送需求">↑</button></div></div>
+            <p class="hint"><kbd>Enter</kbd> 发送 · <kbd>Shift Enter</kbd> 换行</p>
+          </div>
+        </section>
+
+        <section class="canvas-panel">
+          <div class="canvas-toolbar">
+            <div class="view-tabs"><button class="view-tab active" data-view="preview">◉ Preview</button><button class="view-tab" data-view="code">⌘ Code</button></div>
+            <div class="viewport-tools"><button class="device active" data-width="100%" title="桌面">▱</button><button class="device" data-width="768px" title="平板">▯</button><button class="device" data-width="390px" title="手机">▯</button><span></span><button id="refreshPreview" title="刷新预览">↻</button><button id="openPreview" title="新窗口打开">↗</button></div>
+          </div>
+          <div class="preview-stage" id="previewStage"><div class="browser-frame" id="browserFrame"><div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address"><span>⌕</span><span>atoms.local/preview</span></div><span>•••</span></div><iframe id="previewFrame" title="应用预览" sandbox="allow-scripts allow-forms allow-modals"></iframe></div></div>
+          <div class="code-stage hidden" id="codeStage"><div class="code-head"><span>index.html</span><span>HTML · CSS · JS</span></div><textarea id="codeEditor" spellcheck="false" aria-label="应用代码编辑器"></textarea><div class="code-footer"><span id="lineCount">1 行</span><button id="applyCode">应用并刷新预览</button></div></div>
+          <div class="generation-status" id="generationStatus"><span class="pulse"></span><span><strong>应用已就绪</strong><small>可在 Code 中编辑并立即预览</small></span><button id="regenerate">↻ 重新生成</button></div>
+        </section>
+      </section>
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">A</span><span>atoms</span></div>
+      <p class="auth-kicker">AI APP BUILDER</p>
+      <h1 id="authTitle">邮箱登录或注册</h1>
+      <p class="auth-copy" id="authCopy">无需密码。验证邮箱后，已有账户直接登录，新用户自动注册。</p>
+      <form id="authForm">
+        <label>邮箱<input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <div class="code-row hidden" id="codeRow"><label>6 位验证码<input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><button type="button" id="resendCode" disabled>重新发送 <span id="countdown"></span></button></div>
+        <div class="dev-code hidden" id="devCode"></div>
+        <p class="auth-error" id="authError"></p>
+        <button class="auth-submit" id="authSubmit" type="submit">获取邮箱验证码</button>
+      </form>
+      <p class="auth-note">验证码 10 分钟内有效且只能使用一次，登录状态由 JWT 保护。</p>
+    </div>
+  </div>
+  <div class="account-menu" id="accountMenu"><span id="accountIdentity"></span><button id="logoutButton">退出登录</button></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
