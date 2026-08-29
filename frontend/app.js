@@ -52,14 +52,28 @@ function listItems(items,empty='暂无'){
 }
 function factExtractionVisual(extraction){
   const facts=Array.isArray(extraction.validated_facts)?extraction.validated_facts:(Array.isArray(extraction.explicit_facts)?extraction.explicit_facts:[]);
+  const signals=Array.isArray(extraction.signals)?extraction.signals:[];
+  const claims=Array.isArray(extraction.semantic_claims)?extraction.semantic_claims:[];
+  const unmapped=Array.isArray(extraction.unmapped_facts)?extraction.unmapped_facts:[];
+  const assumptions=Array.isArray(extraction.candidate_assumptions)?extraction.candidate_assumptions:[];
+  const relations=Array.isArray(extraction.relations)?extraction.relations:[];
   const ambiguities=Array.isArray(extraction.ambiguities)?extraction.ambiguities:[];
   const corrections=Array.isArray(extraction.corrections)?extraction.corrections:[];
+  const references=Array.isArray(extraction.resolved_references)?extraction.resolved_references:[];
+  const unresolvedReferences=Array.isArray(extraction.unresolved_references)?extraction.unresolved_references:[];
   const missing=Array.isArray(extraction.missing_fields)?extraction.missing_fields:[];
   const trace=Array.isArray(extraction.analysis_trace)?extraction.analysis_trace:[];
   const validation=extraction.validation||{};
   return `<div class="parser-result">
-    <div class="parser-validation"><div><strong>程序校验${validation.passed?'通过':'失败'}</strong><small>${escapeHtml(validation.validator||'deterministic-v1')} · ${Number(validation.fact_count||0)} 条事实</small></div><b class="${validation.passed?'passed':'failed'}">${validation.passed?'VALIDATED':'REJECTED'}</b></div>
+    <div class="parser-validation"><div><strong>程序校验${validation.passed?'通过':'失败'}</strong><small>${escapeHtml(validation.validator||'deterministic-v1')} · ${Number(validation.claim_count||claims.length)} 个 Claims · ${Number(validation.fact_count||0)} 条映射事实</small></div><b class="${validation.passed?'passed':'failed'}">${validation.passed?'VALIDATED':'REJECTED'}</b></div>
+    <section class="parser-section"><header><strong>Requirement Signals</strong><b>${signals.length}</b></header><div class="signal-cloud">${signals.length?signals.map(x=>`<span>${escapeHtml(x.type||'UNKNOWN')}</span>`).join(''):'<p class="parser-empty">未识别到需求信号</p>'}</div></section>
+    <section class="parser-section"><header><strong>Atomic Semantic Claims</strong><b>${claims.length}</b></header><div class="parser-facts">${claims.length?claims.map(x=>`<article><em>${escapeHtml(x.signal_type||'UNKNOWN')}</em><h4>${escapeHtml(x.claim)}</h4><p>原文证据：${escapeHtml(x.evidence)}</p><small>${escapeHtml(x.status||'explicit')} · 置信度 ${Math.round(Number(x.confidence||0)*100)}%</small></article>`).join(''):'<p class="parser-empty">没有形成有效 Claim</p>'}</div></section>
     <section class="parser-section"><header><strong>原子事实与原文证据</strong><b>${facts.length}</b></header><div class="parser-facts">${facts.length?facts.map(x=>`<article><em>${escapeHtml(x.field)}</em><h4>${escapeHtml(x.value)}</h4><p>原文证据：${escapeHtml(x.evidence)}</p><small>${escapeHtml(x.status||'explicit')} · 置信度 ${Math.round(Number(x.confidence||0)*100)}% · [${Number(x.evidence_start||0)}, ${Number(x.evidence_end||0)})</small></article>`).join(''):'<p class="parser-empty">本轮没有提取到可验证事实</p>'}</div></section>
+    ${unmapped.length?`<section class="parser-section unmapped"><header><div><strong>Unmapped Facts</strong><small>信息被完整保留，没有强塞进错误字段</small></div><b>${unmapped.length}</b></header><div class="parser-facts">${unmapped.map(x=>`<article><em>${escapeHtml(x.signal_type||'UNKNOWN')}</em><h4>${escapeHtml(x.claim)}</h4><p>原文证据：${escapeHtml(x.evidence||'')}</p></article>`).join('')}</div></section>`:''}
+    ${assumptions.length?`<section class="parser-section candidate-assumptions"><header><div><strong>Candidate Assumptions</strong><small>推断不会进入 confirmedFacts</small></div><b>${assumptions.length}</b></header>${listItems(assumptions.map(x=>x.claim),'暂无候选假设')}</section>`:''}
+    ${relations.length?`<section class="parser-section relations"><header><strong>Lightweight Relations</strong><b>${relations.length}</b></header>${listItems(relations.map(x=>`${x.subject} → ${x.relation} → ${x.object}`))}</section>`:''}
+    ${references.length?`<section class="parser-section reference-resolution"><header><div><strong>外部产品引用消歧</strong><small>只确认名称指代，不自动补充为用户需求</small></div><b>${references.length}</b></header><div class="parser-facts">${references.map(x=>`<article><em>VERIFIED REFERENCE</em><h4>${escapeHtml(x.canonical_name||x.mention)}</h4><p>${escapeHtml(x.category||'')}</p><small>${escapeHtml(x.summary||'')}</small><p><a href="${escapeHtml(x.source_url||'#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.source_label||'查看可信来源')}</a></p></article>`).join('')}</div></section>`:''}
+    ${unresolvedReferences.length?`<section class="parser-section unresolved-reference"><header><div><strong>引用尚未核验</strong><small>搜索失败时不会猜测产品含义</small></div><b>${unresolvedReferences.length}</b></header>${unresolvedReferences.map(x=>`<p><strong>${escapeHtml(x.mention||'未知引用')}</strong><small>${escapeHtml(x.reason||'缺少官方来源')}</small></p>`).join('')}</section>`:''}
     <section class="parser-section parser-trace"><header><div><strong>可验证的解析轨迹</strong><small>展示证据与判断结果，不包含模型内部隐藏推理</small></div><b>${trace.length}</b></header><div class="trace-list">${trace.map((step,index)=>`<article><i>${String(index+1).padStart(2,'0')}</i><div><em>${escapeHtml(step.stage)}</em><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.description)}</p>${Array.isArray(step.evidence)&&step.evidence.length?`<small>依据：${step.evidence.map(escapeHtml).join('；')}</small>`:''}</div></article>`).join('')}</div></section>
     <div class="parser-grid"><section class="parser-section ambiguity"><header><strong>不完整或有歧义</strong><b>${ambiguities.length}</b></header>${ambiguities.length?ambiguities.map(x=>`<p><span>${escapeHtml(x.expression)}</span>${escapeHtml(x.reason)}</p>`).join(''):'<p class="parser-empty">未发现明确歧义表达</p>'}</section><section class="parser-section missing"><header><strong>尚未提供的字段</strong><b>${missing.length}</b></header>${listItems(missing,'当前关键字段已提供')}</section></div>
     ${corrections.length?`<section class="parser-section corrections"><header><strong>检测到用户修正</strong><b>${corrections.length}</b></header>${corrections.map(x=>`<p><del>${escapeHtml(x.previous_value)}</del><span>→</span><ins>${escapeHtml(x.new_value)}</ins><small>${escapeHtml(x.evidence)}</small></p>`).join('')}</section>`:''}
@@ -89,7 +103,7 @@ function requirementStateVisual(state){
     </div>
     ${conflicts.length?`<section class="conflict-panel"><strong>发现信息冲突</strong>${conflicts.map(x=>`<p>${escapeHtml(x.description)}<small>影响：${escapeHtml(x.impact)}</small></p>`).join('')}</section>`:''}
     ${changes.length?`<section class="change-panel"><strong>本轮发生的变化</strong>${changes.map(x=>`<p>${escapeHtml(x.change)}<small>原因：${escapeHtml(x.reason)}</small></p>`).join('')}</section>`:''}
-    ${questions.length?`<section class="question-panel"><header><span>本轮只确认最关键的 ${questions.length} 个产品分歧</span><b>待确认</b></header>${questions.map((x,i)=>`<article><i>${i+1}</i><div><em>${escapeHtml(x.category)}</em><h4>${escapeHtml(x.question)}</h4><p>${escapeHtml(x.why_it_matters)}</p>${Array.isArray(x.options)&&x.options.length?`<div class="question-options">${x.options.map(option=>`<button class="question-option" data-question="${i+1}" data-value="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join('')}</div>`:''}</div></article>`).join('')}</section>`:''}
+    ${questions.length?`<section class="question-panel"><header><span>Grilling Frontier · 只询问前置决策已确定的问题</span><b>${questions.length} 项待确认</b></header>${questions.map((x,i)=>`<article><i>${escapeHtml(x.id||`Q${i+1}`)}</i><div><em>❓ ${escapeHtml(x.title||x.category)}</em><h4>${escapeHtml(x.question)}</h4><p>${escapeHtml(x.why_it_matters)}</p>${x.recommendation?`<p class="question-recommendation">➡️ ${escapeHtml(x.recommendation)}</p>`:''}${Array.isArray(x.options)&&x.options.length?`<div class="question-options">${x.options.map(option=>`<button class="question-option" data-question="${escapeHtml(x.id||`Q${i+1}`)}" data-prefix="${escapeHtml(x.answer_prefix||'')}" data-value="${escapeHtml(option)}">${escapeHtml(option)}</button>`).join('')}</div>`:''}</div></article>`).join('')}</section>`:''}
   </div>`;
 }
 
@@ -244,7 +258,8 @@ async function generate(prompt){
   const process=$('.process');const steps=[...process.querySelectorAll('.step')];const artifacts=process.querySelector('.artifacts');
   try{
     $('#generationStatus strong').textContent='Fact Parser 运行中';$('#generationStatus small').textContent='只抽取事实、歧义、缺失字段和用户修正';
-    const parsed=await api('/api/generation/extract',{method:'POST',body:JSON.stringify({prompt:userText,previous_extraction:requirementState.fact_extraction||{}})});
+    const previousExtraction={...(requirementState.fact_extraction||{}),active_questions:Array.isArray(requirementState.questions)?requirementState.questions:[]};
+    const parsed=await api('/api/generation/extract',{method:'POST',body:JSON.stringify({prompt:userText,previous_extraction:previousExtraction})});
     if(!parsed.validation?.passed)throw new Error('事实提取结果未通过程序校验');
     steps[0].classList.remove('running');steps[0].querySelector('.check').textContent='✓';steps[0].querySelector('.step-detail').textContent='完成';
     artifacts.insertAdjacentHTML('beforeend',`<section class="visual-artifact parser-artifact"><header><div><i>1</i><span><strong>Fact Parser · 事实抽取结果</strong><small>不生成模块、不补充痛点、不提出假设</small></span></div><b>已校验</b></header>${factExtractionVisual(parsed.extraction)}</section>`);
@@ -258,7 +273,7 @@ async function generate(prompt){
     steps[1].classList.remove('running');steps[1].querySelector('.check').textContent='✓';steps[1].querySelector('.step-detail').textContent='完成';
     artifacts.insertAdjacentHTML('beforeend',`<section class="visual-artifact"><header><div><i>2</i><span><strong>${isReady?'Product Brief · Minimum Sufficient Scope':'Product Proposal · V0.1 候选方案'}</strong><small>${isReady?'六个部分确认第一版做什么，不提前展开完整 PRD 和技术设计':'只基于已校验事实提出模块、建议和关键分歧'}</small></span></div><b>${isReady?'PROTOTYPE READY':`第 ${requirementRound} 轮`}</b></header>${isReady?productBriefVisual(requirementState.product_brief||{}):requirementStateVisual(requirementState)}</section>`);
     artifacts.querySelectorAll('.question-option').forEach(button=>button.onclick=()=>{
-      const prefix=`问题 ${button.dataset.question}：`;
+      const prefix=button.dataset.prefix||`问题 ${button.dataset.question}：`;
       const textarea=$('#promptInput');const current=textarea.value.trim();
       textarea.value=current?`${current}\n${prefix}${button.dataset.value}`:`${prefix}${button.dataset.value}`;
       textarea.focus();toast('已加入回答，可继续选择或补充原因');
@@ -266,9 +281,9 @@ async function generate(prompt){
     const questions=Array.isArray(analyzed.questions)?analyzed.questions:[];
     const decision=document.createElement('section');decision.className='decision-card';
     if(!isReady&&questions.length){
-      decision.innerHTML=`<div class="approval-icon">?</div><div><strong>请确认上面的 ${questions.length} 个产品分歧</strong><p>可以点击候选答案后补充原因，也可以直接修改、删除或替换 V0.1 模块。下一轮会保留已明确内容并收敛产品范围。</p><div class="approval-actions"><button class="answer-questions">回答关键分歧</button><button class="draft-with-assumptions">接受当前候选方案，生成技术方案</button></div><small class="decision-note">直接继续表示接受当前 AI 建议作为 V0.1 范围；系统仍会保留来源标签，不会把建议伪装成用户原话。</small></div>`;
+      decision.innerHTML=`<div class="approval-icon">?</div><div><strong>请确认当前决策前沿的 ${questions.length} 个问题</strong><p>系统会查询可验证的产品事实；产品取舍仍由你决定。回答后会重新计算决策树，只展示刚刚解锁的下一层问题。</p><div class="approval-actions"><button class="answer-questions">回答当前问题</button><button class="draft-with-assumptions">接受当前候选方案，生成技术方案</button></div><small class="decision-note">在决策前沿清空并获得你的明确确认前，系统不会生成代码。</small></div>`;
       decision.querySelector('.answer-questions').onclick=()=>{
-        $('#promptInput').placeholder='按顺序回答即可，例如：1. 门店运营人员；2. 每周节省 3 小时；3. 需要前端、后端和 SQLite…';$('#promptInput').focus();toast('回答后发送，我会更新需求状态');
+        $('#promptInput').placeholder='回答当前问题即可，例如：Q1：独立开发者和创业者，也可以补充选择原因…';$('#promptInput').focus();toast('回答后发送，我会更新决策树');
       };
       decision.querySelector('.draft-with-assumptions').remove();
     }else{

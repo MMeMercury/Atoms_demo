@@ -8,6 +8,9 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.config.settings import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL
+from backend.app.agents.reference_resolver import ambiguity_matches_resolved_reference, find_product_reference_mentions
+from backend.app.agents.requirement_understanding import SIGNAL_TO_ONTOLOGY, extract_semantic_structure
+from backend.app.agents.research_resolver import resolve_references_with_research
 
 
 OntologyField = Literal[
@@ -55,12 +58,14 @@ class ValidatedFact(BaseModel):
     evidence_end: int = Field(ge=1)
     status: FactStatus
     confidence: float = Field(ge=0, le=1)
+    source_claim_ids: list[str] = Field(default_factory=list)
 
 
 class Ambiguity(BaseModel):
     model_config = ConfigDict(extra="forbid")
     expression: str
     reason: str
+    branches: list[str] = Field(default_factory=list)
 
 
 class Correction(BaseModel):
@@ -74,7 +79,7 @@ class Correction(BaseModel):
 class ParserTraceStep(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
-    stage: Literal["decomposition", "ontology_mapping", "inference_guard", "missing_analysis", "validation"]
+    stage: Literal["signal_extraction", "decomposition", "reference_resolution", "ontology_mapping", "inference_guard", "missing_analysis", "validation"]
     title: str
     description: str
     fact_ids: list[str]
@@ -85,9 +90,18 @@ class FactExtractionSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
     source_text: str
     validated_facts: list[ValidatedFact]
+    confirmed_facts: list[ValidatedFact] = Field(default_factory=list)
+    signals: list[dict[str, Any]] = Field(default_factory=list)
+    semantic_claims: list[dict[str, Any]] = Field(default_factory=list)
+    unmapped_facts: list[dict[str, Any]] = Field(default_factory=list)
+    candidate_assumptions: list[dict[str, Any]] = Field(default_factory=list)
+    relations: list[dict[str, str]] = Field(default_factory=list)
     ambiguities: list[Ambiguity]
     missing_fields: list[str]
     corrections: list[Correction]
+    resolved_references: list[dict[str, Any]]
+    unresolved_references: list[dict[str, Any]] = Field(default_factory=list)
+    research_attempts: list[dict[str, Any]] = Field(default_factory=list)
     rejected_inferences: list[dict[str, str]]
     analysis_trace: list[ParserTraceStep]
     validation: dict[str, Any]
@@ -128,7 +142,63 @@ Corrections are only for explicit changes such as 改为、不是…而是…、
 
 Return only JSON with: source_text, validated_facts, ambiguities, missing_fields, corrections, rejected_inferences.
 Each validated_fact contains id, field, value, evidence, evidence_start, evidence_end, status (explicit or normalized_explicit), confidence.
-Fact Parser never outputs assumed facts or product suggestions."""
+Fact Parser never outputs assumed facts or product suggestions.
+
+Parse meaning before mapping ontology. First return requirement signals and
+atomic semantic claims. Supported signals: PRODUCT_IDEA, USER_PROBLEM,
+USER_GROUP, GOAL, FEATURE, WORKFLOW, BUSINESS_RULE, CONSTRAINT,
+REFERENCE_PRODUCT, PREFERENCE, CORRECTION, REJECTION, EXAMPLE, UNKNOWN.
+Every semantic_claim contains id, claim, evidence, evidence_start, evidence_end,
+signal_type, status and confidence. Preserve information that does not fit the
+ontology; never force PREFERENCE, EXAMPLE or UNKNOWN into an unrelated field.
+Return only JSON with: source_text, signals, semantic_claims, relations,
+corrections, rejected_inferences. Ontology mapping is performed and validated by
+a separate deterministic program after your response."""
+
+PARSER_SYSTEM_PROMPT += """
+
+The input payload may contain resolved_references produced by a separate verified reference resolver.
+Do not report a resolved product name as an ambiguity. External reference summaries are context for disambiguation only: never copy capabilities from them into validated_facts unless the user explicitly requested those capabilities in current_text.
+"""
+
+
+def _response_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, dict):
+        if isinstance(content.get("text"), str):
+            return content["text"]
+        return json.dumps(content, ensure_ascii=False)
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict) and isinstance(item.get("text"), str):
+                parts.append(item["text"])
+        return "\n".join(parts)
+    return str(content or "")
+
+
+def _extract_json_object(content: Any) -> dict[str, Any]:
+    raw = _response_text(content).strip()
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE)
+    if not raw:
+        raise ValueError("事实提取器返回了空响应")
+
+    decoder = json.JSONDecoder()
+    candidates = [raw]
+    candidates.extend(raw[index:] for index, char in enumerate(raw) if char == "{")
+    last_error: Exception | None = None
+    for candidate in candidates:
+        try:
+            value, _ = decoder.raw_decode(candidate.lstrip())
+        except (json.JSONDecodeError, TypeError) as exc:
+            last_error = exc
+            continue
+        if isinstance(value, dict):
+            return value
+    raise ValueError("事实提取器未返回有效 JSON 对象") from last_error
 
 
 def _invoke_parser(payload: dict[str, Any]) -> dict[str, Any]:
@@ -144,14 +214,7 @@ def _invoke_parser(payload: dict[str, Any]) -> dict[str, Any]:
         SystemMessage(content=PARSER_SYSTEM_PROMPT),
         HumanMessage(content=json.dumps(payload, ensure_ascii=False)),
     ])
-    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", str(response.content).strip(), flags=re.IGNORECASE)
-    start, end = raw.find("{"), raw.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("事实提取器未返回 JSON")
-    value = json.loads(raw[start : end + 1])
-    if not isinstance(value, dict):
-        raise ValueError("事实提取器返回格式错误")
-    return value
+    return _extract_json_object(response.content)
 
 
 def _fact(
@@ -188,7 +251,7 @@ def _append(facts: list[dict[str, Any]], item: dict[str, Any] | None) -> None:
 
 def _extract_product_and_embedded_user(source: str, facts: list[dict[str, Any]]) -> None:
     action_product = re.search(
-        r"(?:做|创建|设计|开发|搭建)(?:一个|一款)?可以(?P<actions>(?:添加|创建|完成|删除|编辑|查看|记录)(?:[、，和与](?:添加|创建|完成|删除|编辑|查看|记录))*)(?P<object>[^，。；]{2,12}?)的(?P<kind>管理应用|管理系统|工具|平台|应用)",
+        r"(?:(?:我想|我要|我希望)?(?:做|创建|设计|开发|搭建|构建|生成))(?:一个|一款)?可以(?P<actions>(?:添加|创建|完成|删除|编辑|查看|记录)(?:[、，和与](?:添加|创建|完成|删除|编辑|查看|记录))*)(?P<object>[^，。；]{2,12}?)的(?P<kind>管理应用|管理系统|工具|平台|应用)",
         source,
     )
     if action_product:
@@ -199,7 +262,7 @@ def _extract_product_and_embedded_user(source: str, facts: list[dict[str, Any]])
             _append(facts, _fact(source, "explicit_feature", action + action_product.group("object"), capability_evidence, "normalized_explicit"))
         return
     embedded = re.search(
-        r"(?:做|创建|设计|开发|搭建)(?:一个|一款)?给(?P<user>[^，。；]{1,24}?)(?P<use>使用|用)的(?P<product>[^，。；]+?(?:平台|系统|工具|助手|应用|APP|App|app|AI|机器人|网站|小程序|页面|页))(?=能够|可以|用于|帮助|并且|，|,|。|；|$)",
+        r"(?:(?:我想|我要|我希望)?(?:做|创建|设计|开发|搭建|构建|生成))(?:一个|一款)?给(?P<user>[^，。；]{1,24}?)(?P<use>使用|用)的(?P<product>[^，。；]+?(?:平台|系统|工具|助手|应用|APP|App|app|AI|机器人|网站|小程序|页面|页))(?=能够|可以|用于|帮助|并且|，|,|。|；|$)",
         source,
     )
     if embedded:
@@ -207,7 +270,7 @@ def _extract_product_and_embedded_user(source: str, facts: list[dict[str, Any]])
         _append(facts, _fact(source, "product_type", embedded.group("product"), embedded.group("product")))
         return
     product = re.search(
-        r"(?:做|创建|设计|开发|搭建)(?:一个|一款)?(?P<product>[^，。；]+?(?:平台|系统|工具|助手|应用|APP|App|app|AI|机器人|网站|小程序|页面|页))(?=能够|可以|用于|帮助|并且|，|,|。|；|$)",
+        r"(?:(?:我想|我要|我希望)?(?:做|创建|设计|开发|搭建|构建|生成))(?:一个|一款)?(?P<product>[^，。；]+?(?:平台|系统|工具|助手|应用|APP|App|app|AI|机器人|网站|小程序|页面|页))(?=能够|可以|用于|帮助|并且|，|,|。|；|$)",
         source,
     )
     if product:
@@ -320,12 +383,313 @@ def _extract_rules_constraints_metrics_scenarios(source: str, facts: list[dict[s
 
 
 def _fallback_extract(source: str, previous: dict[str, Any]) -> dict[str, Any]:
+    reference_context = resolve_references_with_research(source)
+    mentions = [
+        *reference_context.get("resolved_references", []),
+        *reference_context.get("unresolved_references", []),
+    ] or find_product_reference_mentions(source)
+    return {
+        **extract_semantic_structure(source, previous, mentions),
+        **reference_context,
+    }
+
+
+def _validate_meaning_first(
+    raw: dict[str, Any],
+    source: str,
+    previous: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    previous = previous or {}
+    if "resolved_references" in raw or "unresolved_references" in raw:
+        reference_context = {
+            "resolved_references": list(raw.get("resolved_references") or []),
+            "unresolved_references": list(raw.get("unresolved_references") or []),
+            "research_attempts": list(raw.get("research_attempts") or []),
+        }
+    else:
+        reference_context = resolve_references_with_research(source)
+    mentions = [
+        *reference_context["resolved_references"],
+        *reference_context["unresolved_references"],
+    ] or find_product_reference_mentions(source)
+    fallback_structure = extract_semantic_structure(source, previous, mentions)
+    semantic_candidates = raw.get("semantic_claims")
+    if not isinstance(semantic_candidates, list) or not semantic_candidates:
+        semantic_candidates = fallback_structure["semantic_claims"]
+
+    errors: list[str] = []
+    claims: list[dict[str, Any]] = []
+    assumptions: list[dict[str, Any]] = []
+    seen_claims: set[tuple[str, str, str]] = set()
+    valid_signals = set(SIGNAL_TO_ONTOLOGY) | {"REFERENCE_PRODUCT", "PREFERENCE", "CORRECTION", "EXAMPLE", "UNKNOWN"}
+    for item in semantic_candidates:
+        if not isinstance(item, dict):
+            errors.append("发现非对象 SemanticClaim")
+            continue
+        claim = str(item.get("claim") or "").strip()
+        evidence = str(item.get("evidence") or "").strip()
+        signal_type = str(item.get("signal_type") or item.get("signalType") or "UNKNOWN").upper()
+        status = str(item.get("status") or ("explicit" if claim == evidence else "normalized_explicit"))
+        start = source.find(evidence)
+        if not claim:
+            errors.append("发现语义为空的 SemanticClaim")
+            continue
+        if not evidence or start < 0:
+            errors.append(f"SemanticClaim 缺少原文证据：{claim[:30]}")
+            continue
+        if signal_type not in valid_signals:
+            signal_type = "UNKNOWN"
+        if status not in {"explicit", "normalized_explicit", "inferred"}:
+            errors.append(f"不允许的 Claim 状态：{status}")
+            continue
+        if status == "explicit" and re.sub(r"\s+", "", claim) != re.sub(r"\s+", "", evidence):
+            errors.append(f"explicit Claim 改写了原文，应标记 normalized_explicit：{claim[:30]}")
+            continue
+        protected_terms = ("登录", "认证", "数据库", "API", "接口", "支付", "权限", "管理后台")
+        if status == "normalized_explicit" and any(term in claim and term not in evidence for term in protected_terms):
+            errors.append(f"疑似将推断误标为 explicit：{claim[:30]}")
+            continue
+        normalized = {
+            "id": "",
+            "claim": claim[:500],
+            "evidence": evidence[:500],
+            "evidence_start": start,
+            "evidence_end": start + len(evidence),
+            "signal_type": signal_type,
+            "status": status,
+            "confidence": max(0.0, min(1.0, float(item.get("confidence", 0.96)))),
+        }
+        key = (claim, evidence, signal_type)
+        if key in seen_claims:
+            continue
+        seen_claims.add(key)
+        if status == "inferred":
+            assumptions.append({**normalized, "source": "inference"})
+        else:
+            claims.append(normalized)
+    if source.strip() and not claims:
+        errors.append("结构合法但语义为空：未保留任何用户表达")
+    claims.sort(key=lambda x: (x["evidence_start"], x["evidence_end"], x["signal_type"]))
+    for index, claim in enumerate(claims, 1):
+        claim["id"] = f"claim_{index:03d}"
+
+    # Ontology mapping is intentionally a second pass over already validated
+    # claims. Unsupported signals are retained in unmapped_facts.
+    mapped_facts: list[dict[str, Any]] = []
+    unmapped: list[dict[str, Any]] = []
+    seen_facts: set[tuple[str, str]] = set()
+    for claim in claims:
+        field = SIGNAL_TO_ONTOLOGY.get(claim["signal_type"])
+        if not field:
+            unmapped.append({
+                "id": f"unmapped_{len(unmapped) + 1:03d}",
+                "claim": claim["claim"],
+                "evidence": claim["evidence"],
+                "signal_type": claim["signal_type"],
+                "status": claim["status"],
+                "confidence": claim["confidence"],
+                "source_claim_id": claim["id"],
+            })
+            continue
+        value = claim["claim"]
+        key = (field, re.sub(r"\s+", "", value).lower())
+        if key in seen_facts:
+            existing = next((fact for fact in mapped_facts if (fact["field"], re.sub(r"\s+", "", fact["value"]).lower()) == key), None)
+            if existing and claim["id"] not in existing["source_claim_ids"]:
+                existing["source_claim_ids"].append(claim["id"])
+            continue
+        seen_facts.add(key)
+        mapped_facts.append({
+            "id": "",
+            "field": field,
+            "value": value,
+            "evidence": claim["evidence"],
+            "evidence_start": claim["evidence_start"],
+            "evidence_end": claim["evidence_end"],
+            "status": claim["status"],
+            "confidence": claim["confidence"],
+            "source_claim_ids": [claim["id"]],
+        })
+
+    # Backward-compatible direct validator input remains supported, but cannot
+    # bypass the semantic checks above.
+    legacy_candidates = raw.get("validated_facts") or raw.get("explicit_facts") or []
+    if legacy_candidates:
+        mapped_facts = []
+        seen_facts.clear()
+        for item in legacy_candidates:
+            if not isinstance(item, dict):
+                errors.append("发现非对象事实")
+                continue
+            field = str(item.get("field") or "")
+            value = str(item.get("value") or "").strip()
+            evidence = str(item.get("evidence") or "").strip()
+            status = str(item.get("status") or ("explicit" if value == evidence else "normalized_explicit"))
+            start = source.find(evidence)
+            if field not in ONTOLOGY_FIELDS or not value or not evidence or start < 0:
+                errors.append(f"事实字段、值或证据无效：{value[:30]}")
+                continue
+            if status == "inferred":
+                assumptions.append({"claim": value, "evidence": evidence, "signal_type": "UNKNOWN", "status": "inferred", "confidence": float(item.get("confidence", 0.6)), "source": "legacy_inference"})
+                continue
+            if status not in {"explicit", "normalized_explicit"}:
+                errors.append(f"不允许的事实状态：{status}")
+                continue
+            if field == "product_type" and (len(value) > 45 or re.search(r"(?:可以|能够|帮助|并且|同时|希望|目标是|提供关于|成本更低)", value)):
+                errors.append("product_type 包含了用户、目标或能力，未完成原子拆分")
+                continue
+            key = (field, re.sub(r"\s+", "", value).lower())
+            if key in seen_facts:
+                continue
+            seen_facts.add(key)
+            matching_claim_ids = [
+                claim["id"] for claim in claims
+                if SIGNAL_TO_ONTOLOGY.get(claim["signal_type"]) == field
+                and claim["evidence"] == evidence
+            ]
+            mapped_facts.append({
+                "id": "", "field": field, "value": value[:500], "evidence": evidence[:500],
+                "evidence_start": start, "evidence_end": start + len(evidence), "status": status,
+                "confidence": max(0.0, min(1.0, float(item.get("confidence", 0.96)))), "source_claim_ids": matching_claim_ids,
+            })
+
+    fields = {fact["field"] for fact in mapped_facts}
+    expected = _semantic_expectations(source)
+    missing_semantic = sorted(expected - fields)
+    if missing_semantic:
+        errors.append(("检测到复合语义但未完成多字段拆分：" if len(mapped_facts) <= 1 else "明显语义尚未映射：") + "、".join(missing_semantic))
+    for index, fact in enumerate(mapped_facts, 1):
+        fact["id"] = f"fact_{index:03d}"
+
+    # Problem-only input may yield a product hypothesis, but it is isolated from
+    # confirmed facts and must be accepted by the user before mapping.
+    if "user_problem" in fields and "product_type" not in fields:
+        problem_text = "；".join(fact["value"] for fact in mapped_facts if fact["field"] == "user_problem")
+        if re.search(r"Excel|表格", problem_text, re.I):
+            assumptions.append({
+                "id": f"assumption_{len(assumptions) + 1:03d}",
+                "claim": "候选产品方向：Excel 自动汇总工具",
+                "signal_type": "PRODUCT_IDEA",
+                "status": "inferred",
+                "confidence": 0.72,
+                "source": "problem_hypothesis",
+                "source_claim_ids": [fact["source_claim_ids"][0] for fact in mapped_facts if fact["field"] == "user_problem" and fact["source_claim_ids"]],
+            })
+    for index, item in enumerate(assumptions, 1):
+        item["id"] = item.get("id") or f"assumption_{index:03d}"
+
+    ambiguities = [
+        {"expression": str(item.get("mention") or ""), "reason": str(item.get("reason") or "外部引用尚未核验")}
+        for item in reference_context["unresolved_references"]
+    ]
+    if re.search(r"(?:做|建|创建)(?:一个|个)?预约系统", source) and not re.search(r"患者|医生|会议室|场地|服务|门店|课程", source):
+        ambiguities.append({"expression": "预约系统", "reason": "可能是医疗、资源或服务预约，会显著改变 BuildSpec。", "branches": ["医疗预约", "资源预约", "服务预约"]})
+    if re.search(r"(?:做|建|创建)(?:一个|个)?管理系统", source) and len(mapped_facts) <= 1:
+        ambiguities.append({"expression": "管理系统", "reason": "尚未说明管理对象和核心使用者，存在多个显著不同的产品分支。"})
+
+    relations = raw.get("relations") if isinstance(raw.get("relations"), list) else fallback_structure["relations"]
+    corrections = raw.get("corrections") if isinstance(raw.get("corrections"), list) else fallback_structure["corrections"]
+    corrections = [item for item in corrections if isinstance(item, dict) and str(item.get("evidence") or "") in source]
+    signals = [
+        {"id": f"signal_{index:03d}", "type": claim["signal_type"], "evidence": claim["evidence"], "confidence": claim["confidence"], "claim_ids": [claim["id"]]}
+        for index, claim in enumerate(claims, 1)
+    ]
+    previous_facts = previous.get("validated_facts") or previous.get("confirmed_facts") or []
+    previous_fields = {str(x.get("field")) for x in previous_facts if isinstance(x, dict)}
+    missing = sorted(ONTOLOGY_FIELDS - fields - previous_fields)
+    covered_claim_ids = {claim_id for fact in mapped_facts for claim_id in fact.get("source_claim_ids", [])} | {item["source_claim_id"] for item in unmapped}
+    lost_claims = [claim["id"] for claim in claims if claim["id"] not in covered_claim_ids]
+    if lost_claims:
+        errors.append("存在未映射且未保留的语义：" + "、".join(lost_claims))
+
+    trace: list[dict[str, Any]] = [
+        {"id": "trace_001", "stage": "signal_extraction", "title": "需求信号识别", "description": f"识别出 {len(signals)} 个自然语言需求信号。", "fact_ids": [], "evidence": list(dict.fromkeys(x["evidence"] for x in claims))},
+        {"id": "trace_002", "stage": "decomposition", "title": "原子语义拆分", "description": f"形成 {len(claims)} 个独立、可验证的 SemanticClaim。", "fact_ids": [x["id"] for x in mapped_facts], "evidence": list(dict.fromkeys(x["evidence"] for x in claims))},
+        {"id": "trace_003", "stage": "ontology_mapping", "title": "Ontology 映射", "description": f"映射 {len(mapped_facts)} 条事实，保留 {len(unmapped)} 条 unmappedFacts。", "fact_ids": [x["id"] for x in mapped_facts], "evidence": []},
+    ]
+    if reference_context["resolved_references"] or reference_context["unresolved_references"]:
+        trace.append({"id": f"trace_{len(trace)+1:03d}", "stage": "reference_resolution", "title": "Research Resolver", "description": f"官方来源核验成功 {len(reference_context['resolved_references'])} 项，未核验 {len(reference_context['unresolved_references'])} 项。", "fact_ids": [], "evidence": [str(x.get("mention") or "") for x in mentions]})
+    trace.extend([
+        {"id": f"trace_{len(trace)+1:03d}", "stage": "inference_guard", "title": "事实与推断分流", "description": f"confirmedFacts 仅含 explicit / normalized_explicit；{len(assumptions)} 项推断进入 candidateAssumptions。", "fact_ids": [], "evidence": []},
+        {"id": f"trace_{len(trace)+2:03d}", "stage": "validation", "title": "语义完整性校验", "description": "证据、拆分、映射和信息保留检查通过。" if not errors else "校验未通过：" + "；".join(errors), "fact_ids": [x["id"] for x in mapped_facts], "evidence": []},
+    ])
+    return {
+        "source_text": source,
+        "signals": signals,
+        "semantic_claims": claims,
+        "validated_facts": mapped_facts,
+        "confirmed_facts": list(mapped_facts),
+        "unmapped_facts": unmapped,
+        "candidate_assumptions": assumptions,
+        "relations": relations,
+        "ambiguities": ambiguities,
+        "missing_fields": missing,
+        "corrections": corrections,
+        **reference_context,
+        "rejected_inferences": list(raw.get("rejected_inferences") or []),
+        "analysis_trace": trace,
+        "validation": {
+            "passed": not errors,
+            "errors": errors,
+            "claim_count": len(claims),
+            "fact_count": len(mapped_facts),
+            "unmapped_count": len(unmapped),
+            "validator": "meaning-first-semantic-v3",
+        },
+    }
+
+
+def _legacy_fallback_extract(source: str, previous: dict[str, Any]) -> dict[str, Any]:
     facts: list[dict[str, Any]] = []
     _extract_product_and_embedded_user(source, facts)
     _extract_targets(source, facts)
     _extract_goals_and_problems(source, facts)
     _extract_features(source, facts)
     _extract_rules_constraints_metrics_scenarios(source, facts)
+
+    # A short clarification answer such as “独立开发者” has little standalone
+    # semantics. Bind it to the active Grilling frontier question instead of
+    # forcing the model to infer which requirement field it answers.
+    active_questions = [
+        item for item in previous.get("active_questions") or []
+        if isinstance(item, dict)
+    ]
+    selected_question: dict[str, Any] | None = None
+    answer = ""
+    numbered_answer = re.match(
+        r"\s*(?:问题\s*)?(?P<id>Q?\d+)\s*[：:]\s*(?P<answer>.+?)\s*$",
+        source,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if numbered_answer:
+        question_id = numbered_answer.group("id").upper()
+        if not question_id.startswith("Q"):
+            question_id = f"Q{question_id}"
+        selected_question = next(
+            (item for item in active_questions if str(item.get("id") or "").upper() == question_id),
+            None,
+        )
+        answer = numbered_answer.group("answer").strip()
+    elif len(active_questions) == 1 and 1 <= len(source.strip()) <= 120:
+        selected_question = active_questions[0]
+        answer = source.strip()
+
+    if selected_question and answer:
+        field = str(selected_question.get("field") or "")
+        answer = re.sub(
+            r"^(?:目标用户(?:是|为)?|第一版核心任务(?:是|为)?|产品主要处理)\s*[：:]?\s*",
+            "",
+            answer,
+        ).strip()
+        if field in ONTOLOGY_FIELDS and answer:
+            # The active question is the semantic anchor. Remove product-shape
+            # matches caused by verbs such as “生成” in a short answer; those
+            # matches describe the answer, not a new product request.
+            facts = [
+                fact for fact in facts
+                if str(fact.get("field") or "") not in {"product_name", "product_type"}
+            ]
+            _append(facts, _fact(source, field, answer, answer, "normalized_explicit"))
 
     corrections: list[dict[str, str]] = []
     correction_patterns = [
@@ -368,7 +732,12 @@ def _semantic_expectations(source: str) -> set[str]:
 
 
 def validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, Any] | None = None) -> dict[str, Any]:
+    return _validate_meaning_first(raw, source, previous)
+
+
+def _legacy_validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, Any] | None = None) -> dict[str, Any]:
     previous = previous or {}
+    resolved_references = resolve_references_with_research(source)["resolved_references"]
     errors: list[str] = []
     rejected: list[dict[str, str]] = [
         {"value": str(x.get("value", "")), "reason": str(x.get("reason", ""))}
@@ -445,7 +814,7 @@ def validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, An
         if not isinstance(item, dict):
             continue
         expression, reason = str(item.get("expression") or "").strip(), str(item.get("reason") or "").strip()
-        if expression and expression in source and reason:
+        if expression and expression in source and reason and not ambiguity_matches_resolved_reference(expression, resolved_references):
             ambiguities.append({"expression": expression[:200], "reason": reason[:500]})
 
     corrections: list[dict[str, str]] = []
@@ -472,6 +841,17 @@ def validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, An
         "fact_ids": [fact["id"] for fact in facts],
         "evidence": list(dict.fromkeys(fact["evidence"] for fact in facts)),
     }]
+    if resolved_references:
+        analysis_trace.append({
+            "id": f"trace_{len(analysis_trace) + 1:03d}",
+            "stage": "reference_resolution",
+            "title": "外部产品引用消歧",
+            "description": "已通过独立的可信产品目录识别：" + "、".join(
+                f"{item['mention']} = {item['category']}" for item in resolved_references
+            ) + "。外部资料只用于确认指代，不会自动写入用户事实。",
+            "fact_ids": [],
+            "evidence": [item["mention"] for item in resolved_references],
+        })
     for fact in facts:
         normalized = fact["status"] == "normalized_explicit"
         description = f"将证据映射为 {fact['field']} = {fact['value']}。"
@@ -515,6 +895,7 @@ def validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, An
         "ambiguities": ambiguities,
         "missing_fields": missing,
         "corrections": corrections,
+        "resolved_references": resolved_references,
         "rejected_inferences": rejected,
         "analysis_trace": analysis_trace,
         "validation": {
@@ -531,13 +912,27 @@ def validate_extraction(raw: dict[str, Any], source: str, previous: dict[str, An
 
 def extract_requirement_facts(source: str, previous: dict[str, Any] | None = None) -> FactParserResult:
     previous = previous or {}
+    reference_context = resolve_references_with_research(source)
     mode = "local-fallback"
+    model_error_type = ""
     if DEEPSEEK_API_KEY:
-        raw = _invoke_parser({"current_text": source, "previous_extraction": previous})
-        mode = "langchain"
+        try:
+            raw = _invoke_parser({
+                "current_text": source,
+                "previous_extraction": previous,
+                **reference_context,
+            })
+            raw = {**raw, **reference_context}
+            mode = "langchain"
+        except Exception as exc:
+            raw = _fallback_extract(source, previous)
+            model_error_type = type(exc).__name__
     else:
         raw = _fallback_extract(source, previous)
     validated = validate_extraction(raw, source, previous)
+    if model_error_type:
+        validated["validation"]["recovered_with_fallback"] = True
+        validated["validation"]["model_error_type"] = model_error_type
     if not validated["validation"]["passed"]:
         fallback = validate_extraction(_fallback_extract(source, previous), source, previous)
         if fallback["validation"]["passed"]:

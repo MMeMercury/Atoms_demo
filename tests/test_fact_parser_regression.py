@@ -1,7 +1,8 @@
 import unittest
+from unittest.mock import patch
 
 from backend.app.agents.app_builder import generate_product_proposal
-from backend.app.agents.fact_parser import extract_requirement_facts, validate_extraction
+from backend.app.agents.fact_parser import _extract_json_object, extract_requirement_facts, validate_extraction
 
 
 def values_by_field(text: str) -> tuple[dict[str, list[str]], dict]:
@@ -16,6 +17,64 @@ def values_by_field(text: str) -> tuple[dict[str, list[str]], dict]:
 
 
 class FactParserRegressionTests(unittest.TestCase):
+    def test_minimal_financial_platform_sentence_is_supported(self) -> None:
+        text = "我要构建一个金融智能投顾平台"
+        facts, extraction = values_by_field(text)
+        self.assertEqual(facts, {"product_type": ["金融智能投顾平台"]})
+        self.assertTrue(extraction["validation"]["passed"])
+
+    def test_invalid_model_json_recovers_with_deterministic_parser(self) -> None:
+        text = "我要构建一个金融智能投顾平台"
+        with (
+            patch("backend.app.agents.fact_parser.DEEPSEEK_API_KEY", "test-key"),
+            patch("backend.app.agents.fact_parser._invoke_parser", side_effect=ValueError("invalid json")),
+        ):
+            result = extract_requirement_facts(text)
+        self.assertEqual(result.mode, "local-fallback")
+        self.assertEqual(result.extraction["validated_facts"][0]["value"], "金融智能投顾平台")
+        self.assertTrue(result.extraction["validation"]["recovered_with_fallback"])
+        self.assertEqual(result.extraction["validation"]["model_error_type"], "ValueError")
+
+    def test_json_object_can_be_recovered_from_model_commentary(self) -> None:
+        parsed = _extract_json_object('解析完成：\n```json\n{"validated_facts": []}\n```')
+        self.assertEqual(parsed, {"validated_facts": []})
+
+    def test_atoms_reference_is_resolved_without_becoming_an_assumed_feature(self) -> None:
+        text = "我想生成一个Atoms类似的平台"
+        with (
+            patch("backend.app.agents.fact_parser.DEEPSEEK_API_KEY", "test-key"),
+            patch("backend.app.agents.fact_parser._invoke_parser", side_effect=ValueError("invalid json")),
+        ):
+            result = extract_requirement_facts(text)
+        extraction = result.extraction
+        facts = {item["field"]: item["value"] for item in extraction["validated_facts"]}
+        self.assertEqual(facts["product_type"], "Atoms类似的平台")
+        self.assertEqual(extraction["resolved_references"][0]["canonical_name"], "Atoms")
+        self.assertEqual(extraction["resolved_references"][0]["source_url"], "https://atoms.dev/ai-agents")
+        self.assertEqual(extraction["ambiguities"], [])
+        rendered_facts = str(extraction["validated_facts"])
+        self.assertNotIn("支付", rendered_facts)
+        self.assertNotIn("数据库", rendered_facts)
+
+    def test_resolved_atoms_reference_filters_model_brand_ambiguity(self) -> None:
+        text = "我想生成一个Atoms类似的平台"
+        raw = {
+            "validated_facts": [{
+                "field": "product_type",
+                "value": "Atoms类似的平台",
+                "evidence": "Atoms类似的平台",
+                "status": "explicit",
+            }],
+            "ambiguities": [{
+                "expression": "Atoms",
+                "reason": "无法确定具体指哪个产品或品牌",
+            }],
+        }
+        checked = validate_extraction(raw, text)
+        self.assertTrue(checked["validation"]["passed"])
+        self.assertEqual(checked["ambiguities"], [])
+        self.assertEqual(checked["resolved_references"][0]["category"], "AI Agent 应用生成与发布平台")
+
     def test_financial_advisor_sentence_is_decomposed_atomically(self) -> None:
         text = "做一个金融智能投顾平台能够帮助散户进行成本更低的投资并且提供关于市场变化的建议"
         facts, extraction = values_by_field(text)
@@ -24,8 +83,9 @@ class FactParserRegressionTests(unittest.TestCase):
         self.assertEqual(facts["business_goal"], ["降低散户投资成本"])
         self.assertEqual(facts["explicit_feature"], ["提供市场变化建议"])
         trace = extraction["analysis_trace"]
-        self.assertEqual(trace[0]["stage"], "decomposition")
-        self.assertEqual(len([step for step in trace if step["stage"] == "ontology_mapping"]), 4)
+        self.assertEqual(trace[0]["stage"], "signal_extraction")
+        self.assertEqual(trace[1]["stage"], "decomposition")
+        self.assertEqual(len([step for step in trace if step["stage"] == "ontology_mapping"]), 1)
         self.assertEqual(trace[-1]["stage"], "validation")
         self.assertTrue(all(set(step) == {"id", "stage", "title", "description", "fact_ids", "evidence"} for step in trace))
 

@@ -16,6 +16,13 @@ DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
 
+RESEARCH_PROVIDER = os.getenv("RESEARCH_PROVIDER", "auto").strip().lower()
+RESEARCH_TIMEOUT_SECONDS = float(os.getenv("RESEARCH_TIMEOUT_SECONDS", "8"))
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "").strip()
+SERPER_API_KEY = os.getenv("SERPER_API_KEY", "").strip()
+BING_SEARCH_API_KEY = os.getenv("BING_SEARCH_API_KEY", "").strip()
+BING_SEARCH_ENDPOINT = os.getenv("BING_SEARCH_ENDPOINT", "https://api.bing.microsoft.com/v7.0/search").strip()
+
 
 def require_deepseek_api_key() -> str:
     if not DEEPSEEK_API_KEY:

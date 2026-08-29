@@ -40,13 +40,19 @@ def _invoke(system_prompt: str, user_prompt: str, temperature: float = 0.25) -> 
 
 def _extract_json(raw: str) -> dict[str, Any]:
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE)
-    start, end = cleaned.find("{"), cleaned.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("模型未返回 JSON 对象")
-    value = json.loads(cleaned[start : end + 1])
-    if not isinstance(value, dict):
-        raise ValueError("模型返回的数据格式无效")
-    return value
+    decoder = json.JSONDecoder()
+    candidates = [cleaned]
+    candidates.extend(cleaned[index:] for index, char in enumerate(cleaned) if char == "{")
+    last_error: Exception | None = None
+    for candidate in candidates:
+        try:
+            value, _ = decoder.raw_decode(candidate.lstrip())
+        except (json.JSONDecodeError, TypeError) as exc:
+            last_error = exc
+            continue
+        if isinstance(value, dict):
+            return value
+    raise ValueError("模型未返回 JSON 对象") from last_error
 
 
 def _text_list(value: Any) -> list[str]:
@@ -426,7 +432,14 @@ def _fallback_product_proposal(
         "confirmed_facts": list(previous_state.get("confirmed_facts") or []),
         "candidate_modules": modules,
         "ai_suggestions": [{"suggestion": f"优先验证“{module_names[0] if module_names else '核心任务'}”到结果反馈的单条闭环", "rationale": "先验证产品价值，再扩展候选模块"}],
-        "assumptions": ["AI假设：所有 AI建议 模块均可删除或后置，不视为用户事实。"],
+        "assumptions": [
+            "AI假设：所有 AI建议 模块均可删除或后置，不视为用户事实。",
+            *[
+                "AI假设：" + str(item.get("claim") or "")
+                for item in extraction.get("candidate_assumptions") or []
+                if isinstance(item, dict) and item.get("claim")
+            ],
+        ],
         "pending_items": [x["category"] for x in questions],
         "conflicts": [],
         "questions": questions[:3],
@@ -448,21 +461,39 @@ def generate_product_proposal(
     if not checked["validation"]["passed"]:
         raise ValueError("事实提取结果未通过程序校验")
     if DEEPSEEK_API_KEY:
-        system_prompt = """你是产品方案生成器。你只能读取已经通过程序校验的原子事实 validated_facts，不得重新解析用户原文，也不得修改、补写、合并或重新解释这些事实。
-你的职责是：基于事实提出 V0.1 候选产品模块；将每个模块标记为“用户明确”或“AI建议”；提出可选择的产品方向和必要 AI 假设；找出最多三个影响目标用户、核心闭环、业务规则或非目标的关键分歧。
+        system_prompt = """你是产品方案生成器。你只能读取已经通过程序校验的 atomic semantic claims、validated_facts、unmapped_facts 和 candidate_assumptions，不得重新解析用户原文，也不得修改、补写、合并或重新解释用户事实。unmapped_facts 必须被保留为偏好、例子、引用或未知信息；candidate_assumptions 只能作为候选，不能写入用户明确事实。
+你的职责是：基于事实提出 V0.1 候选产品模块；将每个模块标记为“用户明确”或“AI建议”；提出可选择的产品方向和必要 AI 假设；找出影响目标用户、核心闭环、业务规则或非目标的关键分歧。
 产品需求收敛前禁止生成页面设计、技术方案、认证、数据库、CRUD、API 或代码。
 问题只是候选项，最终是否继续追问由独立 Build Readiness Gate 决定。不得为了填满 ontology 主动询问 success_metric、constraint、business_rule 或 usage_scenario。
 只返回合法 JSON，字段与上一阶段产品方案状态一致：product_name、target_users、user_problem、business_goal、scenarios、constraints、confirmed_facts、candidate_modules、ai_suggestions、assumptions、pending_items、conflicts、questions、changes、readiness_score、ready_for_document。candidate_modules 每项含 name、description、source、priority；questions 每项含 question、why_it_matters、category、options。\n\n""" + BUILD_READINESS_SYSTEM_PROMPT + "\n\n" + PRODUCT_BRIEF_SYSTEM_PROMPT
         payload = {"validated_fact_extraction": checked, "previous_product_state": previous_state, "round_number": round_number}
-        state = _normalize_analysis(_extract_json(_invoke(system_prompt, json.dumps(payload, ensure_ascii=False), 0.18)), round_number)
-        state["explicit_facts"] = [f"{x['field']}：{x['value']}" for x in checked["validated_facts"]]
-        state["fact_extraction"] = checked
-        state = apply_build_readiness(checked, state, previous_state, round_number)
-        if state["build_readiness"]["ready"]:
-            state["product_brief"] = build_product_brief(checked, state).model_dump()
-            return AgentResult(product_brief_text(state["product_brief"]), "langchain", state)
-        state["product_brief"] = {}
-        return AgentResult(_analysis_text(state), "langchain", state)
+        try:
+            state = _normalize_analysis(_extract_json(_invoke(system_prompt, json.dumps(payload, ensure_ascii=False), 0.18)), round_number)
+            state["explicit_facts"] = [f"{x['field']}：{x['value']}" for x in checked["validated_facts"]]
+            state["fact_extraction"] = checked
+            state = apply_build_readiness(checked, state, previous_state, round_number)
+            if state["build_readiness"]["ready"]:
+                state["product_brief"] = build_product_brief(checked, state).model_dump()
+                return AgentResult(product_brief_text(state["product_brief"]), "langchain", state)
+            state["product_brief"] = {}
+            return AgentResult(_analysis_text(state), "langchain", state)
+        except Exception as exc:
+            # Requirement discovery must remain usable when the model wraps JSON
+            # in prose, returns truncated output, times out, or changes format.
+            # The deterministic proposal consumes only already validated facts.
+            state = _fallback_product_proposal(checked, previous_state, round_number)
+            state["proposal_recovery"] = {
+                "recovered_with_fallback": True,
+                "model_error_type": type(exc).__name__,
+                "message": "Product Proposal 模型输出无效，已使用确定性方案生成器继续。",
+            }
+            state["fact_extraction"] = checked
+            state = apply_build_readiness(checked, state, previous_state, round_number)
+            if state["build_readiness"]["ready"]:
+                state["product_brief"] = build_product_brief(checked, state).model_dump()
+                return AgentResult(product_brief_text(state["product_brief"]), "local-fallback", state)
+            state["product_brief"] = {}
+            return AgentResult(_analysis_text(state), "local-fallback", state)
     state = _fallback_product_proposal(checked, previous_state, round_number)
     state["fact_extraction"] = checked
     state = apply_build_readiness(checked, state, previous_state, round_number)

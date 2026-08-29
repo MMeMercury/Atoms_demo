@@ -22,7 +22,13 @@ Atoms Demo 将流程拆成相互隔离、可验证的阶段：
 ```text
 用户原始需求
     ↓
-Fact Parser：只抽取事实、歧义、缺失项与修正
+Requirement Signal Extraction：先识别用户表达的语义类型
+    ↓
+Atomic Semantic Claims：拆成独立、可验证且保留 evidence 的 Claims
+    ↓
+Ontology Mapping：映射 confirmedFacts，无法映射的信息进入 unmappedFacts
+    ↓
+Research Resolver：外部产品引用必须至少命中一个官方来源
     ↓ 程序化 Schema / Evidence 校验
 Product Proposal：提出候选产品方案与关键分歧
     ↓ 最多 3 个高影响问题/轮，多轮收敛
@@ -41,16 +47,20 @@ Build Spec → Implementation Plan → Coding Agent
 
 ## 2. 核心实现思路
 
-### 2.1 Fact-first 需求理解
+### 2.1 Meaning-first 需求理解
 
-Fact Parser 单独负责识别：
+Requirement Understanding 不再从固定字段开始，而是依次执行：
 
-- 用户明确提到的产品、用户、场景、问题、目标、功能、规则、限制与指标；
-- 表达不完整或有歧义的内容；
-- 尚未提供的字段；
-- 用户对前文作出的新增、替换或修正。
+1. 识别 PRODUCT_IDEA、USER_PROBLEM、USER_GROUP、GOAL、FEATURE、WORKFLOW、BUSINESS_RULE、CONSTRAINT、REFERENCE_PRODUCT、PREFERENCE、CORRECTION、REJECTION、EXAMPLE、UNKNOWN 等信号；
+2. 在分类前形成独立、可验证且不增加业务含义的 Atomic Semantic Claims；
+3. 再将 Claims 映射到当前 ontology；
+4. PREFERENCE、EXAMPLE、REFERENCE_PRODUCT 或 UNKNOWN 等不适合当前 schema 的信息进入 `unmapped_facts`，不会被丢弃或强塞进错误字段；
+5. explicit / normalized_explicit 进入 confirmedFacts，inferred 只进入 candidateAssumptions；
+6. 工作流同时保留 lightweight relations，支持角色、事件、条件和动作关系。
 
-每条事实保留原文证据、字符位置、事实状态和置信度。解析结果必须经过 Pydantic Schema、证据边界、字段白名单、原文包含关系和语义覆盖检查，未通过时不能直接进入下游。模型解析失败时提供本地规则回退，保证基本流程仍可演示。
+每条 Claim 和事实保留原文证据、字符位置、状态和置信度。Validator 检查 evidence、复合语义拆分、推断越权、信息保留和语义空结果。模型返回无效 JSON 时提供本地 meaning-first 解析回退。
+
+外部产品引用由独立 Research Resolver 处理。可选接入 Tavily、Serper 或旧 Bing 兼容端点；只有确定性官方域名检查至少找到一个官方来源，引用才标记为 `verified_official`。搜索失败、未配置 Key 或只有百科/评论站结果时，系统继续询问用户，而不是让模型猜测。微软已停止旧 Bing Web Search API，因此新部署建议优先 Tavily 或 Serper。
 
 ### 2.2 多轮需求收敛，而不是无限追问
 
@@ -102,8 +112,9 @@ Coding Agent 不再只返回单文件 HTML，而是创建独立的 React + TypeS
 | SQLite 持久化 | 已完成 | 用户、项目、需求与构建记录持久保存 |
 | 多用户数据隔离 | 已完成 | API、历史会话、Workspace、Preview 按 `user_id` 校验 |
 | 历史聊天与新建对话 | 已完成 | 项目/会话可创建、读取、继续与删除 |
-| Fact Parser | 已完成 | 原子事实、原文证据、歧义、缺失与修正抽取 |
-| Parser 程序校验 | 已完成 | Schema、证据位置、字段和语义覆盖校验 |
+| Requirement Understanding | 已完成 | Signals、Atomic Claims、Ontology Mapping、unmappedFacts、relations |
+| Research Resolver | 已完成 | Tavily / Serper / Bing 适配；至少一个官方来源才核验通过 |
+| Parser 程序校验 | 已完成 | Evidence、拆分、推断分流、信息保留和语义空结果校验 |
 | 多轮需求澄清 | 已完成 | 每轮最多 3 个高影响问题，具备明确停止条件 |
 | Product Proposal / Brief | 已完成 | 事实、AI 建议、假设和待确认项分层展示 |
 | 用户确认后构建 | 已完成 | 未通过 Build Readiness 时拒绝进入代码阶段 |
@@ -181,6 +192,15 @@ JWT_TTL_SECONDS=604800
 DEEPSEEK_API_KEY=你的真实密钥
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-v4-flash
+
+# 可选：外部产品引用核验。auto 会优先 Tavily，其次 Serper，最后兼容旧 Bing。
+# 没有配置搜索 Key 时，引用会保持“待确认”，系统不会猜测。
+RESEARCH_PROVIDER=auto
+RESEARCH_TIMEOUT_SECONDS=8
+TAVILY_API_KEY=
+SERPER_API_KEY=
+BING_SEARCH_API_KEY=
+BING_SEARCH_ENDPOINT=https://api.bing.microsoft.com/v7.0/search
 
 SMTP_HOST=smtp.qq.com
 SMTP_PORT=465

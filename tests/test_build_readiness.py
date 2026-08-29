@@ -63,6 +63,42 @@ class BuildReadinessTests(unittest.TestCase):
         self.assertTrue(state["ready_for_document"])
         self.assertEqual(state["questions"], [])
 
+    def test_atoms_grilling_frontier_unlocks_one_dependent_decision_per_round(self) -> None:
+        first = proposal_for("我想生成一个Atoms类似的平台")
+        self.assertEqual(first["workflow_state"], "CLARIFY")
+        self.assertEqual(len(first["questions"]), 1)
+        self.assertEqual(first["questions"][0]["id"], "Q1")
+        self.assertEqual(first["questions"][0]["decision_id"], "primary_audience")
+        self.assertTrue(first["questions"][0]["recommendation"])
+        self.assertEqual(first["grilling_state"]["frontier"], ["primary_audience"])
+        self.assertNotIn("core_task", first["grilling_state"]["frontier"])
+
+        previous_extraction = dict(first["fact_extraction"])
+        previous_extraction["active_questions"] = first["questions"]
+        second_extraction = extract_requirement_facts("独立开发者和创业者", previous_extraction).extraction
+        self.assertTrue(second_extraction["validation"]["passed"])
+        self.assertEqual(second_extraction["validated_facts"][0]["field"], "target_users")
+        second_result = generate_product_proposal(second_extraction, first, 2)
+        self.assertIsNotNone(second_result.data)
+        second = second_result.data or {}
+        self.assertEqual(len(second["questions"]), 1)
+        self.assertEqual(second["questions"][0]["id"], "Q2")
+        self.assertEqual(second["questions"][0]["decision_id"], "core_task")
+        self.assertEqual(second["questions"][0]["prerequisites"], ["product_direction", "primary_audience"])
+        self.assertIn("描述需求并得到可确认的产品方案", second["questions"][0]["options"])
+
+        previous_extraction = dict(second["fact_extraction"])
+        previous_extraction["active_questions"] = second["questions"]
+        third_extraction = extract_requirement_facts("确认方案后生成可运行应用", previous_extraction).extraction
+        self.assertTrue(third_extraction["validation"]["passed"])
+        self.assertEqual(third_extraction["validated_facts"][0]["field"], "explicit_feature")
+        third_result = generate_product_proposal(third_extraction, second, 3)
+        self.assertIsNotNone(third_result.data)
+        third = third_result.data or {}
+        self.assertEqual(third["workflow_state"], "REQUIREMENT_READY")
+        self.assertEqual(third["questions"], [])
+        self.assertTrue(third["grilling_state"]["awaiting_shared_confirmation"])
+
 
 if __name__ == "__main__":
     unittest.main()
