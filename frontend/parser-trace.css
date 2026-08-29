@@ -1,0 +1,9 @@
+.parser-trace > header > div { display: flex; flex-direction: column; gap: 2px; }
+.parser-trace > header small { color: #697484; font-size: 8px; }
+.trace-list { display: grid; gap: 6px; }
+.trace-list article { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px; border-left: 2px solid #7258df; border-radius: 0 7px 7px 0; background: #151923; }
+.trace-list article > i { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: #27203f; color: #a993ff; font-size: 8px; font-style: normal; }
+.trace-list article em { color: #83749f; font-size: 7.5px; font-style: normal; text-transform: uppercase; }
+.trace-list article h4 { margin: 2px 0 3px; color: #dfe3ea; font-size: 9.5px; }
+.trace-list article p { margin: 0; color: #929baa; font-size: 8.5px; line-height: 1.45; }
+.trace-list article small { display: block; margin-top: 4px; color: #668f7d; font-size: 8px; }

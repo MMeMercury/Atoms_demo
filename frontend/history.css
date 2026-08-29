@@ -1,0 +1,15 @@
+.sidebar > nav {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #343945 transparent;
+  padding-right: 3px;
+}
+
+.sidebar-footer { flex: none; }
+
+.saved-project strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

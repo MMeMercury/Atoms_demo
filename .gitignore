@@ -6,7 +6,9 @@ __pycache__/
 .idea/
 .vscode/
 .tmp/
+tests/.tmp/
 AGENTS.md
 data/*.db
 data/*.db-shm
 data/*.db-wal
+generated/

@@ -58,6 +58,45 @@ def initialize_database() -> None:
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_projects_user_updated ON projects(user_id, updated_at DESC)"
         )
+        project_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(projects)").fetchall()
+        }
+        if "analysis" not in project_columns:
+            connection.execute("ALTER TABLE projects ADD COLUMN analysis TEXT NOT NULL DEFAULT ''")
+        if "prd" not in project_columns:
+            connection.execute("ALTER TABLE projects ADD COLUMN prd TEXT NOT NULL DEFAULT ''")
+        if "generation_mode" not in project_columns:
+            connection.execute(
+                "ALTER TABLE projects ADD COLUMN generation_mode TEXT NOT NULL DEFAULT 'local-fallback'"
+            )
+        if "requirement_history" not in project_columns:
+            connection.execute(
+                "ALTER TABLE projects ADD COLUMN requirement_history TEXT NOT NULL DEFAULT '[]'"
+            )
+        if "requirement_state" not in project_columns:
+            connection.execute(
+                "ALTER TABLE projects ADD COLUMN requirement_state TEXT NOT NULL DEFAULT '{}'"
+            )
+        if "requirement_status" not in project_columns:
+            connection.execute(
+                "ALTER TABLE projects ADD COLUMN requirement_status TEXT NOT NULL DEFAULT 'clarifying'"
+            )
+        if "requirement_round" not in project_columns:
+            connection.execute(
+                "ALTER TABLE projects ADD COLUMN requirement_round INTEGER NOT NULL DEFAULT 0"
+            )
+        agentic_columns = {
+            "build_state": "TEXT NOT NULL DEFAULT 'DISCOVERY'",
+            "build_spec": "TEXT NOT NULL DEFAULT '{}'",
+            "implementation_plan": "TEXT NOT NULL DEFAULT '{}'",
+            "workspace_path": "TEXT NOT NULL DEFAULT ''",
+            "preview_url": "TEXT NOT NULL DEFAULT ''",
+            "build_error": "TEXT NOT NULL DEFAULT ''",
+            "build_events": "TEXT NOT NULL DEFAULT '[]'",
+        }
+        for column, definition in agentic_columns.items():
+            if column not in project_columns:
+                connection.execute(f"ALTER TABLE projects ADD COLUMN {column} {definition}")
         connection.execute(
             """
             CREATE TABLE IF NOT EXISTS email_verification_codes (

@@ -1,5 +1,7 @@
 from pathlib import Path
+from typing import Any
 
+import json
 import sqlite3
 import hashlib
 import hmac
@@ -7,12 +9,15 @@ import secrets
 import smtplib
 import time
 
-from fastapi import Depends, FastAPI, HTTPException, Response, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.app.agents.travel_agent import generate_trip_plan
+from backend.app.agents.app_builder import analyze_requirements, build_demo, generate_product_proposal, write_prd
+from backend.app.agents.fact_parser import extract_requirement_facts
+from backend.app.agents.agentic_generation import build_manager
 from backend.app.auth import JWT_SECRET, AuthUser, create_access_token, current_user, hash_password, verify_password
 from backend.app.database import database, initialize_database
 from backend.app.email_service import send_verification_email, smtp_is_configured
@@ -27,6 +32,11 @@ app = FastAPI(
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 initialize_database()
+
+
+@app.on_event("shutdown")
+def shutdown_generated_previews() -> None:
+    build_manager.shutdown()
 
 
 class TripPlanRequest(BaseModel):
@@ -50,6 +60,49 @@ class ProjectRequest(BaseModel):
     title: str = Field(min_length=1, max_length=100)
     prompt: str = Field(default="", max_length=5000)
     code: str = Field(default="", max_length=1_000_000)
+    analysis: str = Field(default="", max_length=50_000)
+    prd: str = Field(default="", max_length=100_000)
+    generation_mode: str = Field(default="local-fallback", max_length=30)
+    requirement_history: str = Field(default="[]", max_length=200_000)
+    requirement_state: str = Field(default="{}", max_length=100_000)
+    requirement_status: str = Field(default="clarifying", max_length=30)
+    requirement_round: int = Field(default=0, ge=0, le=100)
+
+
+class AnalyzeRequest(BaseModel):
+    prompt: str = Field(min_length=3, max_length=5000)
+    history: list[dict[str, str]] = Field(default_factory=list, max_length=100)
+    previous_state: dict[str, Any] = Field(default_factory=dict)
+    round_number: int = Field(default=1, ge=1, le=100)
+
+
+class FactExtractRequest(BaseModel):
+    prompt: str = Field(min_length=3, max_length=5000)
+    previous_extraction: dict[str, Any] = Field(default_factory=dict)
+
+
+class ProductProposalRequest(BaseModel):
+    extraction: dict[str, Any]
+    previous_state: dict[str, Any] = Field(default_factory=dict)
+    round_number: int = Field(default=1, ge=1, le=100)
+
+
+class PrdRequest(AnalyzeRequest):
+    analysis: str = Field(min_length=10, max_length=50_000)
+    requirement_state: dict[str, Any] = Field(default_factory=dict)
+
+
+class BuildRequest(AnalyzeRequest):
+    prd: str = Field(min_length=10, max_length=100_000)
+
+
+class AgenticBuildRequest(BaseModel):
+    project_id: int = Field(ge=1)
+    requirement_state: dict[str, Any]
+
+
+class ModifyProductRequest(BaseModel):
+    instruction: str = Field(min_length=2, max_length=2000)
 
 
 class EmailCodeRequest(BaseModel):
@@ -211,7 +264,7 @@ def me(user: AuthUser = Depends(current_user)) -> dict:
 def list_projects(user: AuthUser = Depends(current_user)) -> dict:
     with database() as connection:
         rows = connection.execute(
-            "SELECT id, title, prompt, code, created_at, updated_at FROM projects WHERE user_id = ? ORDER BY updated_at DESC",
+            "SELECT id, title, prompt, code, analysis, prd, generation_mode, requirement_history, requirement_state, requirement_status, requirement_round, build_state, preview_url, build_error, created_at, updated_at FROM projects WHERE user_id = ? ORDER BY updated_at DESC",
             (user.id,),
         ).fetchall()
     return {"projects": [dict(row) for row in rows]}
@@ -221,10 +274,13 @@ def list_projects(user: AuthUser = Depends(current_user)) -> dict:
 def create_project(request: ProjectRequest, user: AuthUser = Depends(current_user)) -> dict:
     with database() as connection:
         cursor = connection.execute(
-            "INSERT INTO projects (user_id, title, prompt, code) VALUES (?, ?, ?, ?)",
-            (user.id, request.title.strip(), request.prompt, request.code),
+            "INSERT INTO projects (user_id, title, prompt, code, analysis, prd, generation_mode, requirement_history, requirement_state, requirement_status, requirement_round) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (user.id, request.title.strip(), request.prompt, request.code, request.analysis, request.prd, request.generation_mode, request.requirement_history, request.requirement_state, request.requirement_status, request.requirement_round),
         )
-        row = connection.execute("SELECT * FROM projects WHERE id = ?", (cursor.lastrowid,)).fetchone()
+        row = connection.execute(
+            "SELECT * FROM projects WHERE id = ? AND user_id = ?",
+            (cursor.lastrowid, user.id),
+        ).fetchone()
     return {"project": dict(row)}
 
 
@@ -232,12 +288,15 @@ def create_project(request: ProjectRequest, user: AuthUser = Depends(current_use
 def update_project(project_id: int, request: ProjectRequest, user: AuthUser = Depends(current_user)) -> dict:
     with database() as connection:
         cursor = connection.execute(
-            "UPDATE projects SET title = ?, prompt = ?, code = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?",
-            (request.title.strip(), request.prompt, request.code, project_id, user.id),
+            "UPDATE projects SET title = ?, prompt = ?, code = ?, analysis = ?, prd = ?, generation_mode = ?, requirement_history = ?, requirement_state = ?, requirement_status = ?, requirement_round = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user_id = ?",
+            (request.title.strip(), request.prompt, request.code, request.analysis, request.prd, request.generation_mode, request.requirement_history, request.requirement_state, request.requirement_status, request.requirement_round, project_id, user.id),
         )
         if cursor.rowcount == 0:
             raise HTTPException(status_code=404, detail="项目不存在。")
-        row = connection.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
+        row = connection.execute(
+            "SELECT * FROM projects WHERE id = ? AND user_id = ?",
+            (project_id, user.id),
+        ).fetchone()
     return {"project": dict(row)}
 
 
@@ -248,6 +307,177 @@ def delete_project(project_id: int, user: AuthUser = Depends(current_user)) -> d
         if cursor.rowcount == 0:
             raise HTTPException(status_code=404, detail="项目不存在。")
     return {"ok": True}
+
+
+@app.post("/api/generation/analyze", tags=["AI 生成"])
+def generation_analyze(request: AnalyzeRequest, _: AuthUser = Depends(current_user)) -> dict:
+    try:
+        result = analyze_requirements(
+            request.prompt,
+            history=request.history,
+            previous_state=request.previous_state,
+            round_number=request.round_number,
+        )
+        state = result.data or {}
+        return {
+            "analysis": result.content,
+            "state": state,
+            "questions": state.get("questions", []),
+            "readiness_score": state.get("readiness_score", 0),
+            "ready_for_document": state.get("ready_for_document", False),
+            "build_readiness": state.get("build_readiness", {}),
+            "workflow_state": state.get("workflow_state", "EVALUATE_READINESS"),
+            "mode": result.mode,
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="需求分析 Agent 调用失败，请检查模型配置。") from exc
+
+
+@app.post("/api/generation/extract", tags=["AI 生成"])
+def generation_extract(request: FactExtractRequest, _: AuthUser = Depends(current_user)) -> dict:
+    try:
+        result = extract_requirement_facts(request.prompt, request.previous_extraction)
+        return {
+            "extraction": result.extraction,
+            "validation": result.extraction.get("validation", {}),
+            "mode": result.mode,
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="事实提取器调用失败，请稍后重试。") from exc
+
+
+@app.post("/api/generation/propose", tags=["AI 生成"])
+def generation_propose(request: ProductProposalRequest, _: AuthUser = Depends(current_user)) -> dict:
+    try:
+        result = generate_product_proposal(
+            request.extraction,
+            previous_state=request.previous_state,
+            round_number=request.round_number,
+        )
+        state = result.data or {}
+        return {
+            "analysis": result.content,
+            "state": state,
+            "questions": state.get("questions", []),
+            "readiness_score": state.get("readiness_score", 0),
+            "ready_for_document": state.get("ready_for_document", False),
+            "build_readiness": state.get("build_readiness", {}),
+            "workflow_state": state.get("workflow_state", "EVALUATE_READINESS"),
+            "mode": result.mode,
+        }
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="产品方案生成器调用失败，请稍后重试。") from exc
+
+
+@app.post("/api/generation/prd", tags=["AI 生成"])
+def generation_prd(request: PrdRequest, _: AuthUser = Depends(current_user)) -> dict:
+    try:
+        result = write_prd(
+            request.prompt,
+            request.analysis,
+            requirement_state=request.requirement_state,
+            history=request.history,
+        )
+        return {"prd": result.content, "mode": result.mode}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="PRD Agent 调用失败，请稍后重试。") from exc
+
+
+@app.post("/api/generation/build", tags=["AI 生成"])
+def generation_build(request: BuildRequest, _: AuthUser = Depends(current_user)) -> dict:
+    try:
+        result = build_demo(request.prompt, request.prd)
+        return {"code": result.content, "mode": result.mode}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Builder Agent 调用失败，请稍后重试。") from exc
+
+
+def owned_project(project_id: int, user: AuthUser) -> sqlite3.Row:
+    with database() as connection:
+        row = connection.execute("SELECT * FROM projects WHERE id = ? AND user_id = ?", (project_id, user.id)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="项目不存在。")
+    return row
+
+
+def build_payload(row: sqlite3.Row) -> dict[str, Any]:
+    def parsed(name: str, fallback: Any) -> Any:
+        try:
+            return json.loads(row[name] or "")
+        except (json.JSONDecodeError, TypeError):
+            return fallback
+    return {
+        "projectId": row["id"],
+        "state": row["build_state"],
+        "buildSpec": parsed("build_spec", {}),
+        "implementationPlan": parsed("implementation_plan", {}),
+        "workspacePath": row["workspace_path"],
+        "previewUrl": row["preview_url"],
+        "error": row["build_error"],
+        "events": parsed("build_events", []),
+    }
+
+
+@app.post("/api/agentic-builds", status_code=status.HTTP_202_ACCEPTED, tags=["Agentic Build"])
+def start_agentic_build(request: AgenticBuildRequest, user: AuthUser = Depends(current_user)) -> dict:
+    row = owned_project(request.project_id, user)
+    readiness = request.requirement_state.get("build_readiness") or {}
+    if not readiness.get("ready") or request.requirement_state.get("workflow_state") != "REQUIREMENT_READY":
+        raise HTTPException(status_code=409, detail="项目尚未达到 REQUIREMENT_READY。")
+    if row["build_state"] in {"BUILD_SPEC_GENERATING", "PLANNING", "GENERATING", "BUILDING", "REPAIRING", "PREVIEW_STARTING", "MODIFYING"}:
+        raise HTTPException(status_code=409, detail="项目已有构建任务正在运行。")
+    with database() as connection:
+        connection.execute("UPDATE projects SET build_state = 'REQUIREMENT_READY', build_events = '[]', build_error = '', requirement_status = 'building' WHERE id = ? AND user_id = ?", (request.project_id, user.id))
+    build_manager.start(user.id, request.project_id, request.requirement_state)
+    return {"projectId": request.project_id, "state": "BUILD_SPEC_GENERATING"}
+
+
+@app.get("/api/agentic-builds/{project_id}", tags=["Agentic Build"])
+def get_agentic_build(project_id: int, user: AuthUser = Depends(current_user)) -> dict:
+    row = owned_project(project_id, user)
+    if row["build_state"] == "PREVIEW_READY" and project_id not in build_manager.preview_processes:
+        workspace = Path(row["workspace_path"])
+        if workspace.is_dir() and (workspace / "dist").is_dir():
+            try:
+                preview = build_manager.start_preview(project_id, workspace)
+                with database() as connection:
+                    connection.execute("UPDATE projects SET preview_url = ? WHERE id = ?", (preview.url, project_id))
+                row = owned_project(project_id, user)
+            except Exception:
+                pass
+    return build_payload(row)
+
+
+@app.get("/api/agentic-builds/{project_id}/files", tags=["Agentic Build"])
+def list_workspace_files(project_id: int, user: AuthUser = Depends(current_user)) -> dict:
+    row = owned_project(project_id, user)
+    workspace = Path(row["workspace_path"] or build_manager.workspace_for(user.id, project_id)).resolve()
+    expected = build_manager.workspace_for(user.id, project_id).resolve()
+    if workspace != expected or not workspace.is_dir():
+        return {"files": []}
+    files = sorted(str(path.relative_to(workspace)).replace("\\", "/") for path in workspace.rglob("*") if path.is_file() and "node_modules" not in path.parts and "dist" not in path.parts)
+    return {"files": files}
+
+
+@app.get("/api/agentic-builds/{project_id}/file", tags=["Agentic Build"])
+def read_workspace_file(project_id: int, path: str = Query(min_length=1, max_length=500), user: AuthUser = Depends(current_user)) -> dict:
+    owned_project(project_id, user)
+    workspace = build_manager.workspace_for(user.id, project_id).resolve()
+    target = (workspace / path.replace("\\", "/").lstrip("/")).resolve()
+    if workspace not in target.parents or not target.is_file() or "node_modules" in target.parts or "dist" in target.parts:
+        raise HTTPException(status_code=404, detail="文件不存在。")
+    return {"path": str(target.relative_to(workspace)).replace("\\", "/"), "content": target.read_text(encoding="utf-8")}
+
+
+@app.post("/api/agentic-builds/{project_id}/modify", status_code=status.HTTP_202_ACCEPTED, tags=["Agentic Build"])
+def modify_generated_product(project_id: int, request: ModifyProductRequest, user: AuthUser = Depends(current_user)) -> dict:
+    row = owned_project(project_id, user)
+    if row["build_state"] != "PREVIEW_READY":
+        raise HTTPException(status_code=409, detail="只有 PREVIEW_READY 项目可以进行局部修改。")
+    build_manager.modify(user.id, project_id, request.instruction.strip())
+    return {"projectId": project_id, "state": "MODIFYING", "intent": "MODIFY_PRODUCT"}
 
 
 @app.get("/health", tags=["系统"])

@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="/assets/styles.css" />
   <link rel="stylesheet" href="/assets/auth.css" />
   <link rel="stylesheet" href="/assets/auth-otp.css" />
+  <link rel="stylesheet" href="/assets/generation.css" />
+  <link rel="stylesheet" href="/assets/generation-polish.css" />
+  <link rel="stylesheet" href="/assets/parser-trace.css" />
+  <link rel="stylesheet" href="/assets/product-brief.css" />
+  <link rel="stylesheet" href="/assets/agentic-build.css" />
+  <link rel="stylesheet" href="/assets/history.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -50,7 +56,7 @@
           <div class="messages" id="messages">
             <div class="message agent-message">
               <div class="agent-avatar">✣</div>
-              <div class="bubble"><p class="message-label">ATOMS AGENT</p><h2>把想法变成产品。</h2><p>描述你想创建的应用。我会规划结构、编写代码，并在右侧生成可交互的实时预览。</p><div class="suggestion-grid">
+              <div class="bubble"><p class="message-label">ATOMS AGENT</p><h2>先把需求变清晰，再把它做出来。</h2><p>描述你的想法。我会先分析需求并生成文字方案，通过多轮对话与你共同确认；只有定稿后才会开始构建应用。</p><div class="suggestion-grid">
                 <button class="suggestion" data-prompt="设计一个 SaaS 数据分析仪表盘，包含收入、用户趋势和转化漏斗"><span class="violet-icon">◫</span><span><strong>数据仪表盘</strong><small>指标、图表与洞察</small></span></button>
                 <button class="suggestion" data-prompt="创建一个极简风格的任务管理看板，包含待办、进行中、已完成三列"><span class="amber-icon">✓</span><span><strong>任务管理器</strong><small>看板与进度跟踪</small></span></button>
                 <button class="suggestion" data-prompt="制作一个精品咖啡品牌落地页，包含产品、故事和订阅区域"><span class="cyan-icon">✦</span><span><strong>品牌落地页</strong><small>故事、产品与转化</small></span></button>
@@ -58,7 +64,7 @@
             </div>
           </div>
           <div class="composer-wrap">
-            <div class="composer"><textarea id="promptInput" rows="3" placeholder="描述你想创建的应用…"></textarea><div class="composer-actions"><div><button class="tool-button" title="添加附件">＋</button><button class="model-select">✣ Atoms 1.0 <span>⌄</span></button></div><button class="send-button" id="sendPrompt" aria-label="发送需求">↑</button></div></div>
+            <div class="composer"><textarea id="promptInput" rows="3" placeholder="描述需求，或继续补充和修改方案…"></textarea><div class="composer-actions"><div><button class="tool-button" title="添加附件">＋</button><button class="model-select">✣ Atoms 1.0 <span>⌄</span></button></div><button class="send-button" id="sendPrompt" aria-label="发送需求">↑</button></div></div>
             <p class="hint"><kbd>Enter</kbd> 发送 · <kbd>Shift Enter</kbd> 换行</p>
           </div>
         </section>
@@ -68,8 +74,8 @@
             <div class="view-tabs"><button class="view-tab active" data-view="preview">◉ Preview</button><button class="view-tab" data-view="code">⌘ Code</button></div>
             <div class="viewport-tools"><button class="device active" data-width="100%" title="桌面">▱</button><button class="device" data-width="768px" title="平板">▯</button><button class="device" data-width="390px" title="手机">▯</button><span></span><button id="refreshPreview" title="刷新预览">↻</button><button id="openPreview" title="新窗口打开">↗</button></div>
           </div>
-          <div class="preview-stage" id="previewStage"><div class="browser-frame" id="browserFrame"><div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address"><span>⌕</span><span>atoms.local/preview</span></div><span>•••</span></div><iframe id="previewFrame" title="应用预览" sandbox="allow-scripts allow-forms allow-modals"></iframe></div></div>
-          <div class="code-stage hidden" id="codeStage"><div class="code-head"><span>index.html</span><span>HTML · CSS · JS</span></div><textarea id="codeEditor" spellcheck="false" aria-label="应用代码编辑器"></textarea><div class="code-footer"><span id="lineCount">1 行</span><button id="applyCode">应用并刷新预览</button></div></div>
+          <div class="preview-stage" id="previewStage"><div class="browser-frame" id="browserFrame"><div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address"><span>⌕</span><span>atoms.local/preview</span></div><span>•••</span></div><iframe id="previewFrame" title="应用预览" sandbox="allow-scripts allow-forms allow-modals allow-same-origin"></iframe></div></div>
+          <div class="code-stage hidden" id="codeStage"><div class="workspace-code"><aside class="file-tree" id="fileTree"><strong>WORKSPACE</strong><p>构建完成后显示真实文件</p></aside><section class="file-editor"><div class="code-head"><span id="activeFile">index.html</span><span id="activeFileType">只读 Workspace</span></div><textarea id="codeEditor" spellcheck="false" aria-label="应用代码编辑器"></textarea><div class="code-footer"><span id="lineCount">1 行</span><button id="applyCode">应用并刷新预览</button></div></section></div></div>
           <div class="generation-status" id="generationStatus"><span class="pulse"></span><span><strong>应用已就绪</strong><small>可在 Code 中编辑并立即预览</small></span><button id="regenerate">↻ 重新生成</button></div>
         </section>
       </section>
