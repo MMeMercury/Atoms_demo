@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .env
+.env.production
+.env.*.production
 .pytest_cache/
 .idea/
 .vscode/

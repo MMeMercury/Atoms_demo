@@ -1,244 +1,303 @@
 # Atoms Demo v1.0
 
-> 一个以需求准确落地为核心的 AI 产品共创 Demo：先通过多轮对话形成并确认文字方案，再把最终需求转化为可运行的 Web 应用。
+Atoms Demo 是一个以“先把需求说清楚，再把产品真正做出来”为核心的 AI 应用生成平台。它不是把一句话直接套进 CRUD 模板，而是先进行事实抽取与多轮需求收敛，待用户确认产品方案后，再生成可编译、可运行、可继续修改的 React 应用。
 
-Atoms Demo 复现了现代 AI coding / app builder 产品的核心体验。它不是静态设计稿：输入、生成流程、代码编辑、响应式预览、重新生成与本地持久化等主要交互均可实际使用。
+当前版本已经完成从注册登录、需求澄清、方案确认、真实代码生成、自动构建与修复，到在线 Preview 和历史项目持久化的端到端闭环。
 
-## v1.0 概览
+- 当前版本：`v1.0.0`
+- 在线实例：[https://43.132.193.36](https://43.132.193.36)
+- 技术栈：FastAPI、SQLite、JWT、React、TypeScript、Vite、DeepSeek / OpenAI-compatible API、Docker
+- 生产部署：腾讯云 Ubuntu + Docker + Caddy + HTTPS
 
-- **需求共创优先**：输入初始想法后，系统先识别事实、AI 假设、冲突和信息缺口，不立即生成方案或代码。
-- **V0.1 候选方案**：先忠实提取用户原话，再主动提出候选产品模块；每个模块标记为“用户明确”或“AI建议”，支持保留、删除和后置。
-- **每轮最多三个问题**：只追问会改变范围、业务规则、交互设计或验收结果的高影响问题，并避免重复询问。
-- **技术方案后置**：产品范围收敛后才从已确认需求推导前端、后端、数据与权限方案，不默认添加认证、数据库或 CRUD。
-- **多轮方案修改**：用户可以持续补充、删除或调整需求；系统记录对话、需求状态、变化内容与变化原因。
-- **明确确认门槛**：只有用户点击“需求已定稿，开始构建”后，Builder Agent 才生成应用代码。
-- **三 Agent 工作流**：需求分析 Agent 理解意图，方案 Agent形成文字确认稿，Builder Agent 负责最终实现。
-- **可运行代码**：生成完整的单文件 HTML，包含 CSS 与 JavaScript。
-- **实时应用预览**：生成结果在隔离的 `iframe` 中运行，不影响工作台本身。
-- **Code / Preview 切换**：查看和编辑生成的完整源码，一键应用到预览。
-- **多设备预览**：快速切换桌面、平板与手机宽度。
-- **再次生成**：基于最近一次需求重新执行生成流程。
-- **服务端持久化**：自动保存 Prompt、澄清历史、结构化需求状态、完整方案和代码，刷新或重新登录后仍可继续。
-- **项目工作区体验**：包含最近项目、使用量、分享、部署提示和新建应用入口。
-- **响应式界面**：工作台在桌面和较窄屏幕上均可使用。
-- **账户与持久化**：邮箱验证码统一登录/注册；新邮箱验证后自动注册，JWT 会话及 SQLite 项目存储均在服务端完成。
+## 1. 项目解决什么问题
 
-## 快速开始
+传统的 AI Coding 流程通常直接从一句模糊描述开始写代码，容易出现三类问题：
 
-### 环境要求
+1. AI 没有正确理解用户已经明确表达的事实；
+2. 产品范围尚未确定，就提前套用登录、数据库、CRUD 等通用模块；
+3. 生成了“看起来像代码”的文本，却没有真正安装依赖、编译和运行验证。
 
-- Python 3.10 或更高版本
-- Windows PowerShell、macOS Terminal 或常见 Linux Shell
+Atoms Demo 将流程拆成相互隔离、可验证的阶段：
 
-### 1. 创建虚拟环境
+```text
+用户原始需求
+    ↓
+Fact Parser：只抽取事实、歧义、缺失项与修正
+    ↓ 程序化 Schema / Evidence 校验
+Product Proposal：提出候选产品方案与关键分歧
+    ↓ 最多 3 个高影响问题/轮，多轮收敛
+用户确认产品方案
+    ↓
+Build Spec → Implementation Plan → Coding Agent
+    ↓
+真实 npm install / npm run build
+    ↓ 失败时读取错误并自动修复，最多 3 轮
+浏览器运行时验证
+    ↓
+同源、鉴权、按用户隔离的 Preview
+```
 
-Windows PowerShell：
+最重要的设计原则是：事实抽取器不生成产品模块、不设计页面、不推导技术方案；产品方案生成器也不能绕过用户确认直接进入代码阶段。
+
+## 2. 核心实现思路
+
+### 2.1 Fact-first 需求理解
+
+Fact Parser 单独负责识别：
+
+- 用户明确提到的产品、用户、场景、问题、目标、功能、规则、限制与指标；
+- 表达不完整或有歧义的内容；
+- 尚未提供的字段；
+- 用户对前文作出的新增、替换或修正。
+
+每条事实保留原文证据、字符位置、事实状态和置信度。解析结果必须经过 Pydantic Schema、证据边界、字段白名单、原文包含关系和语义覆盖检查，未通过时不能直接进入下游。模型解析失败时提供本地规则回退，保证基本流程仍可演示。
+
+### 2.2 多轮需求收敛，而不是无限追问
+
+产品方案阶段基于已经通过校验的事实工作，并明确区分：
+
+- 用户事实：用户已经明确确认；
+- AI 归一化：只改变表述，不增加含义；
+- AI 建议：帮助用户快速选择的候选方案；
+- 待确认：会实质影响产品范围、业务规则、交互或验收的分歧。
+
+每轮只询问最多 3 个影响最大的关键问题。系统是否可以进入构建阶段，不以“所有字段都填满”为标准，而以阻塞性决策是否解决、信息是否足以形成可验证的 V0.1 为标准。非阻塞缺失项会被记录，但不会导致流程无限追问。
+
+### 2.3 Human-in-the-loop 构建门禁
+
+需求分析完成后，系统先向用户展示产品目标、目标用户、核心场景、功能范围、关键规则和待确认项。只有用户明确确认，后端的 Build Readiness 校验通过后，才能生成 Build Spec 和代码。
+
+这让用户可以在成本最低的阶段修正方向，也使每次构建都有明确的需求来源。
+
+### 2.4 真实 Agentic App Generation
+
+Coding Agent 不再只返回单文件 HTML，而是创建独立的 React + TypeScript + Vite 多文件 Workspace，并执行真实工程流程：
+
+1. 根据已确认方案生成结构化 Build Spec；
+2. 生成页面、功能、交互契约和文件级实施计划；
+3. 通过受约束的 Workspace 文件工具写入工程文件；
+4. 执行 `npm install` 和 `npm run build`；
+5. 若构建失败，读取 stdout、stderr 和相关文件，执行针对性修复；
+6. 启动 Vite Preview，并用 Chrome/Edge/Chromium 检查页面挂载、可见内容和运行时错误；
+7. 运行时失败时再次修复，成功后才将项目标记为 `preview_ready`。
+
+用户后续修改会尽量只更新相关文件，再重新构建与验证，而不是无条件覆盖整个项目。
+
+### 2.5 用户隔离与持久化
+
+- 邮箱验证码支持自动注册与登录；
+- 密码采用安全哈希存储，不保存明文；
+- JWT 通过 HttpOnly Cookie 保存，生产环境启用 `Secure` 与严格 SameSite 策略；
+- SQLite 持久化用户、项目、会话、需求状态和构建状态；
+- 所有项目查询与修改均按 `user_id` 隔离；
+- 生成的 Workspace 与 Preview 同样校验项目所有权；
+- 生产数据统一挂载到 `/var/data`，容器重启后仍保留。
+
+## 3. 当前完成度
+
+| 能力 | 状态 | v1.0 说明 |
+|---|---|---|
+| 邮箱验证码注册/登录 | 已完成 | 未注册邮箱验证成功后自动创建账号 |
+| JWT 会话恢复 | 已完成 | HttpOnly Cookie，生产环境安全属性 |
+| SQLite 持久化 | 已完成 | 用户、项目、需求与构建记录持久保存 |
+| 多用户数据隔离 | 已完成 | API、历史会话、Workspace、Preview 按 `user_id` 校验 |
+| 历史聊天与新建对话 | 已完成 | 项目/会话可创建、读取、继续与删除 |
+| Fact Parser | 已完成 | 原子事实、原文证据、歧义、缺失与修正抽取 |
+| Parser 程序校验 | 已完成 | Schema、证据位置、字段和语义覆盖校验 |
+| 多轮需求澄清 | 已完成 | 每轮最多 3 个高影响问题，具备明确停止条件 |
+| Product Proposal / Brief | 已完成 | 事实、AI 建议、假设和待确认项分层展示 |
+| 用户确认后构建 | 已完成 | 未通过 Build Readiness 时拒绝进入代码阶段 |
+| 多文件 React 应用生成 | 已完成 | React + TypeScript + Vite 独立 Workspace |
+| 自动构建与修复 | 已完成 | 真实构建，编译/运行时错误最多自动修复 3 轮 |
+| 可运行 Preview | 已完成 | 同源鉴权 Preview，浏览器运行时校验 |
+| Code / Preview 切换 | 已完成 | 可查看文件、编辑代码并刷新预览 |
+| 自然语言局部修改 | 已完成 | 尽量修改相关文件并重新构建 |
+| Docker 生产部署 | 已完成 | 腾讯云实例已运行，数据目录持久挂载 |
+| 团队协作、版本分支与回滚 | 未实现 | 列入后续扩展 |
+| 强隔离代码沙箱与弹性 Worker | 部分完成 | 现有路径与所有权保护可用，仍需容器级隔离与队列 |
+| 一键发布生成应用 | 未实现 | 当前为平台内 Preview，不是独立生产发布 |
+
+## 4. AI Coding 工具使用说明
+
+### 4.1 面向产品使用者
+
+1. 打开平台，输入邮箱并获取验证码；验证码验证成功后，未注册用户会自动注册并登录。
+2. 新建一个项目，用自然语言描述想解决的问题。优先说明用户、场景、当前问题和目标，不必先设计页面。
+3. 查看 Fact Parser 提取出的“用户事实”和解析轨迹，发现误解时直接在对话中纠正。
+4. 回答系统每轮提出的 1～3 个关键问题，也可以直接修改 AI 给出的候选产品方案。
+5. 查看收敛后的 Product Proposal，确认产品目标、范围、业务规则和验收方向。
+6. 点击确认并开始构建。页面会持续展示规划、写文件、安装依赖、构建、修复和运行时检查的真实状态。
+7. 构建成功后在 Preview 中操作应用，在 Code 中查看或编辑文件；保存后重新构建即可刷新 Preview。
+8. 需要调整时可输入自然语言修改要求，系统会对相关文件执行局部修改和再次验证。
+
+示例 Prompt：
+
+> 我想做一个面向自由职业者的报价管理工具。用户可以建立客户和项目，根据工时与费率生成报价单，并查看待确认、已接受和已拒绝的报价。第一版只服务个人用户，不需要团队协作。
+
+### 4.2 面向开发者的 AI Coding 协作建议
+
+继续使用 AI Coding 工具维护本项目时，建议把任务写成可验证的闭环，而不是只要求“生成某个页面”：
+
+- 明确变更属于 Fact Parser、需求收敛、生成器、运行时还是 UI；
+- 明确禁止破坏的边界，例如事实抽取器不得同时生成产品方案；
+- 为语义行为提供代表性输入与期望输出；
+- 要求 AI 修改实现、Schema、Validator、Downstream 和测试，而不只修改 Prompt；
+- 对生成能力要求实际执行构建和浏览器运行时验证；
+- 先检查 Git diff 与测试结果，再提交代码；
+- 密钥、SMTP 授权码、JWT Secret 和生产 `.env` 永远不进入 Git。
+
+## 5. 本地运行
+
+### 5.1 环境要求
+
+- Python 3.11+
+- Node.js 20+ 与 npm
+- Chrome、Edge 或 Chromium（用于 Preview 运行时验证）
+- 可选：Docker Desktop / Docker Engine
+
+### 5.2 安装与启动
 
 ```powershell
+cd E:\秋招\atoms\Atoms_demo
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-macOS / Linux：
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 2. 安装依赖
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 3. 启动应用
-
-在项目根目录运行：
-
-```bash
-python -m uvicorn backend.app.main:app --reload
-```
-
-打开以下地址：
-
-- Atoms 工作台：<http://127.0.0.1:8000>
-- API 文档：<http://127.0.0.1:8000/docs>
-- 健康检查：<http://127.0.0.1:8000/health>
-
-Atoms Demo 的前端生成体验不需要 AI API Key，注册本地账户后即可使用。
-
-## 使用指南
-
-### 从 Prompt 生成应用
-
-1. 在左侧选择一个最近项目，或点击“新建应用”。
-2. 在对话框中描述想创建的应用，也可以点击示例 Prompt。
-3. 按 `Enter` 发送；使用 `Shift + Enter` 换行。
-4. 回答 Agent 每轮提出的 1～3 个关键问题；也可以明确选择基于当前 AI 假设继续。
-5. 点击“生成完整需求方案”，审阅前端、后端、数据、安全、流程和验收范围。
-6. 只有点击“需求已定稿，开始构建”后，Agent 才会生成代码并在右侧渲染应用。
-
-可以尝试：
-
-```text
-设计一个 SaaS 数据分析仪表盘，包含收入、用户趋势和转化漏斗
-```
-
-```text
-创建一个极简风格的任务管理看板，包含待办、进行中、已完成三列
-```
-
-```text
-制作一个精品咖啡品牌落地页，包含产品、故事和订阅区域
-```
-
-### 编辑生成的应用
-
-1. 点击右侧顶部的 **Code**。
-2. 直接修改 HTML、CSS 或 JavaScript。
-3. 点击“应用并刷新预览”。
-4. 工作台会自动切回 **Preview** 并运行最新代码。
-
-### 调整预览
-
-- 使用工具栏上的设备按钮切换桌面、平板和手机宽度。
-- 点击刷新按钮重新加载当前代码。
-- 点击外部打开按钮，在独立窗口运行生成结果。
-- 点击底部“重新生成”，再次执行最近的 Prompt。
-
-## 内置生成类型
-
-系统通过 LangChain 串联三个专职 Agent。配置 DeepSeek API Key 后使用真实模型完成开放式生成；未配置时自动进入可运行的本地兜底模式，仍会产出需求链、PRD 和具备新增、状态切换、删除、实时统计的交互式应用。
-
-三阶段接口：
-
-| Agent | 接口 | 产物 |
-| --- | --- | --- |
-| 需求分析 Agent | `POST /api/generation/analyze` | 事实、假设、冲突、缺口、就绪度和最多三个关键问题 |
-| 方案 Agent | `POST /api/generation/prd` | 覆盖前后端、数据、权限、异常、验收与质量评审的完整需求方案 |
-| Builder Agent | `POST /api/generation/build` | 单文件 HTML/CSS/JavaScript 应用 |
-
-所有接口都要求 JWT 登录。项目会把原始 Prompt、多轮澄清历史、结构化需求状态、方案、生成模式和代码一起保存到 SQLite，并通过 `user_id` 隔离。
-
-原有本地生成器覆盖以下常见类型：
-
-| 类型 | 典型关键词 | 生成内容 |
-| --- | --- | --- |
-| 数据仪表盘 | 数据、SaaS、分析、收入 | 指标卡片、收入图表、动态记录 |
-| 任务看板 | 任务、看板、Todo | 待办、进行中、已完成三列视图 |
-| 品牌落地页 | 品牌、咖啡、落地页 | 品牌导航、Hero、文案与 CTA |
-| 旅行落地页 | 旅行、目的地 | 目的地主题视觉、探索入口与精选内容 |
-
-没有匹配到特定关键词时，默认生成数据仪表盘。
-
-## 技术架构
-
-```text
-浏览器
-├── Atoms 工作台
-│   ├── 项目与模板区
-│   ├── Agent 对话与生成状态
-│   ├── 多轮需求澄清与方案确认
-│   ├── 源码编辑器
-│   └── iframe 隔离预览
-│
-└── FastAPI 服务
-    ├── GET  /              工作台页面
-    ├── GET  /assets/*      前端静态资源
-    ├── GET  /health                 服务状态
-    ├── POST /api/generation/*       分析、方案与构建接口
-    ├── /api/auth/*                  邮箱验证码与 JWT 会话
-    ├── /api/projects/*              按用户隔离的项目持久化
-    └── POST /travel/plan            兼容的旅行规划 API
-```
-
-前端采用原生 HTML、CSS 和 JavaScript，无 Node.js 构建步骤。FastAPI 同时提供静态页面和原有 API 服务。
-
-## 项目结构
-
-```text
-atoms-demo/
-├── frontend/
-│   ├── index.html                # 工作台页面结构
-│   ├── styles.css                # 产品界面与响应式样式
-│   ├── generation.css           # 生成流程基础样式
-│   ├── generation-polish.css    # 澄清状态、问题和方案样式
-│   └── app.js                    # Agent 流程、生成器、编辑与预览逻辑
-├── backend/
-│   └── app/
-│       ├── agents/
-│       │   ├── app_builder.py    # 需求分析、方案与构建 Agent
-│       │   └── travel_agent.py   # 兼容的旅行规划 Agent
-│       ├── config/
-│       │   └── settings.py       # DeepSeek 配置
-│       ├── database.py           # SQLite 建表、迁移与连接
-│       └── main.py               # FastAPI API 与静态资源托管
-├── .env.example
-├── requirements.txt
-└── README.md
-```
-
-## 数据与安全
-
-- 邮箱验证码使用安全随机数生成，仅保存带服务端密钥的摘要，10 分钟过期且一次性使用。
-- 同一邮箱 60 秒内只能发送一次，15 分钟最多请求 5 次；单个验证码最多尝试 5 次。
-- JWT 存放在 `HttpOnly`、`SameSite=Strict` Cookie 中，页面脚本无法读取令牌。
-- 用户、生成代码和 Prompt 持久保存在本地 SQLite 数据库中，并按用户隔离。
-
-### 配置验证码邮件
-
-在 `.env` 中填写 `SMTP_HOST`、`SMTP_PORT`、`SMTP_USERNAME`、`SMTP_PASSWORD`、`SMTP_FROM` 和 `SMTP_USE_SSL`。未配置 SMTP 时自动使用本地开发模式，验证码会显示在登录卡片中；配置后验证码只发送到用户邮箱。
-- 生成结果运行在带有 sandbox 限制的 `iframe` 中。
-- Demo 已包含邮箱账户、JWT 会话和本地 SQLite 持久化，但不包含正式云端部署流程。
-- 不要在生成的 HTML 中写入密码、API Key 或其他敏感信息。
-
-## 可选：TravelAgent API
-
-仓库保留了原有旅行规划接口。只有使用该接口时才需要 DeepSeek API Key；Atoms 工作台本身不需要。
-
-复制环境变量示例：
-
-```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-在 `.env` 中设置：
+浏览器访问 [http://127.0.0.1:8000](http://127.0.0.1:8000)。前后端由同一 FastAPI 服务提供，不需要单独启动前端开发服务器。
 
-```dotenv
-DEEPSEEK_API_KEY=your_deepseek_api_key_here
+### 5.3 关键环境变量
+
+```ini
+APP_ENV=development
+DATA_ROOT=./data
+DATABASE_PATH=./data/atoms.db
+GENERATED_ROOT=./generated
+
+JWT_SECRET=请替换为随机长密钥
+JWT_TTL_SECONDS=604800
+
+DEEPSEEK_API_KEY=你的真实密钥
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-v4-flash
+
+SMTP_HOST=smtp.qq.com
+SMTP_PORT=465
+SMTP_USERNAME=你的发件邮箱
+SMTP_PASSWORD=邮箱服务商生成的SMTP授权码
+SMTP_FROM=你的发件邮箱
+SMTP_USE_SSL=true
 ```
 
-请求示例：
+`SMTP_PASSWORD` 是发件邮箱的 SMTP 授权码，不是用户的邮箱密码。用户只需要接收验证码。开发环境未配置 SMTP 时可使用项目提供的开发回退能力；生产环境必须配置真实 SMTP。
+
+### 5.4 Docker 启动
 
 ```bash
-curl -X POST http://127.0.0.1:8000/travel/plan \
-  -H "Content-Type: application/json" \
-  -d '{"query":"我计划 8 月去云南 7 天，预算 5000 元，喜欢自然景观。"}'
+docker build -t atoms-demo:1.0 .
+docker run -d --name atoms-demo \
+  --env-file .env.production \
+  -p 10000:10000 \
+  -v /opt/atoms-data:/var/data \
+  atoms-demo:1.0
 ```
 
-## v1.0 范围与限制
+生产部署、腾讯云更新、HTTPS、备份和回滚步骤见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
 
-当前版本专注于完整、可演示的本地产品流程：
+## 6. 测试
 
-- 未配置 `DEEPSEEK_API_KEY` 时使用本地兜底生成器；配置后由 LangChain 调用模型完成开放式需求分析、PRD 和代码生成。
-- 项目数据保存在运行服务的 SQLite 数据库中；当前版本未提供多设备公网同步。
-- 分享和部署按钮用于展示产品交互，不会执行真实云端发布。
-- 编辑器提供完整源码编辑能力，但暂不包含语法高亮、文件树和版本历史。
-- 预览适用于纯前端 HTML/CSS/JavaScript，不包含多文件打包或第三方依赖安装。
+```powershell
+cd E:\秋招\atoms\Atoms_demo
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-## 后续方向
+测试覆盖重点包括：
 
-- 增加需求版本差异对比、回滚和逐项确认
-- 支持多文件项目、文件树和语法高亮
-- 增加生成流式输出、差异对比和版本回滚
-- 支持项目导入导出和 ZIP 下载
-- 接入真实部署平台，生成可公开访问的应用链接
-- 为生成代码增加更严格的安全策略和错误诊断
+- Fact Parser 的原子事实拆分、原文证据、修正识别和 Validator；
+- 需求停止条件、阻塞问题与 Product Brief 结构；
+- 邮箱验证码自动注册、JWT 恢复和用户数据隔离；
+- 多 Agent 需求到构建流程；
+- 多种非同质化需求的真实 React/Vite 构建；
+- 编译错误与运行时错误修复；
+- Workspace 路径越界防护、局部修改和同源 Preview。
 
-## 版本
+## 7. 创新点
 
-**Atoms Demo v1.0.0** — 首个可运行版本，完成从自然语言需求到生成、编辑和预览应用的核心闭环。
+1. **解析与方案生成职责隔离**：Fact Parser 只忠实抽取原文，Product Proposal 才负责提出候选模块，避免同一次模型调用一边解释事实、一边擅自设计产品。
+2. **可追溯的原子事实**：事实包含 evidence、字符边界、状态与置信度，需求结论可以回到用户原话，而不是只能相信模型摘要。
+3. **基于决策影响的收敛机制**：不追求通用 Schema 的机械完整率，只追问会改变范围、规则、交互或验收的阻塞问题。
+4. **AI 建议与用户事实分层**：允许 AI 积极提出 V0.1 候选方案，同时清楚标记来源，兼顾创造力与可信度。
+5. **构建前的人类确认门禁**：需求未确认时不生成代码，把返工控制在成本更低的产品决策阶段。
+6. **从“代码文本”升级为“可执行证据”**：真实安装、编译、启动并用浏览器验证；构建日志和运行时错误成为 Repair Agent 的输入。
+7. **同源、鉴权的生成应用 Preview**：Preview 不绕过平台权限，项目、文件和运行实例均与用户身份绑定。
+8. **需求到修改的连续上下文**：历史事实、方案、Build Spec、文件与构建状态持续保存，后续修改可以基于已有工程局部演进。
+
+## 8. 如果继续投入，下一步如何扩展
+
+### P0：生产稳定性与安全
+
+- 将生成代码放入独立、短生命周期的容器或 microVM，限制 CPU、内存、网络、进程和文件系统权限；
+- 使用任务队列和独立 Build Worker，支持并发、重试、超时、取消与横向扩容；
+- 将 SQLite 升级为 PostgreSQL，将生成物迁移到对象存储；
+- 增加 SMTP 发送频控、验证码风控、审计日志、密钥管理和依赖安全扫描；
+- 建立数据库、生成 Workspace 和环境配置的自动备份与恢复演练。
+
+### P1：生成质量与可控性
+
+- 建立需求理解、方案质量、首轮构建成功率和修改成功率的评测集；
+- 引入需求—功能—文件—测试的双向追踪，展示每段代码对应的产品决策；
+- 增加 Git 式版本快照、可视化 Diff、一键回滚和分支方案对比；
+- 让 Agent 自动生成单元测试、端到端测试、无障碍检查和性能预算；
+- 支持更多应用模板，但模板只作为实现加速器，不反向污染需求理解。
+
+### P2：完整产品化
+
+- 支持团队空间、角色权限、评论、审批和多人协作；
+- 为每个生成应用提供独立域名、环境变量、数据库迁移与一键发布；
+- 增加流式 Agent 事件、成本/Token 可观测性、质量看板和失败诊断；
+- 支持外部数据库、支付、文件存储、企业 SSO 和第三方 API Connector；
+- 根据项目复杂度动态选择模型、Agent 数量与构建策略，控制质量、延迟和成本。
+
+## 9. 已知限制
+
+- 当前 SQLite 适合单机 v1.0，多个应用实例共享写入时应迁移到 PostgreSQL；
+- 生成代码目前与主服务处于同一宿主机资源边界，尚未达到不可信代码的强沙箱标准；
+- 首次生成需要下载 npm 依赖，速度受服务器网络和缓存影响；
+- Preview 是平台内验证环境，尚未提供生成应用的一键独立生产发布；
+- 本地规则回退用于保证 Demo 可用，复杂产品需求仍建议配置真实大模型 API；
+- 直接使用公网 IP 的 HTTPS 证书周期较短，必须确保 Caddy 自动续期正常；正式长期运营更建议绑定域名。
+
+## 10. 安全说明
+
+不要提交以下内容：
+
+- `.env`、`.env.production`；
+- DeepSeek 或其他模型 API Key；
+- JWT Secret；
+- SMTP 授权码；
+- SQLite 数据库文件；
+- 用户生成的 Workspace 与构建产物。
+
+仓库中的 `.env.example` 只应包含变量名和安全占位符。
+
+## 11. 项目结构
+
+```text
+Atoms_demo/
+├─ backend/app/
+│  ├─ agents/              # Fact Parser、需求收敛、Brief、Coding Agent
+│  ├─ main.py              # API、鉴权、项目、构建与 Preview 路由
+│  ├─ database.py          # SQLite 初始化与持久化
+│  └─ email_service.py     # 邮箱验证码发送
+├─ frontend/               # Atoms 工作台界面
+├─ tests/                  # 需求语义、鉴权、构建、修复与 Preview 测试
+├─ Dockerfile
+├─ render.yaml             # 可选 Render Blueprint
+├─ DEPLOYMENT.md
+└─ README.md
+```
+
+## 12. License
+
+当前仓库尚未声明开源许可证。在添加明确的 LICENSE 文件前，默认保留全部权利。
