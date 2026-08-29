@@ -1,4 +1,5 @@
 import unittest
+import shutil
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -12,6 +13,10 @@ class UserIsolationTest(unittest.TestCase):
         cls.test_data_directory = Path(__file__).parent / ".tmp"
         cls.test_data_directory.mkdir(exist_ok=True)
         database_module.DATABASE_PATH = cls.test_data_directory / "isolation.db"
+        from backend.app.agents import agentic_generation
+        cls.agentic_generation = agentic_generation
+        cls.original_generated_root = agentic_generation.GENERATED_ROOT
+        agentic_generation.GENERATED_ROOT = cls.test_data_directory / "generated"
 
         from backend.app.main import app
 
@@ -28,6 +33,8 @@ class UserIsolationTest(unittest.TestCase):
             path = Path(f"{database_module.DATABASE_PATH}{suffix}")
             if path.exists():
                 path.unlink()
+        shutil.rmtree(cls.test_data_directory / "generated", ignore_errors=True)
+        cls.agentic_generation.GENERATED_ROOT = cls.original_generated_root
         cls.test_data_directory.rmdir()
 
     @staticmethod
@@ -63,6 +70,31 @@ class UserIsolationTest(unittest.TestCase):
         remaining = self.client_a.get("/api/projects").json()["projects"]
         self.assertEqual(len(remaining), 1)
         self.assertEqual(remaining[0]["title"], "Alice only")
+
+    def test_generated_dist_preview_is_same_origin_and_user_isolated(self) -> None:
+        created = self.client_a.post(
+            "/api/projects",
+            json={"title": "Generated preview", "prompt": "preview", "code": ""},
+        )
+        self.assertEqual(created.status_code, 201, created.text)
+        project_id = created.json()["project"]["id"]
+        user = self.client_a.get("/api/auth/me").json()["user"]
+        workspace = self.agentic_generation.build_manager.workspace_for(user["id"], project_id)
+        dist = workspace / "dist"
+        (dist / "assets").mkdir(parents=True)
+        (dist / "index.html").write_text('<div id="root">deployed preview</div><script type="module" src="./assets/app.js"></script>', encoding="utf-8")
+        (dist / "assets" / "app.js").write_text("document.body.dataset.ready='true'", encoding="utf-8")
+
+        index = self.client_a.get(f"/generated-preview/{project_id}/")
+        asset = self.client_a.get(f"/generated-preview/{project_id}/assets/app.js")
+        denied = self.client_b.get(f"/generated-preview/{project_id}/")
+        self.assertEqual(index.status_code, 200, index.text)
+        self.assertIn("deployed preview", index.text)
+        self.assertEqual(asset.status_code, 200, asset.text)
+        self.assertIn("dataset.ready", asset.text)
+        self.assertEqual(denied.status_code, 404)
+        self.assertEqual(self.client_a.delete(f"/api/projects/{project_id}").status_code, 200)
+        shutil.rmtree(workspace, ignore_errors=True)
 
     def test_three_agent_pipeline_generates_runnable_interactive_demo(self) -> None:
         prompt = "创建一个可以添加、完成和删除学习目标的管理应用"

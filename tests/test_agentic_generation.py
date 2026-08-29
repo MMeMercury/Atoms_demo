@@ -65,6 +65,7 @@ class AgenticGenerationTests(unittest.TestCase):
         self.assertTrue(spec.prototypeConstraints.mockDataAllowed)
         self.assertIn("src/App.tsx", tools.list_files())
         self.assertIn("src/generatedConfig.ts", tools.list_files())
+        self.assertIn("base: './'", tools.read_file("vite.config.ts"))
         self.assertGreaterEqual(len(plan.files), 9)
         config = tools.read_file("src/generatedConfig.ts")
         for expected in ("市场信息筛选", "摘要与白话解读", "市场变化视角"):

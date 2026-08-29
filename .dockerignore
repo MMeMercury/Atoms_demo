@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+__pycache__
+*.py[cod]
+.pytest_cache
+.tmp
+data
+generated
+node_modules
+tests/.tmp

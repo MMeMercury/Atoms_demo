@@ -7,7 +7,10 @@ import hashlib
 import hmac
 import secrets
 import smtplib
+import shutil
+import os
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse, JSONResponse
@@ -21,22 +24,27 @@ from backend.app.agents.agentic_generation import build_manager
 from backend.app.auth import JWT_SECRET, AuthUser, create_access_token, current_user, hash_password, verify_password
 from backend.app.database import database, initialize_database
 from backend.app.email_service import send_verification_email, smtp_is_configured
+from backend.app.config.settings import APP_ENV, DATABASE_PATH, GENERATED_ROOT
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        yield
+    finally:
+        build_manager.shutdown()
 
 
 app = FastAPI(
     title="TravelAgent API",
     description="使用 DeepSeek 生成个性化旅行计划。",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 initialize_database()
-
-
-@app.on_event("shutdown")
-def shutdown_generated_previews() -> None:
-    build_manager.shutdown()
 
 
 class TripPlanRequest(BaseModel):
@@ -127,7 +135,7 @@ def validate_email(email: str) -> str:
 def set_auth_cookie(response: Response, token: str) -> None:
     response.set_cookie(
         "atoms_token", token, max_age=7 * 24 * 60 * 60, httponly=True,
-        samesite="strict", secure=False, path="/",
+        samesite="strict", secure=APP_ENV == "production", path="/",
     )
 
 
@@ -437,17 +445,39 @@ def start_agentic_build(request: AgenticBuildRequest, user: AuthUser = Depends(c
 @app.get("/api/agentic-builds/{project_id}", tags=["Agentic Build"])
 def get_agentic_build(project_id: int, user: AuthUser = Depends(current_user)) -> dict:
     row = owned_project(project_id, user)
-    if row["build_state"] == "PREVIEW_READY" and project_id not in build_manager.preview_processes:
-        workspace = Path(row["workspace_path"])
-        if workspace.is_dir() and (workspace / "dist").is_dir():
-            try:
-                preview = build_manager.start_preview(project_id, workspace)
-                with database() as connection:
-                    connection.execute("UPDATE projects SET preview_url = ? WHERE id = ?", (preview.url, project_id))
-                row = owned_project(project_id, user)
-            except Exception:
-                pass
+    if row["build_state"] == "PREVIEW_READY":
+        dist = build_manager.workspace_for(user.id, project_id) / "dist"
+        public_url = f"/generated-preview/{project_id}/"
+        if dist.is_dir() and row["preview_url"] != public_url:
+            with database() as connection:
+                connection.execute("UPDATE projects SET preview_url = ? WHERE id = ? AND user_id = ?", (public_url, project_id, user.id))
+            row = owned_project(project_id, user)
     return build_payload(row)
+
+
+def generated_dist(project_id: int, user: AuthUser) -> Path:
+    owned_project(project_id, user)
+    dist = (build_manager.workspace_for(user.id, project_id) / "dist").resolve()
+    if not dist.is_dir() or not (dist / "index.html").is_file():
+        raise HTTPException(status_code=404, detail="生成应用尚未构建。")
+    return dist
+
+
+@app.get("/generated-preview/{project_id}/", include_in_schema=False)
+def generated_preview_index(project_id: int, user: AuthUser = Depends(current_user)) -> Response:
+    index = generated_dist(project_id, user) / "index.html"
+    html = index.read_text(encoding="utf-8").replace('src="/assets/', 'src="./assets/').replace('href="/assets/', 'href="./assets/')
+    return Response(content=html, media_type="text/html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/generated-preview/{project_id}/{asset_path:path}", include_in_schema=False)
+def generated_preview_asset(project_id: int, asset_path: str, user: AuthUser = Depends(current_user)) -> FileResponse:
+    dist = generated_dist(project_id, user)
+    relative = asset_path.replace("\\", "/").lstrip("/")
+    target = (dist / relative).resolve()
+    if dist not in target.parents or not target.is_file():
+        raise HTTPException(status_code=404, detail="Preview 文件不存在。")
+    return FileResponse(target, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/agentic-builds/{project_id}/files", tags=["Agentic Build"])
@@ -481,8 +511,26 @@ def modify_generated_product(project_id: int, request: ModifyProductRequest, use
 
 
 @app.get("/health", tags=["系统"])
-def health_check() -> dict[str, str]:
-    return {"status": "ok"}
+@app.get("/api/health", tags=["System"])
+def health_check() -> dict[str, Any]:
+    checks: dict[str, Any] = {}
+    try:
+        with database() as connection:
+            connection.execute("SELECT 1").fetchone()
+        checks["database"] = "ok"
+    except Exception as exc:
+        checks["database"] = f"error: {exc}"
+    checks["node"] = "ok" if (shutil.which("npm") or shutil.which("npm.cmd")) else "missing"
+    chrome_candidates = [shutil.which("chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), "/usr/bin/chromium", "/usr/bin/chromium-browser", r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
+    checks["browser"] = "ok" if any(path and Path(path).is_file() for path in chrome_candidates) else "missing"
+    try:
+        GENERATED_ROOT.mkdir(parents=True, exist_ok=True)
+        checks["generatedStorage"] = "ok" if os.access(GENERATED_ROOT, os.W_OK) else "read-only"
+    except Exception as exc:
+        checks["generatedStorage"] = f"error: {exc}"
+    if not all(value == "ok" for value in checks.values()):
+        raise HTTPException(status_code=503, detail={"status": "degraded", "checks": checks})
+    return {"status": "ok", "environment": APP_ENV, "checks": checks, "databasePath": str(DATABASE_PATH), "generatedRoot": str(GENERATED_ROOT)}
 
 
 @app.post("/travel/plan", response_model=TripPlanResponse, tags=["旅行规划"])

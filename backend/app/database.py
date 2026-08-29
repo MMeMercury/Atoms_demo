@@ -1,16 +1,13 @@
 import sqlite3
 from contextlib import contextmanager
-from pathlib import Path
 from typing import Iterator
 
-
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
-DATABASE_PATH = DATA_DIR / "atoms.db"
+from backend.app.config.settings import DATABASE_PATH
 
 
 @contextmanager
 def database() -> Iterator[sqlite3.Connection]:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(DATABASE_PATH, timeout=10)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")

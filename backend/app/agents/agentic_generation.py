@@ -21,6 +21,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.database import database
+from backend.app.config.settings import GENERATED_ROOT
 
 
 ProjectBuildState = Literal[
@@ -29,8 +30,6 @@ ProjectBuildState = Literal[
     "PREVIEW_READY", "MODIFYING", "FAILED",
 ]
 MAX_REPAIR_ATTEMPTS = 3
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-GENERATED_ROOT = PROJECT_ROOT / "generated"
 
 
 class BuildProject(BaseModel):
@@ -161,6 +160,7 @@ def _browser_executable() -> str | None:
         shutil.which("chrome"), shutil.which("msedge"), shutil.which("chromium"),
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome",
     ]
     return next((str(path) for path in candidates if path and Path(path).is_file()), None)
 
@@ -501,7 +501,7 @@ class CodingAgent:
             "package.json": json.dumps(package, ensure_ascii=False, indent=2),
             "index.html": '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Atoms Generated App</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>',
             "tsconfig.json": json.dumps({"compilerOptions": {"target": "ES2020", "useDefineForClassFields": True, "lib": ["ES2020", "DOM", "DOM.Iterable"], "allowJs": False, "skipLibCheck": True, "esModuleInterop": True, "allowSyntheticDefaultImports": True, "strict": True, "forceConsistentCasingInFileNames": True, "module": "ESNext", "moduleResolution": "Bundler", "resolveJsonModule": True, "isolatedModules": True, "noEmit": True, "jsx": "react-jsx"}, "include": ["src"], "references": []}, indent=2),
-            "vite.config.ts": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nexport default defineConfig({ plugins: [react()] })\n",
+            "vite.config.ts": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nexport default defineConfig({ base: './', plugins: [react()] })\n",
             "src/main.tsx": "import React from 'react'\nimport ReactDOM from 'react-dom/client'\nimport App from './App'\nimport './base.css'\nimport './App.css'\nconst root=document.getElementById('root')\nif(!root) throw new Error('Runtime scaffold: #root not found')\nReactDOM.createRoot(root).render(<React.StrictMode><App /></React.StrictMode>)\n",
             "src/vite-env.d.ts": "/// <reference types=\"vite/client\" />\n",
             "src/base.css": ":root{font-family:Inter,system-ui,sans-serif;color-scheme:dark}*{box-sizing:border-box}html,body,#root{margin:0;min-width:320px;min-height:100%}body{min-height:100vh}button,input{font:inherit}\n",
@@ -727,9 +727,11 @@ class AgenticBuildManager:
                     connection.execute("UPDATE projects SET build_error = ? WHERE id = ?", (validation.model_dump_json(), project_id))
                 self._event(project_id, "FAILED", "Generated Application Blank Preview", validation=validation.model_dump())
                 return
+            self.stop_preview(project_id)
+            public_preview_url = f"/generated-preview/{project_id}/"
             with database() as connection:
-                connection.execute("UPDATE projects SET preview_url = ?, build_error = '', requirement_status = 'preview_ready' WHERE id = ?", (preview.url, project_id))
-            self._event(project_id, "PREVIEW_READY", "Generated Application 已通过 Browser Runtime Validation", previewUrl=preview.url, validation=validation.model_dump())
+                connection.execute("UPDATE projects SET preview_url = ?, build_error = '', requirement_status = 'preview_ready' WHERE id = ?", (public_preview_url, project_id))
+            self._event(project_id, "PREVIEW_READY", "Generated Application 已通过 Browser Runtime Validation", previewUrl=public_preview_url, validation=validation.model_dump())
         except Exception as exc:
             with database() as connection:
                 connection.execute("UPDATE projects SET build_error = ? WHERE id = ?", (str(exc), project_id))
@@ -807,9 +809,11 @@ class AgenticBuildManager:
             if not validation.success:
                 self.stop_preview(project_id)
                 raise RuntimeError(validation.model_dump_json())
+            self.stop_preview(project_id)
+            public_preview_url = f"/generated-preview/{project_id}/"
             with database() as connection:
-                connection.execute("UPDATE projects SET preview_url = ?, build_error = '' WHERE id = ?", (preview.url, project_id))
-            self._event(project_id, "PREVIEW_READY", "局部修改已应用并通过 Runtime Validation", previewUrl=preview.url, files=changed, validation=validation.model_dump())
+                connection.execute("UPDATE projects SET preview_url = ?, build_error = '' WHERE id = ?", (public_preview_url, project_id))
+            self._event(project_id, "PREVIEW_READY", "局部修改已应用并通过 Runtime Validation", previewUrl=public_preview_url, files=changed, validation=validation.model_dump())
         except Exception as exc:
             with database() as connection:
                 connection.execute("UPDATE projects SET build_error = ? WHERE id = ?", (str(exc), project_id))
