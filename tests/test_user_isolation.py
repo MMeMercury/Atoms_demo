@@ -13,6 +13,7 @@ class UserIsolationTest(unittest.TestCase):
         cls.test_data_directory = Path(__file__).parent / ".tmp"
         cls.test_data_directory.mkdir(exist_ok=True)
         database_module.DATABASE_PATH = cls.test_data_directory / "isolation.db"
+        database_module.initialize_database()
         from backend.app.agents import agentic_generation
         cls.agentic_generation = agentic_generation
         cls.original_generated_root = agentic_generation.GENERATED_ROOT

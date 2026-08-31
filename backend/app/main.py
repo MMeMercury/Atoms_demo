@@ -12,7 +12,7 @@ import os
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -23,8 +23,20 @@ from backend.app.agents.fact_parser import extract_requirement_facts
 from backend.app.agents.agentic_generation import build_manager
 from backend.app.auth import JWT_SECRET, AuthUser, create_access_token, current_user, hash_password, verify_password
 from backend.app.database import database, initialize_database
-from backend.app.email_service import send_verification_email, smtp_is_configured
-from backend.app.config.settings import APP_ENV, DATABASE_PATH, GENERATED_ROOT
+from backend.app.email_service import (
+    EmailRecipientRejected,
+    EmailTransportError,
+    email_is_configured,
+    send_verification_email,
+)
+from backend.app.email_validation import InvalidEmailAddress, normalize_email_address, validate_email_domain
+from backend.app.config.settings import (
+    APP_ENV,
+    DATABASE_PATH,
+    EMAIL_VALIDATE_MX,
+    EMAIL_WEBHOOK_SECRET,
+    GENERATED_ROOT,
+)
 
 
 @asynccontextmanager
@@ -121,14 +133,23 @@ class EmailCodeVerifyRequest(EmailCodeRequest):
     code: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
 
 
+class EmailDeliveryEvent(BaseModel):
+    delivery_id: str = Field(default="", max_length=128)
+    message_id: str = Field(default="", max_length=512)
+    status: str = Field(max_length=30)
+    reason: str = Field(default="", max_length=1000)
+    code: str = Field(default="", max_length=100)
+
+
 def public_user(row: sqlite3.Row) -> dict[str, str | int]:
     return {"id": row["id"], "name": row["name"], "email": row["email"]}
 
 
 def validate_email(email: str) -> str:
-    normalized = email.strip().lower()
-    if normalized.count("@") != 1 or "." not in normalized.split("@", 1)[1]:
-        raise HTTPException(status_code=422, detail="请输入有效的邮箱地址。")
+    try:
+        normalized = normalize_email_address(email)
+    except InvalidEmailAddress as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return normalized
 
 
@@ -146,7 +167,21 @@ def verification_hash(email: str, code: str) -> str:
 @app.post("/api/auth/email-code", tags=["认证"])
 def request_email_code(request: EmailCodeRequest) -> dict:
     email = validate_email(request.email)
+    provider_configured = email_is_configured()
+    if APP_ENV == "production" and not provider_configured:
+        raise HTTPException(
+            status_code=503,
+            detail="生产邮件服务尚未完整配置，请联系管理员。",
+        )
+    if provider_configured and EMAIL_VALIDATE_MX:
+        mail_status = validate_email_domain(email)
+        if mail_status == "undeliverable":
+            raise HTTPException(
+                status_code=422,
+                detail="该邮箱域名没有可用的邮件服务器，请检查邮箱地址。",
+            )
     now = int(time.time())
+    delivery_id = secrets.token_urlsafe(24)
     with database() as connection:
         latest = connection.execute(
             "SELECT created_at FROM email_verification_codes WHERE email = ? ORDER BY created_at DESC LIMIT 1",
@@ -161,18 +196,190 @@ def request_email_code(request: EmailCodeRequest) -> dict:
         if recent_count >= 5:
             raise HTTPException(status_code=429, detail="验证码请求次数过多，请 15 分钟后再试。")
         code = f"{secrets.randbelow(1_000_000):06d}"
-        connection.execute(
+        cursor = connection.execute(
             "INSERT INTO email_verification_codes (email, code_hash, expires_at, created_at) VALUES (?, ?, ?, ?)",
             (email, verification_hash(email, code), now + 600, now),
         )
+        verification_id = int(cursor.lastrowid)
+        connection.execute(
+            """
+            INSERT INTO email_deliveries
+                (id, email, verification_code_id, status, created_at, updated_at)
+            VALUES (?, ?, ?, 'submitting', ?, ?)
+            """,
+            (delivery_id, email, verification_id, now, now),
+        )
     try:
-        send_verification_email(email, code)
-    except (OSError, smtplib.SMTPException) as exc:
+        submission = send_verification_email(email, code, delivery_id)
+    except (smtplib.SMTPRecipientsRefused, EmailRecipientRejected) as exc:
+        failure_code = getattr(exc, "code", "recipient_refused")
+        with database() as connection:
+            connection.execute(
+                "UPDATE email_deliveries SET status = 'rejected', failure_code = ?, failure_reason = ?, updated_at = ? WHERE id = ?",
+                (failure_code, "收件服务器拒绝了该邮箱地址。", int(time.time()), delivery_id),
+            )
+            connection.execute("DELETE FROM email_verification_codes WHERE id = ?", (verification_id,))
+        raise HTTPException(
+            status_code=422,
+            detail="邮件服务器拒绝了该收件地址，请检查邮箱是否正确。",
+        ) from exc
+    except (OSError, smtplib.SMTPException, EmailTransportError) as exc:
+        failure_code = getattr(exc, "code", "email_transport_error")
+        with database() as connection:
+            connection.execute(
+                "UPDATE email_deliveries SET status = 'failed', failure_code = ?, failure_reason = ?, updated_at = ? WHERE id = ?",
+                (failure_code, "邮件服务暂时不可用。", int(time.time()), delivery_id),
+            )
+            connection.execute("DELETE FROM email_verification_codes WHERE id = ?", (verification_id,))
         raise HTTPException(status_code=503, detail="验证码邮件暂时无法发送，请稍后重试。") from exc
-    result = {"ok": True, "expires_in": 600, "message": "验证码已发送，请检查邮箱。"}
-    if not smtp_is_configured():
+    with database() as connection:
+        connection.execute(
+            "UPDATE email_deliveries SET status = ?, provider_message_id = ?, updated_at = ? WHERE id = ?",
+            (submission.status, submission.message_id, int(time.time()), delivery_id),
+        )
+    result = {
+        "ok": True,
+        "expires_in": 600,
+        "delivery_id": delivery_id,
+        "delivery_status": submission.status,
+        "message": "验证码邮件已提交发送，请检查收件箱和垃圾邮件。",
+    }
+    if not provider_configured:
         result.update({"dev_code": code, "message": "开发模式：验证码已显示在页面中。"})
     return result
+
+
+@app.get("/api/auth/email-code/status/{delivery_id}", tags=["认证"])
+def email_delivery_status(delivery_id: str) -> dict:
+    with database() as connection:
+        delivery = connection.execute(
+            "SELECT status, failure_reason, updated_at FROM email_deliveries WHERE id = ?",
+            (delivery_id,),
+        ).fetchone()
+    if not delivery:
+        raise HTTPException(status_code=404, detail="未找到该邮件发送记录。")
+    messages = {
+        "submitting": "验证码邮件正在提交。",
+        "accepted": "验证码邮件已提交发送，最终投递状态仍可能稍后变化。",
+        "development": "开发模式验证码已生成。",
+        "delivered": "验证码邮件已送达。",
+        "bounced": "邮件投递失败，该邮箱可能不存在或无法接收邮件。",
+        "rejected": "邮件服务器拒绝了该邮箱地址。",
+        "failed": "邮件服务暂时不可用，请重新发送。",
+    }
+    return {
+        "status": delivery["status"],
+        "message": delivery["failure_reason"] or messages.get(delivery["status"], "邮件状态已更新。"),
+        "updated_at": delivery["updated_at"],
+    }
+
+
+@app.post("/api/internal/email-events", include_in_schema=False)
+def receive_email_delivery_event(
+    event: EmailDeliveryEvent,
+    x_atoms_email_webhook_secret: str = Header(default=""),
+) -> dict:
+    if not EMAIL_WEBHOOK_SECRET:
+        raise HTTPException(status_code=404, detail="Not found")
+    if not hmac.compare_digest(x_atoms_email_webhook_secret, EMAIL_WEBHOOK_SECRET):
+        raise HTTPException(status_code=401, detail="Invalid webhook secret")
+    normalized_status = event.status.strip().lower()
+    if normalized_status not in {"accepted", "delivered", "bounced", "rejected", "failed"}:
+        raise HTTPException(status_code=422, detail="Unsupported delivery status")
+    if not event.delivery_id and not event.message_id:
+        raise HTTPException(status_code=422, detail="delivery_id or message_id is required")
+    now = int(time.time())
+    with database() as connection:
+        if event.delivery_id:
+            delivery = connection.execute(
+                "SELECT id, verification_code_id FROM email_deliveries WHERE id = ?",
+                (event.delivery_id,),
+            ).fetchone()
+        else:
+            delivery = connection.execute(
+                "SELECT id, verification_code_id FROM email_deliveries WHERE provider_message_id = ?",
+                (event.message_id,),
+            ).fetchone()
+        if not delivery:
+            raise HTTPException(status_code=404, detail="Delivery not found")
+        connection.execute(
+            "UPDATE email_deliveries SET status = ?, failure_code = ?, failure_reason = ?, updated_at = ? WHERE id = ?",
+            (normalized_status, event.code, event.reason, now, delivery["id"]),
+        )
+        if normalized_status in {"bounced", "rejected", "failed"} and delivery["verification_code_id"]:
+            connection.execute(
+                "UPDATE email_verification_codes SET used_at = ? WHERE id = ? AND used_at IS NULL",
+                (now, delivery["verification_code_id"]),
+            )
+    return {"ok": True}
+
+
+@app.post("/api/internal/email-events/tencent-ses", include_in_schema=False)
+def receive_tencent_ses_event(event: dict[str, Any], token: str = Query(default="")) -> dict:
+    if not EMAIL_WEBHOOK_SECRET:
+        raise HTTPException(status_code=404, detail="Not found")
+    if not hmac.compare_digest(token, EMAIL_WEBHOOK_SECRET):
+        raise HTTPException(status_code=401, detail="Invalid webhook token")
+
+    event_type = str(event.get("event") or "").strip().lower()
+    status_map = {
+        "delivered": "delivered",
+        "deferred": "accepted",
+        "bounce": "bounced",
+        "dropped": "rejected",
+    }
+    normalized_status = status_map.get(event_type)
+    if not normalized_status:
+        return {"ok": True, "ignored": True}
+
+    custom_delivery_id = ""
+    for key, value in event.items():
+        if key.lower() == "x-tencentcloudses-cb-deliveryid":
+            custom_delivery_id = str(value or "").strip()
+            break
+    callback_message_id = str(event.get("messageId") or "").strip()
+    if not custom_delivery_id and not callback_message_id:
+        raise HTTPException(status_code=422, detail="Tencent SES callback has no delivery identifier")
+
+    reason = str(event.get("reason") or "").strip()[:1000]
+    if event_type == "deferred" and not reason:
+        reason = "收件服务商暂时延迟投递，腾讯云 SES 正在重试。"
+    failure_code = ""
+    if normalized_status in {"bounced", "rejected"}:
+        failure_code = str(event.get("bounceType") or event_type).strip()[:100]
+    callback_email = str(event.get("email") or "").strip().lower()
+    now = int(time.time())
+    with database() as connection:
+        if custom_delivery_id:
+            delivery = connection.execute(
+                "SELECT id, email, verification_code_id FROM email_deliveries WHERE id = ?",
+                (custom_delivery_id,),
+            ).fetchone()
+        else:
+            message_candidates = {
+                callback_message_id,
+                callback_message_id.strip("<>"),
+                f"<{callback_message_id.strip('<>')}>",
+            }
+            placeholders = ",".join("?" for _ in message_candidates)
+            delivery = connection.execute(
+                f"SELECT id, email, verification_code_id FROM email_deliveries WHERE provider_message_id IN ({placeholders})",
+                tuple(message_candidates),
+            ).fetchone()
+        if not delivery:
+            raise HTTPException(status_code=404, detail="Delivery not found")
+        if callback_email and callback_email != str(delivery["email"]).lower():
+            raise HTTPException(status_code=409, detail="Callback recipient does not match delivery")
+        connection.execute(
+            "UPDATE email_deliveries SET status = ?, failure_code = ?, failure_reason = ?, updated_at = ? WHERE id = ?",
+            (normalized_status, failure_code, reason, now, delivery["id"]),
+        )
+        if normalized_status in {"bounced", "rejected"} and delivery["verification_code_id"]:
+            connection.execute(
+                "UPDATE email_verification_codes SET used_at = ? WHERE id = ? AND used_at IS NULL",
+                (now, delivery["verification_code_id"]),
+            )
+    return {"ok": True, "status": normalized_status}
 
 
 @app.post("/api/auth/email-code/verify", tags=["认证"])

@@ -103,6 +103,14 @@ Coding Agent 不再只返回单文件 HTML，而是创建独立的 React + TypeS
 - 生成的 Workspace 与 Preview 同样校验项目所有权；
 - 生产数据统一挂载到 `/var/data`，容器重启后仍保留。
 
+### 2.6 邮箱投递状态与退信处理
+
+验证码发送不再把服务商接受误写成“邮件已经送达”。系统会先执行严格的邮箱格式校验，并在生产邮件模式下检查收件域是否发布 MX 记录。没有邮件服务器的域名会在发送前被拒绝；服务商当场拒绝收件人时，页面显示明确提示，并立即使本次验证码失效，不会占用重试限额。
+
+生产推荐使用腾讯云 SES SendEmail API。验证码通过审核后的触发类模板发送，API 请求携带唯一 RFC Message-ID 和 `X-Tencentcloudses-Cb-DeliveryId`。每次发送都会写入 `email_deliveries`，状态区分 `submitting`、`accepted`、`delivered`、`bounced`、`rejected` 和 `failed`。前端查询投递状态；腾讯云回调的 `delivered`、`deferred`、`bounce` 和 `dropped` 事件会更新状态，硬退信或丢弃会立即使验证码失效。
+
+MX 只能证明域名能够接收邮件，不能证明某个具体邮箱账号存在。兼容 SMTP 模式只表示邮件已被提交；腾讯云 SES 模式则通过 Delivery/Bounce Webhook 获得最终状态。回调 URL 使用随机 Token，回调中的 delivery ID 和收件地址还必须与数据库记录一致，重复事件可以幂等处理。
+
 ## 3. 当前完成度
 
 | 能力 | 状态 | v1.0 说明 |
@@ -202,15 +210,24 @@ SERPER_API_KEY=
 BING_SEARCH_API_KEY=
 BING_SEARCH_ENDPOINT=https://api.bing.microsoft.com/v7.0/search
 
-SMTP_HOST=smtp.qq.com
-SMTP_PORT=465
-SMTP_USERNAME=你的发件邮箱
-SMTP_PASSWORD=邮箱服务商生成的SMTP授权码
-SMTP_FROM=你的发件邮箱
-SMTP_USE_SSL=true
+EMAIL_PROVIDER=tencent_ses
+TENCENTCLOUD_SECRET_ID=腾讯云CAM子用户SecretId
+TENCENTCLOUD_SECRET_KEY=腾讯云CAM子用户SecretKey
+TENCENT_SES_REGION=ap-guangzhou
+TENCENT_SES_FROM=Atoms <noreply@mail.你的已验证域名>
+TENCENT_SES_TEMPLATE_ID=审核通过的验证码模板ID
+TENCENT_SES_REPLY_TO=
+EMAIL_VALIDATE_MX=true
+EMAIL_WEBHOOK_SECRET=替换为随机长密钥
 ```
 
-`SMTP_PASSWORD` 是发件邮箱的 SMTP 授权码，不是用户的邮箱密码。用户只需要接收验证码。开发环境未配置 SMTP 时可使用项目提供的开发回退能力；生产环境必须配置真实 SMTP。
+腾讯云 SES 必须先验证发信域名、创建发信地址并审核验证码模板。网站仍可继续使用公网 IP，发信域名仅用于邮件身份。腾讯云控制台中的回调地址配置为：
+
+```text
+https://43.132.193.36/api/internal/email-events/tencent-ses?token=与EMAIL_WEBHOOK_SECRET相同的URL编码值
+```
+
+模板至少提供 `{{code}}` 和 `{{expires_minutes}}` 两个变量。建议给 API 密钥使用只允许 SES 发信的 CAM 子用户，不要使用主账号密钥。开发环境未完整配置 SES 时会保留页面显示验证码的本地回退；生产环境不得依赖该回退。需要暂时保留 QQ 邮箱时可将 `EMAIL_PROVIDER=smtp` 并继续使用原 SMTP 变量，但此模式不能把异步退信实时返回页面。
 
 ### 5.4 Docker 启动
 

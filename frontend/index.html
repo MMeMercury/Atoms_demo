@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/assets/styles.css" />
   <link rel="stylesheet" href="/assets/auth.css" />
   <link rel="stylesheet" href="/assets/auth-otp.css" />
+  <link rel="stylesheet" href="/assets/email-delivery.css" />
   <link rel="stylesheet" href="/assets/generation.css" />
   <link rel="stylesheet" href="/assets/generation-polish.css" />
   <link rel="stylesheet" href="/assets/parser-trace.css" />
@@ -92,6 +93,7 @@
         <label>邮箱<input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
         <div class="code-row hidden" id="codeRow"><label>6 位验证码<input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><button type="button" id="resendCode" disabled>重新发送 <span id="countdown"></span></button></div>
         <div class="dev-code hidden" id="devCode"></div>
+        <p class="auth-delivery-status" id="authDeliveryStatus" aria-live="polite"></p>
         <p class="auth-error" id="authError"></p>
         <button class="auth-submit" id="authSubmit" type="submit">获取邮箱验证码</button>
       </form>

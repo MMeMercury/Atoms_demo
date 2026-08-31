@@ -43,13 +43,30 @@ DEEPSEEK_API_KEY=replace-with-your-key
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-v4-flash
 
-SMTP_HOST=smtp.qq.com
-SMTP_PORT=465
-SMTP_USERNAME=your-sender-email
-SMTP_PASSWORD=your-smtp-authorization-code
-SMTP_FROM=your-sender-email
-SMTP_USE_SSL=true
+EMAIL_PROVIDER=tencent_ses
+TENCENTCLOUD_SECRET_ID=replace-with-cam-subuser-secret-id
+TENCENTCLOUD_SECRET_KEY=replace-with-cam-subuser-secret-key
+TENCENT_SES_REGION=ap-guangzhou
+TENCENT_SES_FROM=Atoms <noreply@mail.your-verified-domain.example>
+TENCENT_SES_TEMPLATE_ID=replace-with-approved-template-id
+TENCENT_SES_REPLY_TO=
+EMAIL_VALIDATE_MX=true
+EMAIL_WEBHOOK_SECRET=replace-with-a-long-random-secret
 ```
+
+Tencent SES setup before deployment:
+
+1. Verify a sending domain in Tencent Cloud SES. This is separate from the web URL; the site may continue using the public IP.
+2. Create a sender such as `noreply@mail.example.com`.
+3. Create and obtain approval for a trigger template containing `{{code}}` and `{{expires_minutes}}`.
+4. Create a least-privilege CAM sub-user for SES API sending and place its keys only in `.env.production`.
+5. Configure the SES account-level or sender-level callback URL as:
+
+```text
+https://43.132.193.36/api/internal/email-events/tencent-ses?token=<URL-encoded EMAIL_WEBHOOK_SECRET>
+```
+
+The adapter maps Tencent SES `delivered`, `deferred`, `bounce`, and `dropped` events to the persisted delivery state. Open, click, spam and unsubscribe events are acknowledged but ignored by the OTP flow.
 
 ### 2. Build and run the service
 
@@ -133,7 +150,7 @@ Recreating the container does not delete `/opt/atoms-data`. Back up that directo
 
    - `JWT_SECRET`: a long random production secret.
    - `DEEPSEEK_API_KEY`.
-   - `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`.
+   - `TENCENTCLOUD_SECRET_ID`, `TENCENTCLOUD_SECRET_KEY`, `TENCENT_SES_FROM`, `TENCENT_SES_TEMPLATE_ID`, and `EMAIL_WEBHOOK_SECRET`.
 
 5. Keep the persistent disk mounted at `/var/data`.
 6. Deploy and wait for `/api/health` to report all checks as `ok`.
@@ -158,7 +175,7 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-v4-flash
 ```
 
-SMTP variables are required for real email verification. Without SMTP, the application uses its local development verification-code behavior and must not be considered production-ready.
+Tencent SES variables are required for production email verification. Without a fully configured provider, the application uses its local development verification-code behavior and must not be considered production-ready.
 
 ## Local Docker verification
 

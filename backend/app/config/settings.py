@@ -11,6 +11,8 @@ APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 DATA_ROOT = Path(os.getenv("DATA_ROOT", str(PROJECT_ROOT / "data"))).expanduser().resolve()
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH", str(DATA_ROOT / "atoms.db"))).expanduser().resolve()
 GENERATED_ROOT = Path(os.getenv("GENERATED_ROOT", str(PROJECT_ROOT / "generated"))).expanduser().resolve()
+EMAIL_VALIDATE_MX = os.getenv("EMAIL_VALIDATE_MX", "true").strip().lower() == "true"
+EMAIL_WEBHOOK_SECRET = os.getenv("EMAIL_WEBHOOK_SECRET", "").strip()
 
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")

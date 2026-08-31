@@ -424,6 +424,8 @@ $('#deployButton').onclick=()=>toast('Demo 已可在本地分享预览');
 
 let authStep='email';
 let resendTimer=null;
+let deliveryPollTimer=null;
+let currentDeliveryId='';
 function startCountdown(seconds=60){
   clearInterval(resendTimer); const button=$('#resendCode'); button.disabled=true;
   const update=()=>{if(seconds<=0){clearInterval(resendTimer);button.disabled=false;$('#countdown').textContent='';return;}$('#countdown').textContent=`(${seconds}s)`;seconds-=1;};
@@ -431,8 +433,26 @@ function startCountdown(seconds=60){
 }
 function resetEmailAuth(){
   authStep='email';$('#authEmail').disabled=false;$('#authCode').value='';$('#codeRow').classList.add('hidden');
-  $('#devCode').classList.add('hidden');$('#devCode').textContent='';$('#authError').textContent='';
+  $('#devCode').classList.add('hidden');$('#devCode').textContent='';$('#authError').textContent='';$('#authDeliveryStatus').textContent='';$('#authDeliveryStatus').className='auth-delivery-status';
+  currentDeliveryId='';clearInterval(deliveryPollTimer);
   $('#authSubmit').textContent='获取邮箱验证码';clearInterval(resendTimer);
+}
+function startDeliveryPolling(deliveryId){
+  clearInterval(deliveryPollTimer);currentDeliveryId=deliveryId;if(!deliveryId)return;
+  let checks=0;
+  const check=async()=>{
+    if(currentDeliveryId!==deliveryId||checks++>=60){clearInterval(deliveryPollTimer);return;}
+    try{
+      const status=await api(`/api/auth/email-code/status/${encodeURIComponent(deliveryId)}`);
+      const node=$('#authDeliveryStatus');node.textContent=status.message;node.className='auth-delivery-status';
+      if(status.status==='delivered'){node.classList.add('success');clearInterval(deliveryPollTimer);}
+      if(['bounced','rejected','failed'].includes(status.status)){
+        node.classList.add('warning');$('#authError').textContent=status.message;clearInterval(deliveryPollTimer);
+        authStep='email';$('#authEmail').disabled=false;$('#codeRow').classList.add('hidden');$('#authSubmit').textContent='修改邮箱并重新发送';
+      }
+    }catch{clearInterval(deliveryPollTimer);}
+  };
+  check();deliveryPollTimer=setInterval(check,2000);
 }
 async function requestCode(){
   const email=$('#authEmail').value.trim();
@@ -440,6 +460,8 @@ async function requestCode(){
   authStep='code';$('#authEmail').disabled=true;$('#codeRow').classList.remove('hidden');
   $('#authSubmit').textContent='验证并继续';$('#authCode').focus();startCountdown();
   if(data.dev_code){$('#devCode').classList.remove('hidden');$('#devCode').innerHTML=`本地开发验证码：<strong>${data.dev_code}</strong><br>配置 SMTP 后验证码将只发送到邮箱。`;}
+  $('#authDeliveryStatus').textContent=data.message;$('#authDeliveryStatus').className='auth-delivery-status';
+  if(data.delivery_status!=='development')startDeliveryPolling(data.delivery_id);
   toast(data.message);
 }
 function showSignedIn(user){

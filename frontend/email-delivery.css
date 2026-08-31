@@ -1,0 +1,15 @@
+.auth-delivery-status {
+  min-height: 18px;
+  color: #a9a0c8;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+}
+
+.auth-delivery-status.success {
+  color: #63d69a;
+}
+
+.auth-delivery-status.warning {
+  color: #f0b96b;
+}

@@ -110,4 +110,24 @@ def initialize_database() -> None:
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_verification_email_created ON email_verification_codes(email, created_at DESC)"
         )
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS email_deliveries (
+                id TEXT PRIMARY KEY,
+                email TEXT NOT NULL COLLATE NOCASE,
+                verification_code_id INTEGER,
+                provider_message_id TEXT,
+                status TEXT NOT NULL,
+                failure_code TEXT NOT NULL DEFAULT '',
+                failure_reason TEXT NOT NULL DEFAULT '',
+                created_at INTEGER NOT NULL,
+                updated_at INTEGER NOT NULL,
+                FOREIGN KEY (verification_code_id)
+                    REFERENCES email_verification_codes(id) ON DELETE SET NULL
+            )
+            """
+        )
+        connection.execute(
+            "CREATE INDEX IF NOT EXISTS idx_email_deliveries_message ON email_deliveries(provider_message_id)"
+        )
         connection.execute("PRAGMA optimize")
