@@ -160,6 +160,7 @@ def _browser_executable() -> str | None:
         shutil.which("chrome"), shutil.which("msedge"), shutil.which("chromium"),
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome",
     ]
     return next((str(path) for path in candidates if path and Path(path).is_file()), None)
@@ -326,6 +327,11 @@ def generate_build_spec(requirement_state: dict[str, Any]) -> BuildSpec:
     if not features:
         features.append(BuildFeature(id="feature_001", name="核心任务", description="完成一次核心交互闭环。", priority="P0"))
     explicit_text = " ".join(str(x) for x in requirement_state.get("explicit_facts") or [])
+    confirmed = (requirement_state.get("fact_extraction") or {}).get("validated_facts")
+    if confirmed is not None:
+        explicit_text = " ".join(str(x.get("value") or "") for x in confirmed
+            if x.get("status") in {"explicit", "normalized_explicit"} and x.get("field") != "out_of_scope"
+            and not re.search(r"不需要|不要|无需|不做|不包含|禁止", str(x.get("value") or "")))
     constraints = PrototypeConstraints(
         authentication=bool(re.search(r"登录|认证|账号", explicit_text)),
         database=bool(re.search(r"数据库|SQLite|持久化", explicit_text, re.IGNORECASE)),

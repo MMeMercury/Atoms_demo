@@ -1,0 +1,888 @@
+{
+  "samples": 120,
+  "mode": "deterministic baseline; manually annotated regression set, not blind evaluation",
+  "macro_f1": 1.0,
+  "per_class": {
+    "REQUIREMENT": {
+      "support": 44,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "CODING": {
+      "support": 44,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "UNKNOWN": {
+      "support": 32,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "REQUIREMENT": {
+      "REQUIREMENT": 44,
+      "CODING": 0,
+      "UNKNOWN": 0
+    },
+    "CODING": {
+      "REQUIREMENT": 0,
+      "CODING": 44,
+      "UNKNOWN": 0
+    },
+    "UNKNOWN": {
+      "REQUIREMENT": 0,
+      "CODING": 0,
+      "UNKNOWN": 32
+    }
+  },
+  "requirement_to_coding_rate": 0.0,
+  "coding_to_requirement_rate": 0.0,
+  "cross_route_rate": 0.0,
+  "unknown_abstentions_on_known": 0,
+  "details": [
+    {
+      "id": "intent_001",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_002",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_003",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_004",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_005",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_006",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_007",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_008",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_009",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_010",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_011",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_012",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_013",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_014",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_015",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_016",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_017",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_018",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_019",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_020",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_021",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_022",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_023",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_024",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_025",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_026",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_027",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_028",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_029",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_030",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_031",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_032",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_033",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_034",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_035",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_036",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_037",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_038",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_039",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_040",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_041",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_042",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_043",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_044",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_045",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_046",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_047",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_048",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_049",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_050",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_051",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_052",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_053",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_054",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_055",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_056",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_057",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_058",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_059",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_060",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_061",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_062",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_063",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_064",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_065",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_066",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_067",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_068",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_069",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_070",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_071",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_072",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_073",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_074",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_075",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_076",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_077",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_078",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_079",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_080",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_081",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_082",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_083",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_084",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_085",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_086",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_087",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_088",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_089",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_090",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_091",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_092",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_093",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_094",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_095",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_096",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_097",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_098",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_099",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_100",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_101",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_102",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_103",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_104",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_105",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_106",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_107",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_108",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_109",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_110",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_111",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": "CODING"
+    },
+    {
+      "id": "intent_112",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": "REQUIREMENT"
+    },
+    {
+      "id": "intent_113",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_114",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_115",
+      "expected": "CODING",
+      "actual": "CODING",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_116",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_117",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_118",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_119",
+      "expected": "REQUIREMENT",
+      "actual": "REQUIREMENT",
+      "correct": true,
+      "secondary": null
+    },
+    {
+      "id": "intent_120",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "correct": true,
+      "secondary": null
+    }
+  ]
+}

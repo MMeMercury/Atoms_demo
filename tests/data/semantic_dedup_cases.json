@@ -1,0 +1,740 @@
+[
+  {
+    "id": "exact_0",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_1",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "题目审核",
+        "normalized_value": "题目审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "题目审核",
+        "normalized_value": "题目审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_2",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "岗位推荐",
+        "normalized_value": "岗位推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "岗位推荐",
+        "normalized_value": "岗位推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_3",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "文本润色",
+        "normalized_value": "文本润色",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "文本润色",
+        "normalized_value": "文本润色",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_4",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "离线阅读",
+        "normalized_value": "离线阅读",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "离线阅读",
+        "normalized_value": "离线阅读",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_5",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "语音输入",
+        "normalized_value": "语音输入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "语音输入",
+        "normalized_value": "语音输入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_6",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "本地存档",
+        "normalized_value": "本地存档",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "本地存档",
+        "normalized_value": "本地存档",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_7",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "用药提醒",
+        "normalized_value": "用药提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "用药提醒",
+        "normalized_value": "用药提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_8",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "温度告警",
+        "normalized_value": "温度告警",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "温度告警",
+        "normalized_value": "温度告警",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "exact_9",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "订单导出",
+        "normalized_value": "订单导出",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "订单导出",
+        "normalized_value": "订单导出",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": [
+      "u2"
+    ]
+  },
+  {
+    "id": "polarity_NEGATIVE",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "scope_FUTURE",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "scope_V0",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "priority_HIGH",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "priority_LOW",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "LOW",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "explicitness_TENTATIVE",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "explicitness_EXAMPLE",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "商品搜索和商品推荐",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和商品推荐",
+        "normalized_value": "商品搜索和商品推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "p",
+        "end_offset": 9
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和商品推荐",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "a",
+        "end_offset": 9
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和商品推荐",
+        "normalized_value": "商品推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "b",
+        "end_offset": 9
+      }
+    ],
+    "expected_removed": [
+      "p"
+    ]
+  },
+  {
+    "id": "商品搜索和推荐",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品搜索和推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "p",
+        "end_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "a",
+        "end_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "b",
+        "end_offset": 7
+      }
+    ],
+    "expected_removed": [
+      "p"
+    ]
+  },
+  {
+    "id": "protected_用户推荐",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品搜索和推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "p",
+        "end_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "用户推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "a",
+        "end_offset": 7
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "protected_商品搜索",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品搜索和推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "p",
+        "end_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索和推荐",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "a",
+        "end_offset": 7
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "different_types",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "DATA",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u2",
+        "end_offset": 4
+      }
+    ],
+    "expected_removed": []
+  },
+  {
+    "id": "nonoverlapping_repetition",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0,
+        "id": "u1",
+        "end_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 10,
+        "id": "u2",
+        "end_offset": 14
+      }
+    ],
+    "expected_removed": []
+  }
+]

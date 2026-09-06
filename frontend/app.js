@@ -25,6 +25,7 @@ let currentPreviewUrl = '';
 let workspaceMode = false;
 let buildPollTimer = null;
 let pendingModification = '';
+let routingInput = false;
 
 function render(code = currentCode) {
   if(currentPreviewUrl){const frame=$('#previewFrame');frame.src=`${currentPreviewUrl}?v=${Date.now()}`;return;}
@@ -48,36 +49,28 @@ function requirementVisual(text,label){
 
 function listItems(items,empty='暂无'){
   const values=Array.isArray(items)&&items.length?items:[empty];
-  return `<div class="fact-list">${values.map(item=>`<p><span></span>${escapeHtml(String(item))}</p>`).join('')}</div>`;
+  return `<div class="fact-list">${values.map(item=>`<p><span></span>${escapeHtml(requirementText(item))}</p>`).join('')}</div>`;
+}
+const requirementLabels = {"target_users": "目标用户", "user_role": "用户角色", "user_problem": "用户问题", "business_goal": "业务目标", "success_metric": "成功指标", "explicit_feature": "核心能力", "workflow": "业务流程", "usage_scenario": "使用场景", "constraint": "实施约束", "business_rule": "业务规则", "priority": "需求优先级", "product_type": "产品类型", "in_scope": "纳入范围", "out_of_scope": "排除范围", "UNMAPPED": "待确认信息"};
+function requirementLabel(key){return requirementLabels[key]||'待确认信息';}
+function requirementText(item){
+  if(item && typeof item==='object') return String(item.text||item.value||item.claim||item.description||item.name||'待确认信息');
+  return String(item??'').replace(/\b([a-z_]+)\s*[=:：]/g,(all,key)=>requirementLabels[key]?requirementLabels[key]+'：':all);
+}
+function requirementViewModel(extraction){
+  return {
+    facts:(extraction.validated_facts||[]).filter(x=>['explicit','normalized_explicit'].includes(x.status)).map(x=>({label:requirementLabel(x.field),text:requirementText(x),badge:x.status==='explicit'?'用户明确':'根据原意整理'})),
+    pending:(extraction.unmapped_facts||[]).map(requirementText),
+    assumptions:(extraction.candidate_assumptions||[]).map(requirementText),
+    questions:(extraction.ambiguities||[]).map(x=>String(x.reason||'请补充说明'))
+  };
 }
 function factExtractionVisual(extraction){
-  const facts=Array.isArray(extraction.validated_facts)?extraction.validated_facts:(Array.isArray(extraction.explicit_facts)?extraction.explicit_facts:[]);
-  const signals=Array.isArray(extraction.signals)?extraction.signals:[];
-  const claims=Array.isArray(extraction.semantic_claims)?extraction.semantic_claims:[];
-  const unmapped=Array.isArray(extraction.unmapped_facts)?extraction.unmapped_facts:[];
-  const assumptions=Array.isArray(extraction.candidate_assumptions)?extraction.candidate_assumptions:[];
-  const relations=Array.isArray(extraction.relations)?extraction.relations:[];
-  const ambiguities=Array.isArray(extraction.ambiguities)?extraction.ambiguities:[];
-  const corrections=Array.isArray(extraction.corrections)?extraction.corrections:[];
-  const references=Array.isArray(extraction.resolved_references)?extraction.resolved_references:[];
-  const unresolvedReferences=Array.isArray(extraction.unresolved_references)?extraction.unresolved_references:[];
-  const missing=Array.isArray(extraction.missing_fields)?extraction.missing_fields:[];
-  const trace=Array.isArray(extraction.analysis_trace)?extraction.analysis_trace:[];
-  const validation=extraction.validation||{};
-  return `<div class="parser-result">
-    <div class="parser-validation"><div><strong>程序校验${validation.passed?'通过':'失败'}</strong><small>${escapeHtml(validation.validator||'deterministic-v1')} · ${Number(validation.claim_count||claims.length)} 个 Claims · ${Number(validation.fact_count||0)} 条映射事实</small></div><b class="${validation.passed?'passed':'failed'}">${validation.passed?'VALIDATED':'REJECTED'}</b></div>
-    <section class="parser-section"><header><strong>Requirement Signals</strong><b>${signals.length}</b></header><div class="signal-cloud">${signals.length?signals.map(x=>`<span>${escapeHtml(x.type||'UNKNOWN')}</span>`).join(''):'<p class="parser-empty">未识别到需求信号</p>'}</div></section>
-    <section class="parser-section"><header><strong>Atomic Semantic Claims</strong><b>${claims.length}</b></header><div class="parser-facts">${claims.length?claims.map(x=>`<article><em>${escapeHtml(x.signal_type||'UNKNOWN')}</em><h4>${escapeHtml(x.claim)}</h4><p>原文证据：${escapeHtml(x.evidence)}</p><small>${escapeHtml(x.status||'explicit')} · 置信度 ${Math.round(Number(x.confidence||0)*100)}%</small></article>`).join(''):'<p class="parser-empty">没有形成有效 Claim</p>'}</div></section>
-    <section class="parser-section"><header><strong>原子事实与原文证据</strong><b>${facts.length}</b></header><div class="parser-facts">${facts.length?facts.map(x=>`<article><em>${escapeHtml(x.field)}</em><h4>${escapeHtml(x.value)}</h4><p>原文证据：${escapeHtml(x.evidence)}</p><small>${escapeHtml(x.status||'explicit')} · 置信度 ${Math.round(Number(x.confidence||0)*100)}% · [${Number(x.evidence_start||0)}, ${Number(x.evidence_end||0)})</small></article>`).join(''):'<p class="parser-empty">本轮没有提取到可验证事实</p>'}</div></section>
-    ${unmapped.length?`<section class="parser-section unmapped"><header><div><strong>Unmapped Facts</strong><small>信息被完整保留，没有强塞进错误字段</small></div><b>${unmapped.length}</b></header><div class="parser-facts">${unmapped.map(x=>`<article><em>${escapeHtml(x.signal_type||'UNKNOWN')}</em><h4>${escapeHtml(x.claim)}</h4><p>原文证据：${escapeHtml(x.evidence||'')}</p></article>`).join('')}</div></section>`:''}
-    ${assumptions.length?`<section class="parser-section candidate-assumptions"><header><div><strong>Candidate Assumptions</strong><small>推断不会进入 confirmedFacts</small></div><b>${assumptions.length}</b></header>${listItems(assumptions.map(x=>x.claim),'暂无候选假设')}</section>`:''}
-    ${relations.length?`<section class="parser-section relations"><header><strong>Lightweight Relations</strong><b>${relations.length}</b></header>${listItems(relations.map(x=>`${x.subject} → ${x.relation} → ${x.object}`))}</section>`:''}
-    ${references.length?`<section class="parser-section reference-resolution"><header><div><strong>外部产品引用消歧</strong><small>只确认名称指代，不自动补充为用户需求</small></div><b>${references.length}</b></header><div class="parser-facts">${references.map(x=>`<article><em>VERIFIED REFERENCE</em><h4>${escapeHtml(x.canonical_name||x.mention)}</h4><p>${escapeHtml(x.category||'')}</p><small>${escapeHtml(x.summary||'')}</small><p><a href="${escapeHtml(x.source_url||'#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.source_label||'查看可信来源')}</a></p></article>`).join('')}</div></section>`:''}
-    ${unresolvedReferences.length?`<section class="parser-section unresolved-reference"><header><div><strong>引用尚未核验</strong><small>搜索失败时不会猜测产品含义</small></div><b>${unresolvedReferences.length}</b></header>${unresolvedReferences.map(x=>`<p><strong>${escapeHtml(x.mention||'未知引用')}</strong><small>${escapeHtml(x.reason||'缺少官方来源')}</small></p>`).join('')}</section>`:''}
-    <section class="parser-section parser-trace"><header><div><strong>可验证的解析轨迹</strong><small>展示证据与判断结果，不包含模型内部隐藏推理</small></div><b>${trace.length}</b></header><div class="trace-list">${trace.map((step,index)=>`<article><i>${String(index+1).padStart(2,'0')}</i><div><em>${escapeHtml(step.stage)}</em><h4>${escapeHtml(step.title)}</h4><p>${escapeHtml(step.description)}</p>${Array.isArray(step.evidence)&&step.evidence.length?`<small>依据：${step.evidence.map(escapeHtml).join('；')}</small>`:''}</div></article>`).join('')}</div></section>
-    <div class="parser-grid"><section class="parser-section ambiguity"><header><strong>不完整或有歧义</strong><b>${ambiguities.length}</b></header>${ambiguities.length?ambiguities.map(x=>`<p><span>${escapeHtml(x.expression)}</span>${escapeHtml(x.reason)}</p>`).join(''):'<p class="parser-empty">未发现明确歧义表达</p>'}</section><section class="parser-section missing"><header><strong>尚未提供的字段</strong><b>${missing.length}</b></header>${listItems(missing,'当前关键字段已提供')}</section></div>
-    ${corrections.length?`<section class="parser-section corrections"><header><strong>检测到用户修正</strong><b>${corrections.length}</b></header>${corrections.map(x=>`<p><del>${escapeHtml(x.previous_value)}</del><span>→</span><ins>${escapeHtml(x.new_value)}</ins><small>${escapeHtml(x.evidence)}</small></p>`).join('')}</section>`:''}
-  </div>`;
+  const view=requirementViewModel(extraction);
+  return `<div class="parser-overview"><section class="parser-section"><header><strong>已识别的需求</strong></header><div class="parser-facts">${view.facts.map(x=>`<article><em>${escapeHtml(x.label)}</em><h4>${escapeHtml(x.text)}</h4><small>${escapeHtml(x.badge)}</small></article>`).join('')}</div></section>
+  ${view.pending.length?`<section class="parser-section"><header><strong>待确认信息</strong></header>${listItems(view.pending)}</section>`:''}
+  ${view.assumptions.length?`<section class="parser-section"><header><strong>AI 假设 · 尚未确认</strong></header>${listItems(view.assumptions)}</section>`:''}
+  ${view.questions.length?`<section class="parser-section"><header><strong>需要补充说明</strong></header>${listItems(view.questions)}</section>`:''}</div>`;
 }
 function requirementStateVisual(state){
   const score=Number(state.readiness_score||0);
@@ -90,7 +83,7 @@ function requirementStateVisual(state){
   const modules=Array.isArray(state.candidate_modules)?state.candidate_modules:[];
   const suggestions=Array.isArray(state.ai_suggestions)?state.ai_suggestions:[];
   return `<div class="state-overview">
-    <div class="readiness"><div><span>Prototype 构建就绪度</span><strong>${score}%</strong></div><div class="readiness-track"><i style="width:${Math.max(0,Math.min(100,score))}%"></i></div><small>${escapeHtml(gate.reason||(questions.length?'仍有会改变产品方向的阻塞问题':'当前信息足以构建第一版'))}</small>${ready&&nonBlocking.length?`<small>允许暂缺：${nonBlocking.map(escapeHtml).join('、')}</small>`:''}</div>
+    <div class="readiness"><div><span>Prototype 构建就绪度</span><strong>${score}%</strong></div><div class="readiness-track"><i style="width:${Math.max(0,Math.min(100,score))}%"></i></div><small>${escapeHtml(gate.reason||(questions.length?'仍有会改变产品方向的阻塞问题':'当前信息足以构建第一版'))}</small>${ready&&nonBlocking.length?`<small>允许暂缺：${nonBlocking.map(requirementLabel).map(escapeHtml).join('、')}</small>`:''}</div>
     <div class="state-grid">
       <section class="state-card"><em>产品</em><h4>${escapeHtml(state.product_name||'待命名产品')}</h4><p>${escapeHtml(state.user_problem||'用户问题待确认')}</p></section>
       <section class="state-card"><em>业务目标</em><h4>${escapeHtml(state.business_goal||'待确认')}</h4>${listItems(state.target_users,'目标用户待确认')}</section>
@@ -239,10 +232,48 @@ async function legacyGenerate(prompt){
   }finally{$('#sendPrompt').disabled=false;generating=false;}
 }
 
-async function generate(prompt){
-  if(!prompt.trim()||generating)return;
+function intentChoice(prompt, message){
+  const card=document.createElement('div');card.className='message agent-message';
+  card.innerHTML=`<div class="agent-avatar">✣</div><div class="bubble"><p>${escapeHtml(message)}</p><div class="approval-actions"><button data-intent="REQUIREMENT">梳理需求</button><button data-intent="CODING">处理代码</button></div></div>`;
+  $('#messages').appendChild(card);
+  card.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+    card.remove();generate(prompt,button.dataset.intent);
+  });
+}
+
+async function routeUserInput(prompt, selectedIntent=null){
+  const route=await api('/api/intent/route',{method:'POST',body:JSON.stringify({prompt,project_id:currentProjectId,selected_intent:selectedIntent})});
+  if(route.primary_intent==='UNKNOWN'){
+    intentChoice(prompt,'这句话还不够明确，请选择是讨论需求，还是处理代码。');return false;
+  }
+  if(route.primary_intent==='CODING'){
+    if(requirementStatus==='preview_ready'&&currentProjectId){
+      if(/解释|审查|检查|为什么|运行|执行|部署|发布|排查|定位|调试/.test(prompt)){
+        const card=document.createElement('div');card.className='message agent-message';
+        card.innerHTML='<div class="agent-avatar">✣</div><div class="bubble"><p>已识别为代码工作流。当前聊天入口支持应用局部修改；代码解释、单独运行测试和部署等操作尚未接入此入口。你可以在 Code 面板查看工作区，或说明要修复的具体问题。</p></div>';
+        $('#messages').appendChild(card);return false;
+      }
+      await modifyGeneratedApp(prompt,true);return false;
+    }
+    const message=requirementState.build_readiness?.ready
+      ? '已识别为代码任务。请使用当前方案的“开始构建”按钮创建工作区，再继续修改。'
+      : '已识别为代码任务。当前还没有可修改的工作区，请先确认产品需求，再开始构建。';
+    const card=document.createElement('div');card.className='message agent-message';
+    card.innerHTML=`<div class="agent-avatar">✣</div><div class="bubble"><p>${escapeHtml(message)}</p></div>`;
+    $('#messages').appendChild(card);return false;
+  }
+  return true;
+}
+
+async function generate(prompt, selectedIntent=null){
+  if(!prompt.trim()||generating||routingInput)return;
   const userText=prompt.trim();
-  if(requirementStatus==='preview_ready'&&currentProjectId){await modifyGeneratedApp(userText);return;}
+  routingInput=true;$('#sendPrompt').disabled=true;
+  let enterRequirements=false;
+  try{enterRequirements=await routeUserInput(userText,selectedIntent);}
+  catch(error){toast(error.message);}
+  finally{routingInput=false;$('#sendPrompt').disabled=generating;}
+  if(!enterRequirements)return;
   const isFirst=requirementHistory.length===0||!lastPrompt;
   if(isFirst){
     lastPrompt=userText;requirementHistory=[];requirementState={};currentAnalysis='';currentPrd='';requirementRound=0;requirementStatus='clarifying';
@@ -386,8 +417,8 @@ function postBuildIntent(text){
   return 'MODIFY_PRODUCT';
 }
 
-async function modifyGeneratedApp(instruction){
-  const intent=postBuildIntent(instruction);$('#promptInput').value='';
+async function modifyGeneratedApp(instruction, routedCoding=false){
+  const intent=routedCoding?'MODIFY_PRODUCT':postBuildIntent(instruction);$('#promptInput').value='';
   requirementHistory.push({role:'user',content:instruction});
   $('#messages').insertAdjacentHTML('beforeend',`<div class="message user-message"><div class="bubble">${escapeHtml(instruction)}</div></div>`);
   if(intent==='ASK_ABOUT_PRODUCT'){const answer=requirementState.product_brief?.productDefinition?.[0]?.text||'当前应用来自已确认的 Product Brief。';requirementHistory.push({role:'assistant',content:answer});$('#messages').insertAdjacentHTML('beforeend',`<div class="message agent-message"><div class="agent-avatar">✣</div><div class="bubble"><p class="message-label">ASK_ABOUT_PRODUCT</p><p>${escapeHtml(answer)}</p></div></div>`);await saveProject();return;}

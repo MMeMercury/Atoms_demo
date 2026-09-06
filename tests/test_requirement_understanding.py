@@ -90,10 +90,10 @@ class RequirementUnderstandingRegressionTests(unittest.TestCase):
         self.assertEqual(extraction["corrections"][0]["previous_value"], "学生")
         self.assertEqual(extraction["corrections"][0]["new_value"], "老师")
 
-    def test_g_rejections_are_explicit_constraints_not_features(self) -> None:
+    def test_g_rejections_are_explicit_exclusions_not_features(self) -> None:
         extraction = understand("不需要登录，也不要数据库。")
         self.assertEqual(signal_types(extraction), {"REJECTION"})
-        self.assertEqual(facts(extraction, "constraint"), ["不需要登录", "不要数据库"])
+        self.assertEqual(facts(extraction, "out_of_scope"), ["不需要登录", "不要数据库"])
         self.assertEqual(facts(extraction, "explicit_feature"), [])
 
     def test_h_mixed_input_preserves_preference_as_unmapped(self) -> None:

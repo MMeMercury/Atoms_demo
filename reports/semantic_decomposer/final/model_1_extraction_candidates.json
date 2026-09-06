@@ -1,0 +1,3552 @@
+{
+  "t6_004": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "获取市场信息困难",
+        "normalized_value": "获取市场信息困难",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_003": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "普通炒股的人",
+        "normalized_value": "个人投资者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 1
+      }
+    ]
+  },
+  "t6_005": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "降低信息获取成本",
+        "normalized_value": "降低信息获取成本",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_002": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "交易",
+        "normalized_value": "交易",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "市场分析",
+        "normalized_value": "市场分析",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 13
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "建议",
+        "normalized_value": "建议",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 19
+      }
+    ]
+  },
+  "t6_006": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支持查看资产曲线",
+        "normalized_value": "查看资产曲线",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_007": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须提供价格提醒",
+        "normalized_value": "价格提醒",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_001": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "金融分析平台",
+        "normalized_value": "金融分析平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      },
+      {
+        "type": "USER",
+        "source_span": "散户",
+        "normalized_value": "散户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "能看行情",
+        "normalized_value": "行情查看",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "解释市场变化",
+        "normalized_value": "市场变化解释",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 25
+      }
+    ]
+  },
+  "t6_009": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "基金对比",
+        "normalized_value": "基金对比",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_010": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "投资笔记",
+        "normalized_value": "投资笔记",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_008": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "自动下单",
+        "normalized_value": "自动下单",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_011": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "增加收益导出",
+        "normalized_value": "收益导出",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 4
+      }
+    ]
+  },
+  "t6_013": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "账户流水",
+        "normalized_value": "账户流水",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      }
+    ]
+  },
+  "t6_012": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "持仓记录",
+        "normalized_value": "持仓记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_015": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "提醒延迟低于500ms",
+        "normalized_value": "提醒延迟低于500ms",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_014": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入券商只读接口",
+        "normalized_value": "券商只读接口",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_018": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "类似Robinhood的感觉",
+        "normalized_value": "Robinhood",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_019": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "上传账单后显示汇总",
+        "normalized_value": "上传账单后显示汇总",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_017": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "界面尽量简洁",
+        "normalized_value": "界面简洁",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_016": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不能保存交易密码",
+        "normalized_value": "保存交易密码",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_020": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "家庭预算工具",
+        "normalized_value": "家庭预算工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_023": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "错题整理工具",
+        "normalized_value": "错题整理工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_024": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "高中生",
+        "normalized_value": "高中生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_026": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少重复讲解",
+        "normalized_value": "减少重复讲解",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_022": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "学生",
+        "normalized_value": "学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "学生暂时不能直接看到答案",
+        "normalized_value": "学生不能直接看到答案",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "ROLE",
+        "source_span": "老师",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 13
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "老师审核以后才能发布",
+        "normalized_value": "老师审核后才能发布",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 16
+      }
+    ]
+  },
+  "t6_025": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "目前作业批改耗时",
+        "normalized_value": "作业批改耗时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_021": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "AI 出题平台",
+        "normalized_value": "AI 出题平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      },
+      {
+        "type": "USER",
+        "source_span": "给老师使用",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "可以根据课程 PDF 自动生成题目",
+        "normalized_value": "根据课程 PDF 自动生成题目",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      },
+      {
+        "type": "DATA",
+        "source_span": "课程 PDF",
+        "normalized_value": "课程 PDF",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 25
+      }
+    ]
+  },
+  "t6_027": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "上传作业",
+        "normalized_value": "上传作业",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_030": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "最好支持自动评分",
+        "normalized_value": "自动评分",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_028": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "语音点评",
+        "normalized_value": "语音点评",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_031": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "题目检索",
+        "normalized_value": "题目检索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 4
+      }
+    ]
+  },
+  "t6_029": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要公开学生排名",
+        "normalized_value": "不公开学生排名",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_032": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "课程大纲",
+        "normalized_value": "课程大纲",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      }
+    ]
+  },
+  "t6_033": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "答题记录",
+        "normalized_value": "答题记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_034": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "对接学校统一登录",
+        "normalized_value": "学校统一登录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_035": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "批改准确率达到95%",
+        "normalized_value": "批改准确率达到95%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_037": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "页面字号偏大一点",
+        "normalized_value": "页面字号偏大",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_038": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考学习通",
+        "normalized_value": "学习通",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_039": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "选择章节后开始练习",
+        "normalized_value": "选择章节后开始练习",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_036": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许公开未成年人的姓名",
+        "normalized_value": "不允许公开未成年人的姓名",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_040": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "像翻开一本旧书的感觉",
+        "normalized_value": "像翻开一本旧书的感觉",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_043": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "二手书商城",
+        "normalized_value": "二手书商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_044": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "手工艺爱好者",
+        "normalized_value": "手工艺爱好者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_045": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "库存难以管理",
+        "normalized_value": "库存难以管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_041": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "卖手工饰品的商城",
+        "normalized_value": "手工饰品商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 4
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "搜索商品",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 20
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "收藏",
+        "normalized_value": "商品收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 26
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "下单",
+        "normalized_value": "商品下单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 30
+      }
+    ]
+  },
+  "t6_046": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "目标是提高商品转化率",
+        "normalized_value": "提高商品转化率",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_042": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "支付先接 Stripe",
+        "normalized_value": "Stripe",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "支付宝以后再考虑",
+        "normalized_value": "支付宝",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 13
+      }
+    ]
+  },
+  "t6_047": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须做好商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_048": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "允许游客收藏",
+        "normalized_value": "游客收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_050": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "直播卖货",
+        "normalized_value": "直播卖货",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_051": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许加入礼物推荐",
+        "normalized_value": "礼物推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_049": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不做自动续费",
+        "normalized_value": "自动续费",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_053": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "订单记录",
+        "normalized_value": "订单记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_054": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "顺丰物流接口",
+        "normalized_value": "顺丰物流",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_052": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "处理商品库存数据",
+        "normalized_value": "商品库存数据处理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_057": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "结账步骤尽量少",
+        "normalized_value": "结账步骤尽量少",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_055": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "结账成功率达到99%",
+        "normalized_value": "结账成功率99%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_056": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止超卖",
+        "normalized_value": "禁止超卖",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_058": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考淘宝首页",
+        "normalized_value": "淘宝首页",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_059": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "订单支付后进入发货流程",
+        "normalized_value": "订单支付后进入发货流程",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_060": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支持运费试算",
+        "normalized_value": "运费试算",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_063": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "面试安排工具",
+        "normalized_value": "面试安排工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_064": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "应届毕业生",
+        "normalized_value": "应届毕业生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_062": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "HR",
+        "normalized_value": "HR",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "HR 可以发布岗位",
+        "normalized_value": "发布岗位",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "ROLE",
+        "source_span": "普通求职者",
+        "normalized_value": "普通求职者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "普通求职者不能修改招聘信息",
+        "normalized_value": "普通求职者不能修改招聘信息",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      }
+    ]
+  },
+  "t6_066": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望提高招聘效率",
+        "normalized_value": "提高招聘效率",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_061": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "实习平台",
+        "normalized_value": "实习平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      },
+      {
+        "type": "USER",
+        "source_span": "大学生",
+        "normalized_value": "大学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "根据简历给他们推荐岗位",
+        "normalized_value": "岗位推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 15
+      },
+      {
+        "type": "DATA",
+        "source_span": "简历",
+        "normalized_value": "简历",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      }
+    ]
+  },
+  "t6_065": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "招聘筛选效率低",
+        "normalized_value": "招聘筛选效率低",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_068": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "保存职位",
+        "normalized_value": "保存职位",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_067": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "面试预约",
+        "normalized_value": "面试预约",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_072": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "用户简历",
+        "normalized_value": "用户简历",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_070": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "面试录音",
+        "normalized_value": "面试录音",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_069": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动拒绝候选人",
+        "normalized_value": "自动拒绝候选人",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_071": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "可以考虑简历点评",
+        "normalized_value": "简历点评",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_073": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "保存面试反馈",
+        "normalized_value": "保存面试反馈",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_075": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "岗位搜索响应时间低于500ms",
+        "normalized_value": "岗位搜索响应时间低于500ms",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_074": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "Google Calendar",
+        "normalized_value": "Google Calendar",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "同步到Google Calendar",
+        "normalized_value": "同步到Google Calendar",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_077": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "希望投递过程简单一点",
+        "normalized_value": "投递过程简单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_076": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许展示身份证号",
+        "normalized_value": "不允许展示身份证号",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_078": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "例如LinkedIn",
+        "normalized_value": "LinkedIn",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_079": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "预约成功后发送面试通知",
+        "normalized_value": "预约成功后发送面试通知",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_080": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "面试官",
+        "normalized_value": "面试官",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "面试官负责填写反馈",
+        "normalized_value": "面试官填写反馈",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_083": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "项目排期工具",
+        "normalized_value": "项目排期工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_081": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "CRM",
+        "normalized_value": "CRM",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 10
+      },
+      {
+        "type": "USER",
+        "source_span": "给销售团队用的",
+        "normalized_value": "销售团队",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理客户",
+        "normalized_value": "客户管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "跟进记录",
+        "normalized_value": "跟进记录管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 24
+      }
+    ]
+  },
+  "t6_082": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "管理员",
+        "normalized_value": "管理员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理员要能看全部销售数据",
+        "normalized_value": "查看全部销售数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "ROLE",
+        "source_span": "普通销售",
+        "normalized_value": "普通销售",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 15
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "普通销售只能看自己的客户",
+        "normalized_value": "普通销售只能查看自己的客户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 15
+      }
+    ]
+  },
+  "t6_084": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "中小企业",
+        "normalized_value": "中小企业",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_085": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "每天需要重复录入客户信息",
+        "normalized_value": "重复录入客户信息",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_087": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须支持批量导入",
+        "normalized_value": "批量导入",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_086": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少人工录入",
+        "normalized_value": "减少人工录入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_088": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "看板",
+        "normalized_value": "看板",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_091": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许支持语音纪要",
+        "normalized_value": "语音纪要",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_092": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "合同附件",
+        "normalized_value": "合同附件",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_089": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "自动群发",
+        "normalized_value": "自动群发",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_090": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "企业报表",
+        "normalized_value": "企业报表",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_093": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "客户标签",
+        "normalized_value": "客户标签",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_094": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "连接Salesforce",
+        "normalized_value": "连接Salesforce",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_095": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "月可用率达到99.9%",
+        "normalized_value": "月可用率99.9%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_097": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "尽量减少弹窗",
+        "normalized_value": "减少弹窗",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_098": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "像Notion那样",
+        "normalized_value": "Notion",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_096": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能导出其他团队的数据",
+        "normalized_value": "不能导出其他团队的数据",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_100": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "通知通过企业微信发送",
+        "normalized_value": "通知通过企业微信发送",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_101": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "AI写作工具",
+        "normalized_value": "AI写作工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 4
+      }
+    ]
+  },
+  "t6_099": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "提交合同后进入审批",
+        "normalized_value": "提交合同后进入审批",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_102": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "独立作者",
+        "normalized_value": "独立作者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 1
+      }
+    ]
+  },
+  "t6_103": {
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "整理素材耗时",
+        "normalized_value": "整理素材耗时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_104": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少重复校对",
+        "normalized_value": "减少重复校对",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_106": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "视频生成",
+        "normalized_value": "视频生成",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_105": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "文本润色",
+        "normalized_value": "文本润色",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_108": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "引用检查",
+        "normalized_value": "引用检查",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_109": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "语气模仿",
+        "normalized_value": "语气模仿",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_110": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "上传参考文章作为输入",
+        "normalized_value": "上传参考文章",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_107": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动发布",
+        "normalized_value": "自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_111": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入Google Docs",
+        "normalized_value": "Google Docs",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_114": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "类似Grammarly",
+        "normalized_value": "Grammarly",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_112": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "首字响应低于1秒",
+        "normalized_value": "首字响应低于1秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_113": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止上传未授权作品",
+        "normalized_value": "禁止上传未授权作品",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_115": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "很安静、不打扰人的感觉",
+        "normalized_value": "使用体验安静不打扰",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 17
+      }
+    ]
+  },
+  "t6_117": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "科幻读者",
+        "normalized_value": "科幻读者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_116": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "社区读书应用",
+        "normalized_value": "社区读书应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_118": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "书评发布",
+        "normalized_value": "书评发布",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_119": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "私信",
+        "normalized_value": "私信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_121": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "读书笔记",
+        "normalized_value": "读书笔记",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_120": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许匿名发布",
+        "normalized_value": "禁止匿名发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_122": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "举报处理时间低于24小时",
+        "normalized_value": "举报处理时间低于24小时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_124": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "提交书评后由版主审核",
+        "normalized_value": "提交书评后由版主审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_123": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "希望评论氛围温和",
+        "normalized_value": "评论氛围温和",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_125": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考豆瓣小组",
+        "normalized_value": "豆瓣小组",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_128": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须支持本地存档",
+        "normalized_value": "本地存档",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_127": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "休闲玩家",
+        "normalized_value": "休闲玩家",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_126": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "双人解谜游戏",
+        "normalized_value": "双人解谜游戏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_129": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "地图编辑",
+        "normalized_value": "地图编辑",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_131": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "每日挑战",
+        "normalized_value": "每日挑战",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_132": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存关卡配置",
+        "normalized_value": "关卡配置",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_130": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不做付费抽卡",
+        "normalized_value": "付费抽卡",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_135": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "画面使用低饱和度配色",
+        "normalized_value": "画面使用低饱和度配色",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_133": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "帧率稳定60fps",
+        "normalized_value": "帧率稳定60fps",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_134": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "完成关卡后解锁下一关",
+        "normalized_value": "完成关卡后解锁下一关",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_136": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "预约随访工具",
+        "normalized_value": "预约随访工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_137": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "门诊患者",
+        "normalized_value": "门诊患者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_138": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "用药提醒",
+        "normalized_value": "用药提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 4
+      }
+    ]
+  },
+  "t6_140": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "视频随访",
+        "normalized_value": "视频随访",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_139": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动诊断",
+        "normalized_value": "自动诊断",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_141": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "随访记录",
+        "normalized_value": "随访记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_143": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "对接医院预约系统",
+        "normalized_value": "医院预约系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_145": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "患者提交记录后由医生查看",
+        "normalized_value": "患者提交记录后由医生查看",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_144": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "通知送达率达到99%",
+        "normalized_value": "通知送达率达到99%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_142": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止公开患者病史",
+        "normalized_value": "禁止公开患者病史",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_146": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "温室监测平台",
+        "normalized_value": "温室监测平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      }
+    ]
+  },
+  "t6_147": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "种植户",
+        "normalized_value": "种植户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 4
+      }
+    ]
+  },
+  "t6_149": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "自动灌溉",
+        "normalized_value": "自动灌溉",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_148": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "温度告警",
+        "normalized_value": "温度告警",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_151": {
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "土壤湿度数据",
+        "normalized_value": "土壤湿度数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      }
+    ]
+  },
+  "t6_150": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不能远程开锁",
+        "normalized_value": "远程开锁",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_153": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "采样周期不超过10秒",
+        "normalized_value": "采样周期不超过10秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_152": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入MQTT网关",
+        "normalized_value": "MQTT网关",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_154": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "离线时必须保留记录",
+        "normalized_value": "离线时必须保留记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_156": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "教育平台",
+        "normalized_value": "教育平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_155": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "温度超标后通知值班人员",
+        "normalized_value": "温度超标后通知值班人员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      }
+    ]
+  },
+  "t6_157": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "招聘平台",
+        "normalized_value": "招聘平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_158": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "SaaS",
+        "normalized_value": "SaaS",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_159": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "金融平台",
+        "normalized_value": "金融平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_160": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "商城",
+        "normalized_value": "商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_161": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "医疗平台",
+        "normalized_value": "医疗平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_162": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "IoT平台",
+        "normalized_value": "IoT平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_163": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "社交应用",
+        "normalized_value": "社交应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_166": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "CRM",
+        "normalized_value": "CRM",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_165": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "AI助手",
+        "normalized_value": "AI助手",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_164": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "游戏",
+        "normalized_value": "游戏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_167": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "旅游工具",
+        "normalized_value": "旅游工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_168": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "餐饮平台",
+        "normalized_value": "餐饮平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_169": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "音乐应用",
+        "normalized_value": "音乐应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_170": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "运动工具",
+        "normalized_value": "运动工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_172": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "笔记工具",
+        "normalized_value": "笔记工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_171": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "库存系统",
+        "normalized_value": "库存系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      }
+    ]
+  },
+  "t6_173": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "预约系统",
+        "normalized_value": "预约系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_174": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "数据平台",
+        "normalized_value": "数据平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_175": {
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "协作工具",
+        "normalized_value": "协作工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      }
+    ]
+  },
+  "t6_178": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "记录支出",
+        "normalized_value": "记录支出",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来再做预算建议",
+        "normalized_value": "预算建议",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 10
+      }
+    ]
+  },
+  "t6_177": {
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要自动发布",
+        "normalized_value": "禁止自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "也许可以先做内容草稿",
+        "normalized_value": "内容草稿",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "TENTATIVE",
+        "start_offset": 7
+      }
+    ]
+  },
+  "t6_176": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "搜索",
+        "normalized_value": "搜索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 8
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "支付以后再考虑",
+        "normalized_value": "支付",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 13
+      }
+    ]
+  },
+  "t6_179": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "HR负责审核",
+        "normalized_value": "HR",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "HR负责审核",
+        "normalized_value": "HR审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "ROLE",
+        "source_span": "候选人只能查看自己的状态",
+        "normalized_value": "候选人",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 9
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "候选人只能查看自己的状态",
+        "normalized_value": "候选人只能查看自己的状态",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 9
+      }
+    ]
+  },
+  "t6_180": {
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "像Notion那样",
+        "normalized_value": "Notion",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不要做多人协作",
+        "normalized_value": "多人协作",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 12
+      }
+    ]
+  },
+  "t6_182": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "用户提交退货申请后由店长审核",
+        "normalized_value": "用户提交退货申请后由店长审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要自动退款",
+        "normalized_value": "禁止自动退款",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 15
+      }
+    ]
+  },
+  "t6_181": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "先上传课程PDF，再生成练习题",
+        "normalized_value": "先上传课程PDF，再生成练习题",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "题目必须由教师审核后发布",
+        "normalized_value": "题目必须由教师审核后发布",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 17
+      },
+      {
+        "type": "ROLE",
+        "source_span": "教师",
+        "normalized_value": "教师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 22
+      }
+    ]
+  },
+  "t6_183": {
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "第一版只接企业微信",
+        "normalized_value": "企业微信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "Slack后续再接",
+        "normalized_value": "Slack",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 9
+      }
+    ]
+  },
+  "t6_184": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "老人",
+        "normalized_value": "老人",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      },
+      {
+        "type": "PREFERENCE",
+        "source_span": "字号最好大一点",
+        "normalized_value": "字号大一点",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 6
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能使用闪烁动画",
+        "normalized_value": "不使用闪烁动画",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 14
+      }
+    ]
+  },
+  "t6_186": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少人工录入",
+        "normalized_value": "减少人工录入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "DATA",
+        "source_span": "输入是合同PDF",
+        "normalized_value": "合同PDF",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "DATA",
+        "source_span": "输出是待核对的字段",
+        "normalized_value": "待核对的字段",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 17
+      }
+    ]
+  },
+  "t6_185": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "增加语音输入",
+        "normalized_value": "语音输入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 5
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要默认录音",
+        "normalized_value": "不默认录音",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 14
+      }
+    ]
+  },
+  "t6_187": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支持离线阅读",
+        "normalized_value": "离线阅读",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来可能支持同步",
+        "normalized_value": "同步",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 8
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "但不同步私人批注",
+        "normalized_value": "同步私人批注",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 17
+      }
+    ]
+  },
+  "t6_188": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要推荐股票",
+        "normalized_value": "股票推荐",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "只提供市场摘要",
+        "normalized_value": "市场摘要",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "重点是说明消息来源",
+        "normalized_value": "说明消息来源",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 14
+      }
+    ]
+  },
+  "t6_189": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "单机模式",
+        "normalized_value": "单机模式",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "联机以后再做",
+        "normalized_value": "联机模式",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 13
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能付费复活",
+        "normalized_value": "禁止付费复活",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 20
+      }
+    ]
+  },
+  "t6_190": {
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "设备每10秒上报温度，超标后发送告警",
+        "normalized_value": "设备每10秒上报温度，超标后发送告警",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "METRIC",
+        "source_span": "每10秒",
+        "normalized_value": "上报周期10秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 2
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要自动关机",
+        "normalized_value": "禁止自动关机",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 20
+      }
+    ]
+  },
+  "t6_191": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "患者",
+        "normalized_value": "患者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      },
+      {
+        "type": "ROLE",
+        "source_span": "家属角色",
+        "normalized_value": "家属",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "家属角色可以代填记录",
+        "normalized_value": "代填记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "但不能修改医生意见",
+        "normalized_value": "不能修改医生意见",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      }
+    ]
+  },
+  "t6_193": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "文章收藏",
+        "normalized_value": "文章收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "自动分类",
+        "normalized_value": "自动分类",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 17
+      }
+    ]
+  },
+  "t6_192": {
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "目标是减少漏单",
+        "normalized_value": "减少漏单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "订单记录必须可导出",
+        "normalized_value": "订单记录导出",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "暂时不用打印机",
+        "normalized_value": "打印机",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 20
+      }
+    ]
+  },
+  "t6_195": {
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "我想要安静的使用体验",
+        "normalized_value": "安静的使用体验",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "EXAMPLE",
+        "source_span": "例如不频繁弹窗",
+        "normalized_value": "不频繁弹窗",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 10
+      }
+    ]
+  },
+  "t6_194": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须能撤销操作",
+        "normalized_value": "撤销操作",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "操作日志保存30天",
+        "normalized_value": "操作日志保存30天",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 7
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能公开日志",
+        "normalized_value": "日志不公开",
+        "polarity": "NEGATIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 16
+      }
+    ]
+  },
+  "t6_197": {
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "响应时间不超过2秒",
+        "normalized_value": "响应时间不超过2秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许匿名发布",
+        "normalized_value": "不允许匿名发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 9
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来可增加实名校验",
+        "normalized_value": "实名校验",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 18
+      }
+    ]
+  },
+  "t6_196": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "客户检索",
+        "normalized_value": "客户检索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 3
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "推荐模型以后再考虑",
+        "normalized_value": "推荐模型",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "start_offset": 8
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要按性别筛选",
+        "normalized_value": "不按性别筛选",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 20
+      }
+    ]
+  },
+  "t6_198": {
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "普通员工",
+        "normalized_value": "普通员工",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "只能看自己的数据",
+        "normalized_value": "只能查看自己的数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 5
+      },
+      {
+        "type": "ROLE",
+        "source_span": "管理员",
+        "normalized_value": "管理员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 14
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "可以看汇总",
+        "normalized_value": "查看汇总数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 18
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "未来不做跨企业共享",
+        "normalized_value": "不做跨企业共享",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 25
+      }
+    ]
+  },
+  "t6_199": {
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支付功能",
+        "normalized_value": "支付功能",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "未来必须接Stripe",
+        "normalized_value": "Stripe",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "start_offset": 9
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "最好保留现金记账",
+        "normalized_value": "现金记账",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "start_offset": 20
+      }
+    ]
+  },
+  "t6_200": {
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "给老师用",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 0
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "重点是题目审核",
+        "normalized_value": "题目审核",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 6
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不做自动发布",
+        "normalized_value": "自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "start_offset": 17
+      },
+      {
+        "type": "PREFERENCE",
+        "source_span": "界面参考纸质试卷",
+        "normalized_value": "界面参考纸质试卷",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "start_offset": 25
+      }
+    ]
+  }
+}

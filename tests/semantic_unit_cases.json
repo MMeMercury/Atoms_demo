@@ -1,0 +1,465 @@
+[
+  {
+    "id": "complex_01",
+    "source_text": "第一版必须支持创建任务（P0），不要加入社交功能，以后可能考虑团队协作。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "第一版必须支持创建任务（P0）",
+          "start": 0,
+          "end": 15
+        },
+        "normalized_value": "创建任务",
+        "polarity": "POSITIVE",
+        "priority": "P0",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "不要加入社交功能",
+          "start": 16,
+          "end": 24
+        },
+        "normalized_value": "社交功能",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "以后可能考虑团队协作",
+          "start": 25,
+          "end": 35
+        },
+        "normalized_value": "团队协作",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  },
+  {
+    "id": "complex_02",
+    "source_text": "面向大学生，V0可以添加任务和标记完成，提醒功能以后再做。",
+    "units": [
+      {
+        "type": "USER_GROUP",
+        "source_span": {
+          "text": "面向大学生",
+          "start": 0,
+          "end": 5
+        },
+        "normalized_value": "大学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "V0可以添加任务和标记完成",
+          "start": 6,
+          "end": 19
+        },
+        "normalized_value": "添加任务",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "V0可以添加任务和标记完成",
+          "start": 6,
+          "end": 19
+        },
+        "normalized_value": "标记完成",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "提醒功能以后再做",
+          "start": 20,
+          "end": 28
+        },
+        "normalized_value": "提醒功能",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT"
+      }
+    ]
+  },
+  {
+    "id": "complex_03",
+    "source_text": "退款超过500元必须主管审批，但不超过500元可以直接退款。",
+    "units": [
+      {
+        "type": "BUSINESS_RULE",
+        "source_span": {
+          "text": "退款超过500元必须主管审批",
+          "start": 0,
+          "end": 14
+        },
+        "normalized_value": "退款金额大于500元时需要主管审批",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "BUSINESS_RULE",
+        "source_span": {
+          "text": "不超过500元可以直接退款",
+          "start": 16,
+          "end": 29
+        },
+        "normalized_value": "退款金额不超过500元时允许直接退款",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      }
+    ]
+  },
+  {
+    "id": "complex_04",
+    "source_text": "V0不需要登录；未来也不要自动扣款，但可以考虑邮件提醒。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "V0不需要登录",
+          "start": 0,
+          "end": 7
+        },
+        "normalized_value": "登录",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "未来也不要自动扣款",
+          "start": 8,
+          "end": 17
+        },
+        "normalized_value": "自动扣款",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "可以考虑邮件提醒",
+          "start": 19,
+          "end": 27
+        },
+        "normalized_value": "邮件提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  },
+  {
+    "id": "complex_05",
+    "source_text": "导出报表优先级为P1，搜索为P0；界面也许用深色会更好。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "导出报表优先级为P1",
+          "start": 0,
+          "end": 10
+        },
+        "normalized_value": "导出报表",
+        "polarity": "POSITIVE",
+        "priority": "P1",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "搜索为P0",
+          "start": 11,
+          "end": 16
+        },
+        "normalized_value": "搜索",
+        "polarity": "POSITIVE",
+        "priority": "P0",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "PREFERENCE",
+        "source_span": {
+          "text": "界面也许用深色会更好",
+          "start": 17,
+          "end": 27
+        },
+        "normalized_value": "深色界面",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  },
+  {
+    "id": "complex_06",
+    "source_text": "现在手动汇总很耗时，希望减少重复劳动，第一版先上传文件再查看汇总结果。",
+    "units": [
+      {
+        "type": "USER_PROBLEM",
+        "source_span": {
+          "text": "现在手动汇总很耗时",
+          "start": 0,
+          "end": 9
+        },
+        "normalized_value": "手动汇总耗时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "GOAL",
+        "source_span": {
+          "text": "希望减少重复劳动",
+          "start": 10,
+          "end": 18
+        },
+        "normalized_value": "减少重复劳动",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": {
+          "text": "第一版先上传文件再查看汇总结果",
+          "start": 19,
+          "end": 34
+        },
+        "normalized_value": "先上传文件再查看汇总结果",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      }
+    ]
+  },
+  {
+    "id": "complex_07",
+    "source_text": "第一版必须部署在内网，响应时间小于2秒，不能把客户资料传到外网。",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": {
+          "text": "第一版必须部署在内网",
+          "start": 0,
+          "end": 10
+        },
+        "normalized_value": "部署在内网",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "SUCCESS_METRIC",
+        "source_span": {
+          "text": "响应时间小于2秒",
+          "start": 11,
+          "end": 19
+        },
+        "normalized_value": "响应时间小于2秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": {
+          "text": "不能把客户资料传到外网",
+          "start": 20,
+          "end": 31
+        },
+        "normalized_value": "将客户资料传到外网",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      }
+    ]
+  },
+  {
+    "id": "complex_08",
+    "source_text": "管理员负责审批，普通员工提交申请；是否允许撤销还没想好。",
+    "units": [
+      {
+        "type": "USER_ROLE",
+        "source_span": {
+          "text": "管理员负责审批",
+          "start": 0,
+          "end": 7
+        },
+        "normalized_value": "管理员负责审批",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "USER_ROLE",
+        "source_span": {
+          "text": "普通员工提交申请",
+          "start": 8,
+          "end": 16
+        },
+        "normalized_value": "普通员工提交申请",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "是否允许撤销还没想好",
+          "start": 17,
+          "end": 27
+        },
+        "normalized_value": "撤销申请",
+        "polarity": "UNSPECIFIED",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  },
+  {
+    "id": "complex_09",
+    "source_text": "把目标用户从教师改为学生；当前版本保留导出，未来可能不再支持打印。",
+    "units": [
+      {
+        "type": "CORRECTION",
+        "source_span": {
+          "text": "把目标用户从教师改为学生",
+          "start": 0,
+          "end": 12
+        },
+        "normalized_value": "目标用户从教师改为学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "当前版本保留导出",
+          "start": 13,
+          "end": 21
+        },
+        "normalized_value": "导出",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "CURRENT",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "未来可能不再支持打印",
+          "start": 22,
+          "end": 32
+        },
+        "normalized_value": "打印",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  },
+  {
+    "id": "complex_10",
+    "source_text": "📚通勤时查看课程；离线阅读优先做，推荐功能暂定P2，未来或许不做排行榜。",
+    "units": [
+      {
+        "type": "USAGE_SCENARIO",
+        "source_span": {
+          "text": "通勤时查看课程",
+          "start": 1,
+          "end": 8
+        },
+        "normalized_value": "通勤时查看课程",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "离线阅读优先做",
+          "start": 9,
+          "end": 16
+        },
+        "normalized_value": "优先实现离线阅读",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "推荐功能暂定P2",
+          "start": 17,
+          "end": 25
+        },
+        "normalized_value": "推荐功能",
+        "polarity": "POSITIVE",
+        "priority": "P2",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE"
+      },
+      {
+        "type": "FEATURE",
+        "source_span": {
+          "text": "未来或许不做排行榜",
+          "start": 26,
+          "end": 35
+        },
+        "normalized_value": "排行榜",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE"
+      }
+    ]
+  }
+]

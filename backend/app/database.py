@@ -130,4 +130,6 @@ def initialize_database() -> None:
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_email_deliveries_message ON email_deliveries(provider_message_id)"
         )
+        from backend.app.migrations import migrate
+        migrate(connection)
         connection.execute("PRAGMA optimize")

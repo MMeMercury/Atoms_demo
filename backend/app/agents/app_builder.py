@@ -1,3 +1,4 @@
+from backend.app.requirements.state import merge_requirement_state
 import html
 import json
 import re
@@ -460,6 +461,7 @@ def generate_product_proposal(
     checked = validate_extraction(extraction, source)
     if not checked["validation"]["passed"]:
         raise ValueError("事实提取结果未通过程序校验")
+    checked = merge_requirement_state(checked, previous_state)
     if DEEPSEEK_API_KEY:
         system_prompt = """你是产品方案生成器。你只能读取已经通过程序校验的 atomic semantic claims、validated_facts、unmapped_facts 和 candidate_assumptions，不得重新解析用户原文，也不得修改、补写、合并或重新解释用户事实。unmapped_facts 必须被保留为偏好、例子、引用或未知信息；candidate_assumptions 只能作为候选，不能写入用户明确事实。
 你的职责是：基于事实提出 V0.1 候选产品模块；将每个模块标记为“用户明确”或“AI建议”；提出可选择的产品方向和必要 AI 假设；找出影响目标用户、核心闭环、业务规则或非目标的关键分歧。

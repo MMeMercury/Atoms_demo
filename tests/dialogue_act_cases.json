@@ -1,0 +1,301 @@
+[
+  {
+    "text": "新增导出功能",
+    "expected": [
+      "ADD"
+    ],
+    "id": "act_01"
+  },
+  {
+    "text": "请增加邮件提醒",
+    "expected": [
+      "ADD"
+    ],
+    "id": "act_02"
+  },
+  {
+    "text": "支持上传文件",
+    "expected": [
+      "ADD"
+    ],
+    "id": "act_03"
+  },
+  {
+    "text": "加上训练时长记录",
+    "expected": [
+      "ADD"
+    ],
+    "id": "act_04"
+  },
+  {
+    "text": "把目标用户从教师改为学生",
+    "expected": [
+      "MODIFY"
+    ],
+    "id": "act_05"
+  },
+  {
+    "text": "将响应时间改成1秒",
+    "expected": [
+      "MODIFY"
+    ],
+    "id": "act_06"
+  },
+  {
+    "text": "把列表替换为看板",
+    "expected": [
+      "MODIFY"
+    ],
+    "id": "act_07"
+  },
+  {
+    "text": "提醒时间调整为每天九点",
+    "expected": [
+      "MODIFY"
+    ],
+    "id": "act_08"
+  },
+  {
+    "text": "删除登录需求",
+    "expected": [
+      "REMOVE"
+    ],
+    "id": "act_09"
+  },
+  {
+    "text": "请移除分享功能",
+    "expected": [
+      "REMOVE"
+    ],
+    "id": "act_10"
+  },
+  {
+    "text": "取消短信提醒",
+    "expected": [
+      "REMOVE"
+    ],
+    "id": "act_11"
+  },
+  {
+    "text": "去掉排行榜",
+    "expected": [
+      "REMOVE"
+    ],
+    "id": "act_12"
+  },
+  {
+    "text": "确认导出功能",
+    "expected": [
+      "CONFIRM"
+    ],
+    "id": "act_13"
+  },
+  {
+    "text": "同意这个方案",
+    "expected": [
+      "CONFIRM"
+    ],
+    "id": "act_14"
+  },
+  {
+    "text": "就按这个方案做",
+    "expected": [
+      "CONFIRM"
+    ],
+    "id": "act_15"
+  },
+  {
+    "text": "确定采用本地存储",
+    "expected": [
+      "CONFIRM"
+    ],
+    "id": "act_16"
+  },
+  {
+    "text": "拒绝自动交易方案",
+    "expected": [
+      "REJECT"
+    ],
+    "id": "act_17"
+  },
+  {
+    "text": "不同意这个建议",
+    "expected": [
+      "REJECT"
+    ],
+    "id": "act_18"
+  },
+  {
+    "text": "不接受付费登录",
+    "expected": [
+      "REJECT"
+    ],
+    "id": "act_19"
+  },
+  {
+    "text": "否决社交模块",
+    "expected": [
+      "REJECT"
+    ],
+    "id": "act_20"
+  },
+  {
+    "text": "搜索优先级设为P0",
+    "expected": [
+      "PRIORITIZE"
+    ],
+    "id": "act_21"
+  },
+  {
+    "text": "优先实现导出功能",
+    "expected": [
+      "PRIORITIZE"
+    ],
+    "id": "act_22"
+  },
+  {
+    "text": "把登录优先级降到P2",
+    "expected": [
+      "PRIORITIZE"
+    ],
+    "id": "act_23"
+  },
+  {
+    "text": "先实现任务创建",
+    "expected": [
+      "PRIORITIZE"
+    ],
+    "id": "act_24"
+  },
+  {
+    "text": "登录以后再做",
+    "expected": [
+      "DEFER"
+    ],
+    "id": "act_25"
+  },
+  {
+    "text": "把推荐功能延后到下一版",
+    "expected": [
+      "DEFER"
+    ],
+    "id": "act_26"
+  },
+  {
+    "text": "暂缓社交功能",
+    "expected": [
+      "DEFER"
+    ],
+    "id": "act_27"
+  },
+  {
+    "text": "报表放到Future",
+    "expected": [
+      "DEFER"
+    ],
+    "id": "act_28"
+  },
+  {
+    "text": "再看看吧",
+    "expected": [
+      "UNKNOWN"
+    ],
+    "id": "act_29"
+  },
+  {
+    "text": "这个不太对",
+    "expected": [
+      "UNKNOWN"
+    ],
+    "id": "act_30"
+  },
+  {
+    "text": "要不改一下？",
+    "expected": [
+      "UNKNOWN"
+    ],
+    "id": "act_31"
+  },
+  {
+    "text": "不要删除登录功能",
+    "expected": [
+      "UNKNOWN"
+    ],
+    "id": "act_32"
+  },
+  {
+    "text": "新增搜索功能，并删除登录需求",
+    "expected": [
+      "ADD",
+      "REMOVE"
+    ],
+    "id": "act_33"
+  },
+  {
+    "text": "把列表改为看板；导出功能下一版再做",
+    "expected": [
+      "MODIFY",
+      "DEFER"
+    ],
+    "id": "act_34"
+  },
+  {
+    "text": "确认任务创建，同时优先实现报表",
+    "expected": [
+      "CONFIRM",
+      "PRIORITIZE"
+    ],
+    "id": "act_35"
+  },
+  {
+    "text": "拒绝自动扣款方案，增加支付前确认",
+    "expected": [
+      "REJECT",
+      "ADD"
+    ],
+    "id": "act_36"
+  },
+  {
+    "text": "不要登录",
+    "targets": [
+      {
+        "id": "login",
+        "text": "登录",
+        "status": "CONFIRMED"
+      }
+    ],
+    "expected": [
+      "REMOVE"
+    ],
+    "id": "act_37"
+  },
+  {
+    "text": "不要登录",
+    "targets": [
+      {
+        "id": "login-proposal",
+        "text": "登录",
+        "status": "PROPOSED"
+      }
+    ],
+    "expected": [
+      "REJECT"
+    ],
+    "id": "act_38"
+  },
+  {
+    "text": "也许以后再做登录",
+    "expected": [
+      "UNKNOWN"
+    ],
+    "id": "act_39"
+  },
+  {
+    "text": "删除登录需求并增加邮箱提醒",
+    "expected": [
+      "REMOVE",
+      "ADD"
+    ],
+    "id": "act_40"
+  }
+]

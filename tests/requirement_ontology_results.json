@@ -1,0 +1,478 @@
+{
+  "mode": "deterministic local fallback; no live model",
+  "cases": 26,
+  "expected_mapped_facts": 27,
+  "predicted_mapped_facts": 27,
+  "matched_facts": 27,
+  "mapping_coverage": 1.0,
+  "field_mapping_precision": 1.0,
+  "unsupported_inference_rate": 0.0,
+  "details": [
+    {
+      "id": "case_01",
+      "passed": true,
+      "actual": [
+        [
+          "product_type",
+          "任务管理工具"
+        ]
+      ],
+      "expected": [
+        [
+          "product_type",
+          "任务管理工具"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_02",
+      "passed": true,
+      "actual": [
+        [
+          "target_users",
+          "大学生"
+        ]
+      ],
+      "expected": [
+        [
+          "target_users",
+          "大学生"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_03",
+      "passed": true,
+      "actual": [
+        [
+          "user_role",
+          "角色包括审批主管"
+        ]
+      ],
+      "expected": [
+        [
+          "user_role",
+          "角色包括审批主管"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_04",
+      "passed": true,
+      "actual": [
+        [
+          "user_problem",
+          "手动汇总很麻烦"
+        ]
+      ],
+      "expected": [
+        [
+          "user_problem",
+          "手动汇总很麻烦"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_05",
+      "passed": true,
+      "actual": [
+        [
+          "business_goal",
+          "减少人工汇总工作"
+        ]
+      ],
+      "expected": [
+        [
+          "business_goal",
+          "减少人工汇总工作"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_06",
+      "passed": true,
+      "actual": [
+        [
+          "success_metric",
+          "准确率达到90%"
+        ]
+      ],
+      "expected": [
+        [
+          "success_metric",
+          "准确率达到90%"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_07",
+      "passed": true,
+      "actual": [
+        [
+          "success_metric",
+          "响应时间2秒以内"
+        ]
+      ],
+      "expected": [
+        [
+          "success_metric",
+          "响应时间2秒以内"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_08",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "添加任务"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "添加任务"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_09",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "查看订单"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "查看订单"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_10",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "上传文件"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "上传文件"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_11",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "记录训练时长"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "记录训练时长"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_12",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "查看本周训练记录"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "查看本周训练记录"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_13",
+      "passed": true,
+      "actual": [
+        [
+          "workflow",
+          "先上传文件再审核"
+        ]
+      ],
+      "expected": [
+        [
+          "workflow",
+          "先上传文件再审核"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_14",
+      "passed": true,
+      "actual": [
+        [
+          "usage_scenario",
+          "通勤时查看消息"
+        ]
+      ],
+      "expected": [
+        [
+          "usage_scenario",
+          "通勤时查看消息"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_15",
+      "passed": true,
+      "actual": [
+        [
+          "constraint",
+          "必须使用React"
+        ]
+      ],
+      "expected": [
+        [
+          "constraint",
+          "必须使用React"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_16",
+      "passed": true,
+      "actual": [
+        [
+          "constraint",
+          "必须部署在内网"
+        ]
+      ],
+      "expected": [
+        [
+          "constraint",
+          "必须部署在内网"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_17",
+      "passed": true,
+      "actual": [
+        [
+          "business_rule",
+          "退款金额超过500元需要主管审批"
+        ]
+      ],
+      "expected": [
+        [
+          "business_rule",
+          "退款金额超过500元需要主管审批"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_18",
+      "passed": true,
+      "actual": [
+        [
+          "priority",
+          "优先实现任务创建"
+        ]
+      ],
+      "expected": [
+        [
+          "priority",
+          "优先实现任务创建"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_19",
+      "passed": true,
+      "actual": [
+        [
+          "priority",
+          "导出报表优先级为P0"
+        ]
+      ],
+      "expected": [
+        [
+          "priority",
+          "导出报表优先级为P0"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_20",
+      "passed": true,
+      "actual": [
+        [
+          "in_scope",
+          "第一版只做任务管理"
+        ]
+      ],
+      "expected": [
+        [
+          "in_scope",
+          "第一版只做任务管理"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_21",
+      "passed": true,
+      "actual": [
+        [
+          "out_of_scope",
+          "第一版不做支付"
+        ]
+      ],
+      "expected": [
+        [
+          "out_of_scope",
+          "第一版不做支付"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_22",
+      "passed": true,
+      "actual": [
+        [
+          "out_of_scope",
+          "不需要登录"
+        ]
+      ],
+      "expected": [
+        [
+          "out_of_scope",
+          "不需要登录"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_23",
+      "passed": true,
+      "actual": [
+        [
+          "out_of_scope",
+          "不要数据库"
+        ]
+      ],
+      "expected": [
+        [
+          "out_of_scope",
+          "不要数据库"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_24",
+      "passed": true,
+      "actual": [
+        [
+          "UNMAPPED",
+          "像那种感觉"
+        ]
+      ],
+      "expected": [
+        [
+          "UNMAPPED",
+          "像那种感觉"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_25",
+      "passed": true,
+      "actual": [
+        [
+          "explicit_feature",
+          "删除任务"
+        ],
+        [
+          "explicit_feature",
+          "查看任务"
+        ],
+        [
+          "explicit_feature",
+          "添加任务"
+        ]
+      ],
+      "expected": [
+        [
+          "explicit_feature",
+          "删除任务"
+        ],
+        [
+          "explicit_feature",
+          "查看任务"
+        ],
+        [
+          "explicit_feature",
+          "添加任务"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "id": "case_26",
+      "passed": true,
+      "actual": [
+        [
+          "UNMAPPED",
+          "像那种感觉"
+        ],
+        [
+          "explicit_feature",
+          "上传文件"
+        ]
+      ],
+      "expected": [
+        [
+          "UNMAPPED",
+          "像那种感觉"
+        ],
+        [
+          "explicit_feature",
+          "上传文件"
+        ]
+      ],
+      "errors": []
+    }
+  ]
+}

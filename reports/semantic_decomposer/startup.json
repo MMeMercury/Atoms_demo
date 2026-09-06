@@ -1,0 +1,7 @@
+{
+  "/health": 200,
+  "/": 200,
+  "/openapi.json": 200,
+  "/assets/app.js": 200,
+  "unauthenticated_decompose": 401
+}

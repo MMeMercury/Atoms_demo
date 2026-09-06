@@ -1,0 +1,2644 @@
+{
+  "scoring_method": "strict normalized-value/type matching with evidence overlap; unmatched units include synonyms and annotation granularity differences, not a hallucination estimate",
+  "unsupported_rate_status": "requires independent semantic review; forbidden_hits reports only explicitly annotated traps",
+  "overall": {
+    "gold": 274,
+    "predicted": 283,
+    "matched": 209,
+    "unmatched": 74,
+    "evidence_valid": 283,
+    "samples": 200,
+    "schema_valid": 200,
+    "forbidden_hits": 0,
+    "attributes": {
+      "polarity": 208,
+      "scope": 209,
+      "priority": 207,
+      "explicitness": 206
+    },
+    "precision": 0.7385159010600707,
+    "recall": 0.7627737226277372,
+    "f1": 0.7504488330341114,
+    "evidence_coverage": 1.0,
+    "unmatched_unit_rate": 0.26148409893992935,
+    "unsupported_unit_rate": null,
+    "schema_valid_rate": 1.0,
+    "attribute_accuracy": {
+      "polarity": 0.9952153110047847,
+      "scope": 1.0,
+      "priority": 0.9904306220095693,
+      "explicitness": 0.9856459330143541
+    }
+  },
+  "domains": {
+    "finance": {
+      "gold": 25,
+      "predicted": 26,
+      "matched": 19,
+      "unmatched": 7,
+      "evidence_valid": 26,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 19,
+        "scope": 19,
+        "priority": 19,
+        "explicitness": 19
+      },
+      "precision": 0.7307692307692307,
+      "recall": 0.76,
+      "f1": 0.7450980392156863,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.2692307692307692,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "education": {
+      "gold": 26,
+      "predicted": 24,
+      "matched": 19,
+      "unmatched": 5,
+      "evidence_valid": 24,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 18,
+        "scope": 19,
+        "priority": 19,
+        "explicitness": 18
+      },
+      "precision": 0.7916666666666666,
+      "recall": 0.7307692307692307,
+      "f1": 0.76,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.20833333333333334,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 0.9473684210526315,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 0.9473684210526315
+      }
+    },
+    "commerce": {
+      "gold": 24,
+      "predicted": 25,
+      "matched": 20,
+      "unmatched": 5,
+      "evidence_valid": 25,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 20,
+        "scope": 20,
+        "priority": 20,
+        "explicitness": 20
+      },
+      "precision": 0.8,
+      "recall": 0.8333333333333334,
+      "f1": 0.8163265306122449,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.2,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "recruitment": {
+      "gold": 26,
+      "predicted": 28,
+      "matched": 19,
+      "unmatched": 9,
+      "evidence_valid": 28,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 19,
+        "scope": 19,
+        "priority": 18,
+        "explicitness": 18
+      },
+      "precision": 0.6785714285714286,
+      "recall": 0.7307692307692307,
+      "f1": 0.7037037037037037,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.32142857142857145,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 0.9473684210526315,
+        "explicitness": 0.9473684210526315
+      }
+    },
+    "saas": {
+      "gold": 28,
+      "predicted": 27,
+      "matched": 22,
+      "unmatched": 5,
+      "evidence_valid": 27,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 22,
+        "scope": 22,
+        "priority": 22,
+        "explicitness": 22
+      },
+      "precision": 0.8148148148148148,
+      "recall": 0.7857142857142857,
+      "f1": 0.8,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.18518518518518517,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "ai_tools": {
+      "gold": 15,
+      "predicted": 15,
+      "matched": 9,
+      "unmatched": 6,
+      "evidence_valid": 15,
+      "samples": 15,
+      "schema_valid": 15,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 9,
+        "scope": 9,
+        "priority": 8,
+        "explicitness": 9
+      },
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.4,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 0.8888888888888888,
+        "explicitness": 1.0
+      }
+    },
+    "social": {
+      "gold": 10,
+      "predicted": 10,
+      "matched": 8,
+      "unmatched": 2,
+      "evidence_valid": 10,
+      "samples": 10,
+      "schema_valid": 10,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 8,
+        "scope": 8,
+        "priority": 8,
+        "explicitness": 8
+      },
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.2,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "games": {
+      "gold": 10,
+      "predicted": 10,
+      "matched": 8,
+      "unmatched": 2,
+      "evidence_valid": 10,
+      "samples": 10,
+      "schema_valid": 10,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 8,
+        "scope": 8,
+        "priority": 8,
+        "explicitness": 8
+      },
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.2,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "medical": {
+      "gold": 10,
+      "predicted": 10,
+      "matched": 9,
+      "unmatched": 1,
+      "evidence_valid": 10,
+      "samples": 10,
+      "schema_valid": 10,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 9,
+        "scope": 9,
+        "priority": 9,
+        "explicitness": 9
+      },
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.1,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "iot": {
+      "gold": 10,
+      "predicted": 10,
+      "matched": 9,
+      "unmatched": 1,
+      "evidence_valid": 10,
+      "samples": 10,
+      "schema_valid": 10,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 9,
+        "scope": 9,
+        "priority": 9,
+        "explicitness": 9
+      },
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.1,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "hallucination_trap": {
+      "gold": 20,
+      "predicted": 20,
+      "matched": 20,
+      "unmatched": 0,
+      "evidence_valid": 20,
+      "samples": 20,
+      "schema_valid": 20,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 20,
+        "scope": 20,
+        "priority": 20,
+        "explicitness": 20
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.0,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 1.0
+      }
+    },
+    "complex": {
+      "gold": 70,
+      "predicted": 78,
+      "matched": 47,
+      "unmatched": 31,
+      "evidence_valid": 78,
+      "samples": 25,
+      "schema_valid": 25,
+      "forbidden_hits": 0,
+      "attributes": {
+        "polarity": 47,
+        "scope": 47,
+        "priority": 47,
+        "explicitness": 46
+      },
+      "precision": 0.6025641025641025,
+      "recall": 0.6714285714285714,
+      "f1": 0.6351351351351351,
+      "evidence_coverage": 1.0,
+      "unmatched_unit_rate": 0.3974358974358974,
+      "unsupported_unit_rate": null,
+      "schema_valid_rate": 1.0,
+      "attribute_accuracy": {
+        "polarity": 1.0,
+        "scope": 1.0,
+        "priority": 1.0,
+        "explicitness": 0.9787234042553191
+      }
+    }
+  },
+  "industry_macro_f1": 0.7825128273531635,
+  "gates": {
+    "precision": false,
+    "recall": false,
+    "f1": false,
+    "schema": true,
+    "evidence": true,
+    "unsupported": false,
+    "polarity": true,
+    "scope": true,
+    "priority": true,
+    "domain_macro_f1": false,
+    "each_industry": false
+  },
+  "passed": false,
+  "details": [
+    {
+      "id": "t6_001",
+      "domain": "finance",
+      "matched": 2,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "查看行情",
+        "解释市场变化"
+      ],
+      "extra_values": [
+        "行情查看",
+        "市场变化解释"
+      ]
+    },
+    {
+      "id": "t6_002",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 3,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "市场分析",
+        "市场建议"
+      ],
+      "extra_values": [
+        "市场分析和建议"
+      ]
+    },
+    {
+      "id": "t6_003",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_004",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_005",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_006",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_007",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_008",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_009",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_010",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_011",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_012",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_013",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_014",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_015",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_016",
+      "domain": "finance",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "保存交易密码"
+      ],
+      "extra_values": [
+        "禁止保存交易密码"
+      ]
+    },
+    {
+      "id": "t6_017",
+      "domain": "finance",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "界面尽量简洁"
+      ],
+      "extra_values": [
+        "界面简洁"
+      ]
+    },
+    {
+      "id": "t6_018",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_019",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "账单",
+        "汇总"
+      ]
+    },
+    {
+      "id": "t6_020",
+      "domain": "finance",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_021",
+      "domain": "education",
+      "matched": 4,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_022",
+      "domain": "education",
+      "matched": 0,
+      "gold": 4,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "学生",
+        "学生不能直接查看答案",
+        "老师",
+        "老师审核后发布"
+      ],
+      "extra_values": [
+        "学生不能直接看到答案",
+        "老师审核后才能发布"
+      ]
+    },
+    {
+      "id": "t6_023",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_024",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_025",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_026",
+      "domain": "education",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "减少重复讲解"
+      ],
+      "extra_values": [
+        "减少重复讲解"
+      ]
+    },
+    {
+      "id": "t6_027",
+      "domain": "education",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "上传作业"
+      ],
+      "extra_values": [
+        "作业上传"
+      ]
+    },
+    {
+      "id": "t6_028",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_029",
+      "domain": "education",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "公开学生排名"
+      ],
+      "extra_values": [
+        "公开学生排名"
+      ]
+    },
+    {
+      "id": "t6_030",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_031",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_032",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_033",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_034",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_035",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_036",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_037",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_038",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_039",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_040",
+      "domain": "education",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_041",
+      "domain": "commerce",
+      "matched": 4,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_042",
+      "domain": "commerce",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_043",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_044",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_045",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_046",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_047",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_048",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_049",
+      "domain": "commerce",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "自动续费"
+      ],
+      "extra_values": [
+        "自动续费"
+      ]
+    },
+    {
+      "id": "t6_050",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_051",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_052",
+      "domain": "commerce",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "商品库存"
+      ],
+      "extra_values": [
+        "商品库存数据处理",
+        "商品库存数据"
+      ]
+    },
+    {
+      "id": "t6_053",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_054",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_055",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_056",
+      "domain": "commerce",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "超卖"
+      ],
+      "extra_values": [
+        "禁止超卖"
+      ]
+    },
+    {
+      "id": "t6_057",
+      "domain": "commerce",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "结账步骤尽量少"
+      ],
+      "extra_values": [
+        "结账步骤少"
+      ]
+    },
+    {
+      "id": "t6_058",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_059",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_060",
+      "domain": "commerce",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_061",
+      "domain": "recruitment",
+      "matched": 3,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "根据简历推荐岗位"
+      ],
+      "extra_values": [
+        "岗位推荐"
+      ]
+    },
+    {
+      "id": "t6_062",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "发布岗位",
+        "求职者",
+        "求职者不能修改招聘信息"
+      ],
+      "extra_values": [
+        "岗位发布",
+        "普通求职者",
+        "普通求职者不能修改招聘信息"
+      ]
+    },
+    {
+      "id": "t6_063",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_064",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_065",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_066",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_067",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_068",
+      "domain": "recruitment",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "保存职位"
+      ],
+      "extra_values": [
+        "职位保存"
+      ]
+    },
+    {
+      "id": "t6_069",
+      "domain": "recruitment",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "自动拒绝候选人"
+      ],
+      "extra_values": [
+        "自动拒绝候选人"
+      ]
+    },
+    {
+      "id": "t6_070",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_071",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_072",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_073",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_074",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "同步到Google Calendar"
+      ]
+    },
+    {
+      "id": "t6_075",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_076",
+      "domain": "recruitment",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "展示身份证号"
+      ],
+      "extra_values": [
+        "禁止展示身份证号"
+      ]
+    },
+    {
+      "id": "t6_077",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_078",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_079",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_080",
+      "domain": "recruitment",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "面试官填写反馈"
+      ]
+    },
+    {
+      "id": "t6_081",
+      "domain": "saas",
+      "matched": 4,
+      "gold": 6,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "客户信息",
+        "跟进记录"
+      ],
+      "extra_values": []
+    },
+    {
+      "id": "t6_082",
+      "domain": "saas",
+      "matched": 3,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "普通销售只能查看自己的客户"
+      ],
+      "extra_values": [
+        "普通销售仅可查看自己的客户"
+      ]
+    },
+    {
+      "id": "t6_083",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_084",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_085",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_086",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_087",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_088",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_089",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_090",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_091",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_092",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_093",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_094",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_095",
+      "domain": "saas",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "月可用率达到99.9%"
+      ],
+      "extra_values": [
+        "月可用率≥99.9%"
+      ]
+    },
+    {
+      "id": "t6_096",
+      "domain": "saas",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "导出其他团队的数据"
+      ],
+      "extra_values": [
+        "禁止导出其他团队的数据"
+      ]
+    },
+    {
+      "id": "t6_097",
+      "domain": "saas",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "尽量减少弹窗"
+      ],
+      "extra_values": [
+        "减少弹窗"
+      ]
+    },
+    {
+      "id": "t6_098",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_099",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_100",
+      "domain": "saas",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "通知通过企业微信发送"
+      ]
+    },
+    {
+      "id": "t6_101",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_102",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_103",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_104",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_105",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_106",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_107",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "自动发布"
+      ],
+      "extra_values": [
+        "自动发布"
+      ]
+    },
+    {
+      "id": "t6_108",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_109",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "语气模仿"
+      ],
+      "extra_values": [
+        "语气模仿"
+      ]
+    },
+    {
+      "id": "t6_110",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "参考文章"
+      ],
+      "extra_values": [
+        "上传参考文章作为输入"
+      ]
+    },
+    {
+      "id": "t6_111",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_112",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "首字响应低于1秒"
+      ],
+      "extra_values": [
+        "首字响应低于1秒"
+      ]
+    },
+    {
+      "id": "t6_113",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "上传未授权作品"
+      ],
+      "extra_values": [
+        "禁止上传未授权作品"
+      ]
+    },
+    {
+      "id": "t6_114",
+      "domain": "ai_tools",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_115",
+      "domain": "ai_tools",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "使用体验安静、不打扰"
+      ],
+      "extra_values": [
+        "安静、不打扰人的使用体验"
+      ]
+    },
+    {
+      "id": "t6_116",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_117",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_118",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_119",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_120",
+      "domain": "social",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "匿名发布"
+      ],
+      "extra_values": [
+        "禁止匿名发布"
+      ]
+    },
+    {
+      "id": "t6_121",
+      "domain": "social",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "读书笔记"
+      ],
+      "extra_values": [
+        "保存读书笔记"
+      ]
+    },
+    {
+      "id": "t6_122",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_123",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_124",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_125",
+      "domain": "social",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_126",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_127",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_128",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_129",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_130",
+      "domain": "games",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "付费抽卡"
+      ],
+      "extra_values": [
+        "付费抽卡"
+      ]
+    },
+    {
+      "id": "t6_131",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_132",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_133",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_134",
+      "domain": "games",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_135",
+      "domain": "games",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "低饱和度画面"
+      ],
+      "extra_values": [
+        "低饱和度配色"
+      ]
+    },
+    {
+      "id": "t6_136",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_137",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_138",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_139",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_140",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_141",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_142",
+      "domain": "medical",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "公开患者病史"
+      ],
+      "extra_values": [
+        "禁止公开患者病史"
+      ]
+    },
+    {
+      "id": "t6_143",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_144",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_145",
+      "domain": "medical",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_146",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_147",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_148",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_149",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_150",
+      "domain": "iot",
+      "matched": 0,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "远程开锁"
+      ],
+      "extra_values": [
+        "远程开锁"
+      ]
+    },
+    {
+      "id": "t6_151",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_152",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_153",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_154",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_155",
+      "domain": "iot",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_156",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_157",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_158",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_159",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_160",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_161",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_162",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_163",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_164",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_165",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_166",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_167",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_168",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_169",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_170",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_171",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_172",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_173",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_174",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_175",
+      "domain": "hallucination_trap",
+      "matched": 1,
+      "gold": 1,
+      "predicted": 1,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_176",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_177",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "自动发布"
+      ],
+      "extra_values": [
+        "自动发布"
+      ]
+    },
+    {
+      "id": "t6_178",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "记录支出"
+      ],
+      "extra_values": [
+        "支出记录"
+      ]
+    },
+    {
+      "id": "t6_179",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 3,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "HR审核"
+      ]
+    },
+    {
+      "id": "t6_180",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_181",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 3,
+      "predicted": 5,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "上传课程PDF后生成练习题",
+        "教师审核后发布"
+      ],
+      "extra_values": [
+        "先上传课程PDF，再生成练习题",
+        "练习题",
+        "题目必须由教师审核后发布",
+        "教师"
+      ]
+    },
+    {
+      "id": "t6_182",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 2,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "自动退款"
+      ],
+      "extra_values": [
+        "店长",
+        "自动退款"
+      ]
+    },
+    {
+      "id": "t6_183",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_184",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "闪烁动画"
+      ],
+      "extra_values": [
+        "不使用闪烁动画"
+      ]
+    },
+    {
+      "id": "t6_185",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "默认录音"
+      ],
+      "extra_values": [
+        "默认录音"
+      ]
+    },
+    {
+      "id": "t6_186",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_187",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "同步私人批注"
+      ],
+      "extra_values": [
+        "不同步私人批注"
+      ]
+    },
+    {
+      "id": "t6_188",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "推荐股票",
+        "说明消息来源"
+      ],
+      "extra_values": [
+        "不推荐股票",
+        "说明消息来源"
+      ]
+    },
+    {
+      "id": "t6_189",
+      "domain": "complex",
+      "matched": 1,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "联机",
+        "付费复活"
+      ],
+      "extra_values": [
+        "联机模式",
+        "禁止付费复活"
+      ]
+    },
+    {
+      "id": "t6_190",
+      "domain": "complex",
+      "matched": 0,
+      "gold": 3,
+      "predicted": 5,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "每10秒上报温度",
+        "超标后发送告警",
+        "自动关机"
+      ],
+      "extra_values": [
+        "设备每10秒上报温度",
+        "上报周期10秒",
+        "温度",
+        "温度超标后发送告警",
+        "不自动关机"
+      ]
+    },
+    {
+      "id": "t6_191",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "修改医生意见"
+      ],
+      "extra_values": [
+        "不能修改医生意见"
+      ]
+    },
+    {
+      "id": "t6_192",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "打印机"
+      ],
+      "extra_values": [
+        "不使用打印机"
+      ]
+    },
+    {
+      "id": "t6_193",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 2,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_194",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 3,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "公开日志"
+      ],
+      "extra_values": [
+        "操作日志",
+        "日志不公开"
+      ]
+    },
+    {
+      "id": "t6_195",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 2,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": [
+        "但别把这个例子当硬性限制"
+      ]
+    },
+    {
+      "id": "t6_196",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_197",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "匿名发布"
+      ],
+      "extra_values": [
+        "不允许匿名发布"
+      ]
+    },
+    {
+      "id": "t6_198",
+      "domain": "complex",
+      "matched": 2,
+      "gold": 5,
+      "predicted": 5,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "普通员工只能看自己的数据",
+        "查看汇总",
+        "跨企业共享"
+      ],
+      "extra_values": [
+        "普通员工仅可查看自己的数据",
+        "管理员可查看汇总数据",
+        "不支持跨企业共享"
+      ]
+    },
+    {
+      "id": "t6_199",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 3,
+      "predicted": 3,
+      "forbidden_hits": 0,
+      "missed_values": [],
+      "extra_values": []
+    },
+    {
+      "id": "t6_200",
+      "domain": "complex",
+      "matched": 3,
+      "gold": 4,
+      "predicted": 4,
+      "forbidden_hits": 0,
+      "missed_values": [
+        "纸质试卷"
+      ],
+      "extra_values": [
+        "界面参考纸质试卷"
+      ]
+    }
+  ]
+}

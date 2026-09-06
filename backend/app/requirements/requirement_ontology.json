@@ -1,0 +1,327 @@
+{
+  "version": "1.0",
+  "mapping_confidence_threshold": 0.8,
+  "principles": [
+    "先拆原子事实再映射",
+    "保留原文证据与规范化来源",
+    "AI推断不能成为用户事实",
+    "未知信息进入UNMAPPED"
+  ],
+  "categories": [
+    {
+      "key": "USER",
+      "name": "用户",
+      "fields": [
+        {
+          "key": "target_users",
+          "name": "目标用户",
+          "description": "产品主要服务的用户群体",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "大学生",
+            "餐厅老板"
+          ],
+          "counter_examples": [
+            "提高效率",
+            "上传文件"
+          ],
+          "signals": [
+            "USER_GROUP"
+          ]
+        },
+        {
+          "key": "user_role",
+          "name": "用户角色",
+          "description": "流程中具有明确职责的角色，不等于用户群体",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "管理员",
+            "审批主管"
+          ],
+          "counter_examples": [
+            "年轻用户",
+            "审批退款"
+          ],
+          "signals": [
+            "USER_ROLE"
+          ]
+        },
+        {
+          "key": "user_problem",
+          "name": "用户问题",
+          "description": "用户当前明确遇到的困难，不从功能反推痛点",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "手动汇总很麻烦",
+            "信息分散不方便"
+          ],
+          "counter_examples": [
+            "自动汇总",
+            "降低成本"
+          ],
+          "signals": [
+            "USER_PROBLEM"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "GOAL",
+      "name": "目标",
+      "fields": [
+        {
+          "key": "business_goal",
+          "name": "业务目标",
+          "description": "期望的业务价值或结果，不描述实现手段",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "降低投资成本",
+            "提高客服效率"
+          ],
+          "counter_examples": [
+            "增加搜索按钮",
+            "使用MySQL"
+          ],
+          "signals": [
+            "GOAL"
+          ]
+        },
+        {
+          "key": "success_metric",
+          "name": "成功指标",
+          "description": "量化结果或性能验收阈值；技术选型归约束",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "准确率达到90%",
+            "响应时间2秒以内"
+          ],
+          "counter_examples": [
+            "体验更好",
+            "使用React"
+          ],
+          "signals": [
+            "SUCCESS_METRIC"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "FUNCTION",
+      "name": "功能",
+      "fields": [
+        {
+          "key": "explicit_feature",
+          "name": "核心能力",
+          "description": "用户明确要求的独立能力",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "添加任务",
+            "查看订单"
+          ],
+          "counter_examples": [
+            "减少成本",
+            "管理员"
+          ],
+          "signals": [
+            "FEATURE"
+          ]
+        },
+        {
+          "key": "workflow",
+          "name": "业务流程",
+          "description": "多个动作之间的顺序或状态关系，保留关系整体",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "先上传文件再审核",
+            "提交申请后发送通知"
+          ],
+          "counter_examples": [
+            "上传文件",
+            "午休时使用"
+          ],
+          "signals": [
+            "WORKFLOW"
+          ]
+        },
+        {
+          "key": "usage_scenario",
+          "name": "使用场景",
+          "description": "使用产品的时间、地点或业务情境，不描述操作顺序",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "午休时使用",
+            "通勤时查看消息"
+          ],
+          "counter_examples": [
+            "先上传再审核",
+            "响应2秒以内"
+          ],
+          "signals": [
+            "USAGE_SCENARIO"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "CONSTRAINT",
+      "name": "约束",
+      "fields": [
+        {
+          "key": "constraint",
+          "name": "实施约束",
+          "description": "明确的技术、资源、平台限制；范围排除归out_of_scope，量化验收归success_metric",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "必须使用React",
+            "必须部署在内网"
+          ],
+          "counter_examples": [
+            "第一版不做支付",
+            "准确率达到90%"
+          ],
+          "signals": [
+            "CONSTRAINT"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RULE",
+      "name": "规则",
+      "fields": [
+        {
+          "key": "business_rule",
+          "name": "业务规则",
+          "description": "业务条件与决策、计算或状态变化之间的规则",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "退款超过500元需要审批",
+            "库存为零时禁止下单"
+          ],
+          "counter_examples": [
+            "查询库存",
+            "使用数据库"
+          ],
+          "signals": [
+            "BUSINESS_RULE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "PRIORITY",
+      "name": "优先级",
+      "fields": [
+        {
+          "key": "priority",
+          "name": "需求优先级",
+          "description": "带有具体对象的实现先后或重要程度，不猜测P0",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "导出报表优先级为P0",
+            "优先实现任务创建"
+          ],
+          "counter_examples": [
+            "添加任务",
+            "第一版不做支付"
+          ],
+          "signals": [
+            "PRIORITY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "SCOPE",
+      "name": "范围",
+      "fields": [
+        {
+          "key": "product_type",
+          "name": "产品类型",
+          "description": "产品形态与名称，不包含用户、目标或功能长句",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "任务管理工具",
+            "训练记录应用"
+          ],
+          "counter_examples": [
+            "大学生",
+            "添加任务"
+          ],
+          "signals": [
+            "PRODUCT_IDEA"
+          ]
+        },
+        {
+          "key": "in_scope",
+          "name": "纳入范围",
+          "description": "明确纳入特定版本的范围，不自动推断独立能力",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "第一版只做任务管理",
+            "本期包含报表模块"
+          ],
+          "counter_examples": [
+            "未来可能做社交",
+            "响应低于2秒"
+          ],
+          "signals": [
+            "IN_SCOPE"
+          ]
+        },
+        {
+          "key": "out_of_scope",
+          "name": "排除范围",
+          "description": "明确不做或后置的能力；否定内容不可作为正向功能",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "第一版不做支付",
+            "不需要登录"
+          ],
+          "counter_examples": [
+            "必须使用React",
+            "支持登录"
+          ],
+          "signals": [
+            "REJECTION"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "UNMAPPED",
+      "name": "待确认",
+      "fields": [
+        {
+          "key": "UNMAPPED",
+          "name": "待确认信息",
+          "description": "无法可靠归入已有字段的原始信息，包括未知、例子和未定偏好；不作为构建事实",
+          "value_type": "string",
+          "allow_multiple": true,
+          "examples": [
+            "像那种感觉",
+            "例如某个类似案例"
+          ],
+          "counter_examples": [
+            "支持添加任务",
+            "目标用户是学生"
+          ]
+        }
+      ]
+    }
+  ]
+}

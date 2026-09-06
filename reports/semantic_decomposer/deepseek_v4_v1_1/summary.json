@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0",
+  "prompt_version": "cross-industry-1.1",
+  "dataset_sha256": "5d3de75e27e7fd843838dffae1f3be8ef152168eaaa9ad837ba93991e748640c",
+  "verifier_enabled": true,
+  "runs": [
+    {
+      "name": "primary",
+      "model": "deepseek-v4-flash",
+      "status": "completed",
+      "metrics": "model_1_metrics.json",
+      "passed": false,
+      "elapsed_seconds": 67.17,
+      "verifier_ablation": {
+        "method": "same extraction candidates, pipeline replay without verifier; no second model extraction",
+        "precision_gain": 0.009929195707489735,
+        "recall_loss": -0.04744525547445255
+      }
+    },
+    {
+      "name": "comparison",
+      "model": "deepseek-v4-pro",
+      "status": "completed",
+      "metrics": "model_2_metrics.json",
+      "passed": false,
+      "elapsed_seconds": 123.29,
+      "verifier_ablation": {
+        "method": "same extraction candidates, pipeline replay without verifier; no second model extraction",
+        "precision_gain": 0.0014824797843666637,
+        "recall_loss": -0.04014598540145986
+      }
+    }
+  ],
+  "all_models_completed": true
+}

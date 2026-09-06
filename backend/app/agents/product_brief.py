@@ -1,3 +1,4 @@
+from backend.app.requirements.ontology import field_label
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -56,7 +57,7 @@ def _fact_items(extraction: dict[str, Any], field: str) -> list[BriefItem]:
     return [
         BriefItem(text=str(fact.get("value")), source=_source_for_status(str(fact.get("status"))))
         for fact in extraction.get("validated_facts") or []
-        if isinstance(fact, dict) and fact.get("field") == field and fact.get("value")
+        if isinstance(fact, dict) and fact.get("field") == field and fact.get("value") and fact.get("status") in {"explicit", "normalized_explicit"}
     ]
 
 
@@ -135,9 +136,15 @@ def build_product_brief(extraction: dict[str, Any], state: dict[str, Any]) -> Pr
         for value in flow_values
     ]
 
+    explicit_flow = _fact_items(extraction, "workflow")
+    if explicit_flow:
+        flow = explicit_flow[:6]
+        if len(flow) == 1:
+            flow.append(BriefItem(text="查看操作结果", source="AI Assumption"))
+    exclusions = _fact_items(extraction, "out_of_scope")
     readiness = state.get("build_readiness") or {}
     open_items = [
-        BriefItem(text=FIELD_LABELS.get(str(field), f"{field} 尚未确认但不阻塞 Build"), source="AI Assumption")
+        BriefItem(text=FIELD_LABELS.get(str(field), f"{field_label(str(field))}可后续确认"), source="AI Assumption")
         for field in readiness.get("nonBlockingMissingFields") or []
     ]
     for value in ("是否需要正式账号系统", "具体数据来源", "最终部署方式"):
@@ -148,7 +155,7 @@ def build_product_brief(extraction: dict[str, Any], state: dict[str, Any]) -> Pr
         targetUsersAndCoreProblem=target_problem,
         coreCapabilities=capabilities[:6],
         coreUserFlow=flow,
-        nonGoals=_non_goals(product),
+        nonGoals=exclusions[:5] or _non_goals(product),
         nonBlockingOpenItems=open_items[:10],
     )
 

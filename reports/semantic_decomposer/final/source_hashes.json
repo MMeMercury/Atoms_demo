@@ -1,0 +1,13 @@
+{
+  "backend/app/requirements/decomposition/text_processor.py": "d61e89a8c5049936cad28c651e9acc1c2159f02b71949feee77b99ee80c02107",
+  "backend/app/requirements/decomposition/__init__.py": "20f2a1dec42caf5cf264a79d9864d04b5f923713bb6df0d3067f085865b5eecd",
+  "backend/app/requirements/decomposition/llm.py": "41b0ef9065f641242bf7de0469e32447733556f674aeb2681640056bd2fa5370",
+  "backend/app/requirements/decomposition/rules.py": "89baf44b112407b97fbbd36dba91c585f4ea347437b37ad5bc76b4ef81cd1c6a",
+  "backend/app/requirements/decomposition/prompts.py": "2ea75f8057106cbe0a42e0df2c7ac592aac3417e1450265d7f7c796bbc8f0143",
+  "backend/app/requirements/decomposition/dedup.py": "bf3bb552abee3dd3e68d7f70ab15d3750779daa345e2797bf7f8506356bd41dc",
+  "backend/app/requirements/decomposition/pipeline.py": "0954cbade14c24cc6251fceec6dfa73a6d3217ad1b8ef030a119d020e304ac98",
+  "backend/app/requirements/decomposition/evidence.py": "3905bee6d592f02bc4c8761d99a293b1c6006351344df24b6eb284db72f187cf",
+  "backend/app/requirements/decomposition/schema.py": "ee0cf884b9e11a07e2258cbebdcb10dcee94d89c0e8c1fb4005347d0b8775aa3",
+  "scripts/evaluate_semantic_decomposer.py": "9f5b2200de54ee9cb8961819faaa934e3794d851c8bdd07468bb55c9e758df36",
+  "scripts/benchmark_semantic_decomposer.py": "67b839401ce66865b374270516ea88b5ff3a446f3668ed6b661097039fbcea54"
+}

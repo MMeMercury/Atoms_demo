@@ -1,0 +1,4 @@
+[
+  {"name":"primary","model_env":"SEMANTIC_MODEL_A","key_env":"DEEPSEEK_API_KEY","base_url_env":"DEEPSEEK_BASE_URL"},
+  {"name":"comparison","model_env":"SEMANTIC_MODEL_B","key_env":"DEEPSEEK_API_KEY","base_url_env":"DEEPSEEK_BASE_URL"}
+]

@@ -1,0 +1,177 @@
+{
+  "evaluation": "deterministic labelled fixtures, not model semantic accuracy",
+  "cases": 23,
+  "removed": 12,
+  "correct_removals": 12,
+  "expected_removals": 12,
+  "protected_units": 36,
+  "false_removals": 0,
+  "duplicate_removal_precision": 1.0,
+  "duplicate_removal_recall": 1.0,
+  "false_merge_rate": 0.0,
+  "details": [
+    {
+      "id": "exact_0",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_1",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_2",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_3",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_4",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_5",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_6",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_7",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_8",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "exact_9",
+      "expected_removed": [
+        "u2"
+      ],
+      "actual_removed": [
+        "u2"
+      ]
+    },
+    {
+      "id": "polarity_NEGATIVE",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "scope_FUTURE",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "scope_V0",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "priority_HIGH",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "priority_LOW",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "explicitness_TENTATIVE",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "explicitness_EXAMPLE",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "商品搜索和商品推荐",
+      "expected_removed": [
+        "p"
+      ],
+      "actual_removed": [
+        "p"
+      ]
+    },
+    {
+      "id": "商品搜索和推荐",
+      "expected_removed": [
+        "p"
+      ],
+      "actual_removed": [
+        "p"
+      ]
+    },
+    {
+      "id": "protected_用户推荐",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "protected_商品搜索",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "different_types",
+      "expected_removed": [],
+      "actual_removed": []
+    },
+    {
+      "id": "nonoverlapping_repetition",
+      "expected_removed": [],
+      "actual_removed": []
+    }
+  ]
+}

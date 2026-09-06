@@ -1,0 +1,4612 @@
+[
+  {
+    "id": "t6_001",
+    "domain": "finance",
+    "raw_text": "我想做一个给散户用的金融分析平台，能看行情并解释市场变化。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "金融分析平台",
+        "normalized_value": "金融分析平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "USER",
+        "source_span": "给散户用",
+        "normalized_value": "散户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "能看行情",
+        "normalized_value": "查看行情",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "解释市场变化",
+        "normalized_value": "解释市场变化",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_002",
+    "domain": "finance",
+    "raw_text": "第一版不要做交易，先把市场分析和建议做出来。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版不要做交易",
+        "normalized_value": "交易",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "第一版不要做交易，先把市场分析和建议做出来",
+        "normalized_value": "市场分析",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "第一版不要做交易，先把市场分析和建议做出来",
+        "normalized_value": "市场建议",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_003",
+    "domain": "finance",
+    "raw_text": "给普通炒股的人使用",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "给普通炒股的人使用",
+        "normalized_value": "个人投资者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_004",
+    "domain": "finance",
+    "raw_text": "获取市场信息困难",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "获取市场信息困难",
+        "normalized_value": "获取市场信息困难",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_005",
+    "domain": "finance",
+    "raw_text": "希望降低信息获取成本",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望降低信息获取成本",
+        "normalized_value": "降低信息获取成本",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_006",
+    "domain": "finance",
+    "raw_text": "支持查看资产曲线",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支持查看资产曲线",
+        "normalized_value": "查看资产曲线",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_007",
+    "domain": "finance",
+    "raw_text": "必须提供价格提醒",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须提供价格提醒",
+        "normalized_value": "价格提醒",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_008",
+    "domain": "finance",
+    "raw_text": "不需要自动下单",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不需要自动下单",
+        "normalized_value": "自动下单",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_009",
+    "domain": "finance",
+    "raw_text": "基金对比以后再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "基金对比以后再做",
+        "normalized_value": "基金对比",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_010",
+    "domain": "finance",
+    "raw_text": "第一版先做投资笔记",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版先做投资笔记",
+        "normalized_value": "投资笔记",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_011",
+    "domain": "finance",
+    "raw_text": "也许可以增加收益导出",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许可以增加收益导出",
+        "normalized_value": "收益导出",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_012",
+    "domain": "finance",
+    "raw_text": "需要保存持仓记录",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "需要保存持仓记录",
+        "normalized_value": "持仓记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_013",
+    "domain": "finance",
+    "raw_text": "导入的数据是账户流水",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "导入的数据是账户流水",
+        "normalized_value": "账户流水",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_014",
+    "domain": "finance",
+    "raw_text": "接入券商只读接口",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入券商只读接口",
+        "normalized_value": "券商只读接口",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_015",
+    "domain": "finance",
+    "raw_text": "提醒延迟低于500ms",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "提醒延迟低于500ms",
+        "normalized_value": "提醒延迟低于500ms",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_016",
+    "domain": "finance",
+    "raw_text": "不能保存交易密码",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能保存交易密码",
+        "normalized_value": "保存交易密码",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_017",
+    "domain": "finance",
+    "raw_text": "界面尽量简洁",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "界面尽量简洁",
+        "normalized_value": "界面尽量简洁",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_018",
+    "domain": "finance",
+    "raw_text": "类似Robinhood的感觉",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "类似Robinhood的感觉",
+        "normalized_value": "Robinhood",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_019",
+    "domain": "finance",
+    "raw_text": "上传账单后显示汇总",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "上传账单后显示汇总",
+        "normalized_value": "上传账单后显示汇总",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_020",
+    "domain": "finance",
+    "raw_text": "做一个家庭预算工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个家庭预算工具",
+        "normalized_value": "家庭预算工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_021",
+    "domain": "education",
+    "raw_text": "想做一个给老师使用的 AI 出题平台，可以根据课程 PDF 自动生成题目。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "AI 出题平台",
+        "normalized_value": "AI 出题平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "USER",
+        "source_span": "给老师使用",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "课程 PDF",
+        "normalized_value": "课程 PDF",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "根据课程 PDF 自动生成题目",
+        "normalized_value": "根据课程 PDF 自动生成题目",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_022",
+    "domain": "education",
+    "raw_text": "学生暂时不能直接看到答案，老师审核以后才能发布。",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "学生暂时不能直接看到答案",
+        "normalized_value": "学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "学生暂时不能直接看到答案",
+        "normalized_value": "学生不能直接查看答案",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "老师审核以后才能发布",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "老师审核以后才能发布",
+        "normalized_value": "老师审核后发布",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_023",
+    "domain": "education",
+    "raw_text": "做一个错题整理工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个错题整理工具",
+        "normalized_value": "错题整理工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_024",
+    "domain": "education",
+    "raw_text": "主要给高中生使用",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "主要给高中生使用",
+        "normalized_value": "高中生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_025",
+    "domain": "education",
+    "raw_text": "目前作业批改耗时",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "目前作业批改耗时",
+        "normalized_value": "作业批改耗时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_026",
+    "domain": "education",
+    "raw_text": "希望减少重复讲解",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少重复讲解",
+        "normalized_value": "减少重复讲解",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_027",
+    "domain": "education",
+    "raw_text": "第一版支持上传作业",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版支持上传作业",
+        "normalized_value": "上传作业",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_028",
+    "domain": "education",
+    "raw_text": "语音点评后续再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "语音点评后续再做",
+        "normalized_value": "语音点评",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_029",
+    "domain": "education",
+    "raw_text": "不要公开学生排名",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要公开学生排名",
+        "normalized_value": "公开学生排名",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_030",
+    "domain": "education",
+    "raw_text": "最好支持自动评分",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "最好支持自动评分",
+        "normalized_value": "自动评分",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_031",
+    "domain": "education",
+    "raw_text": "优先实现题目检索",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "优先实现题目检索",
+        "normalized_value": "题目检索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_032",
+    "domain": "education",
+    "raw_text": "输入数据包括课程大纲",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "输入数据包括课程大纲",
+        "normalized_value": "课程大纲",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_033",
+    "domain": "education",
+    "raw_text": "保存答题记录",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存答题记录",
+        "normalized_value": "答题记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_034",
+    "domain": "education",
+    "raw_text": "对接学校统一登录",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "对接学校统一登录",
+        "normalized_value": "学校统一登录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_035",
+    "domain": "education",
+    "raw_text": "批改准确率达到95%",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "批改准确率达到95%",
+        "normalized_value": "批改准确率达到95%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_036",
+    "domain": "education",
+    "raw_text": "不允许公开未成年人的姓名",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许公开未成年人的姓名",
+        "normalized_value": "公开未成年人的姓名",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_037",
+    "domain": "education",
+    "raw_text": "页面字号偏大一点",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "页面字号偏大一点",
+        "normalized_value": "页面字号偏大",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_038",
+    "domain": "education",
+    "raw_text": "参考学习通",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考学习通",
+        "normalized_value": "学习通",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_039",
+    "domain": "education",
+    "raw_text": "选择章节后开始练习",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "选择章节后开始练习",
+        "normalized_value": "选择章节后开始练习",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_040",
+    "domain": "education",
+    "raw_text": "像翻开一本旧书的感觉",
+    "units": [
+      {
+        "type": "UNKNOWN",
+        "source_span": "像翻开一本旧书的感觉",
+        "normalized_value": "像翻开一本旧书的感觉",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_041",
+    "domain": "commerce",
+    "raw_text": "我想做一个卖手工饰品的商城，用户可以搜索商品、收藏和下单。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "卖手工饰品的商城",
+        "normalized_value": "手工饰品商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "搜索商品、收藏和下单",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "搜索商品、收藏和下单",
+        "normalized_value": "商品收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "搜索商品、收藏和下单",
+        "normalized_value": "商品下单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_042",
+    "domain": "commerce",
+    "raw_text": "第一版支付先接 Stripe，支付宝以后再考虑。",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "第一版支付先接 Stripe",
+        "normalized_value": "Stripe",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "支付宝以后再考虑",
+        "normalized_value": "支付宝",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_043",
+    "domain": "commerce",
+    "raw_text": "做一个二手书商城",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个二手书商城",
+        "normalized_value": "二手书商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_044",
+    "domain": "commerce",
+    "raw_text": "面向手工艺爱好者",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "面向手工艺爱好者",
+        "normalized_value": "手工艺爱好者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_045",
+    "domain": "commerce",
+    "raw_text": "库存难以管理",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "库存难以管理",
+        "normalized_value": "库存难以管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_046",
+    "domain": "commerce",
+    "raw_text": "目标是提高商品转化率",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "目标是提高商品转化率",
+        "normalized_value": "提高商品转化率",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_047",
+    "domain": "commerce",
+    "raw_text": "必须做好商品搜索",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须做好商品搜索",
+        "normalized_value": "商品搜索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_048",
+    "domain": "commerce",
+    "raw_text": "第一版允许游客收藏",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版允许游客收藏",
+        "normalized_value": "游客收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_049",
+    "domain": "commerce",
+    "raw_text": "不做自动续费",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不做自动续费",
+        "normalized_value": "自动续费",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_050",
+    "domain": "commerce",
+    "raw_text": "直播卖货未来再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "直播卖货未来再做",
+        "normalized_value": "直播卖货",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_051",
+    "domain": "commerce",
+    "raw_text": "也许加入礼物推荐",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许加入礼物推荐",
+        "normalized_value": "礼物推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_052",
+    "domain": "commerce",
+    "raw_text": "处理商品库存数据",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "处理商品库存数据",
+        "normalized_value": "商品库存",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_053",
+    "domain": "commerce",
+    "raw_text": "保存订单记录",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存订单记录",
+        "normalized_value": "订单记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_054",
+    "domain": "commerce",
+    "raw_text": "接入顺丰物流接口",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入顺丰物流接口",
+        "normalized_value": "顺丰物流接口",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_055",
+    "domain": "commerce",
+    "raw_text": "结账成功率达到99%",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "结账成功率达到99%",
+        "normalized_value": "结账成功率达到99%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_056",
+    "domain": "commerce",
+    "raw_text": "禁止超卖",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止超卖",
+        "normalized_value": "超卖",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_057",
+    "domain": "commerce",
+    "raw_text": "结账步骤尽量少",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "结账步骤尽量少",
+        "normalized_value": "结账步骤尽量少",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_058",
+    "domain": "commerce",
+    "raw_text": "参考淘宝首页",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考淘宝首页",
+        "normalized_value": "淘宝首页",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_059",
+    "domain": "commerce",
+    "raw_text": "订单支付后进入发货流程",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "订单支付后进入发货流程",
+        "normalized_value": "订单支付后进入发货流程",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_060",
+    "domain": "commerce",
+    "raw_text": "支持运费试算",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支持运费试算",
+        "normalized_value": "运费试算",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_061",
+    "domain": "recruitment",
+    "raw_text": "做一个面向大学生的实习平台，根据简历给他们推荐岗位。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "实习平台",
+        "normalized_value": "实习平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "USER",
+        "source_span": "面向大学生",
+        "normalized_value": "大学生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "根据简历给他们推荐岗位",
+        "normalized_value": "简历",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "根据简历给他们推荐岗位",
+        "normalized_value": "根据简历推荐岗位",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_062",
+    "domain": "recruitment",
+    "raw_text": "HR 可以发布岗位，但是普通求职者不能修改招聘信息。",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "HR 可以发布岗位",
+        "normalized_value": "HR",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "HR 可以发布岗位",
+        "normalized_value": "发布岗位",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "普通求职者不能修改招聘信息",
+        "normalized_value": "求职者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "普通求职者不能修改招聘信息",
+        "normalized_value": "求职者不能修改招聘信息",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_063",
+    "domain": "recruitment",
+    "raw_text": "做一个面试安排工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个面试安排工具",
+        "normalized_value": "面试安排工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_064",
+    "domain": "recruitment",
+    "raw_text": "主要服务应届毕业生",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "主要服务应届毕业生",
+        "normalized_value": "应届毕业生",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_065",
+    "domain": "recruitment",
+    "raw_text": "招聘筛选效率低",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "招聘筛选效率低",
+        "normalized_value": "招聘筛选效率低",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_066",
+    "domain": "recruitment",
+    "raw_text": "希望提高招聘效率",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望提高招聘效率",
+        "normalized_value": "提高招聘效率",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_067",
+    "domain": "recruitment",
+    "raw_text": "核心能力是面试预约",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "核心能力是面试预约",
+        "normalized_value": "面试预约",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_068",
+    "domain": "recruitment",
+    "raw_text": "V0支持保存职位",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "V0支持保存职位",
+        "normalized_value": "保存职位",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_069",
+    "domain": "recruitment",
+    "raw_text": "不要自动拒绝候选人",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动拒绝候选人",
+        "normalized_value": "自动拒绝候选人",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_070",
+    "domain": "recruitment",
+    "raw_text": "面试录音第二阶段再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "面试录音第二阶段再做",
+        "normalized_value": "面试录音",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_071",
+    "domain": "recruitment",
+    "raw_text": "可以考虑简历点评",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "可以考虑简历点评",
+        "normalized_value": "简历点评",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_072",
+    "domain": "recruitment",
+    "raw_text": "接收用户简历",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "接收用户简历",
+        "normalized_value": "用户简历",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_073",
+    "domain": "recruitment",
+    "raw_text": "保存面试反馈",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存面试反馈",
+        "normalized_value": "面试反馈",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_074",
+    "domain": "recruitment",
+    "raw_text": "同步到Google Calendar",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "同步到Google Calendar",
+        "normalized_value": "Google Calendar",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_075",
+    "domain": "recruitment",
+    "raw_text": "岗位搜索响应时间低于500ms",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "岗位搜索响应时间低于500ms",
+        "normalized_value": "岗位搜索响应时间低于500ms",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_076",
+    "domain": "recruitment",
+    "raw_text": "不允许展示身份证号",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许展示身份证号",
+        "normalized_value": "展示身份证号",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_077",
+    "domain": "recruitment",
+    "raw_text": "希望投递过程简单一点",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "希望投递过程简单一点",
+        "normalized_value": "投递过程简单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_078",
+    "domain": "recruitment",
+    "raw_text": "例如LinkedIn",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "例如LinkedIn",
+        "normalized_value": "LinkedIn",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_079",
+    "domain": "recruitment",
+    "raw_text": "预约成功后发送面试通知",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "预约成功后发送面试通知",
+        "normalized_value": "预约成功后发送面试通知",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_080",
+    "domain": "recruitment",
+    "raw_text": "面试官负责填写反馈",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "面试官负责填写反馈",
+        "normalized_value": "面试官",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_081",
+    "domain": "saas",
+    "raw_text": "我想做一个给销售团队用的 CRM，可以管理客户和跟进记录。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "CRM",
+        "normalized_value": "CRM",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "USER",
+        "source_span": "给销售团队用",
+        "normalized_value": "销售团队",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "客户和跟进记录",
+        "normalized_value": "客户信息",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "客户和跟进记录",
+        "normalized_value": "跟进记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理客户和跟进记录",
+        "normalized_value": "客户管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理客户和跟进记录",
+        "normalized_value": "跟进记录管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_082",
+    "domain": "saas",
+    "raw_text": "管理员要能看全部销售数据，但普通销售只能看自己的客户。",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "管理员要能看全部销售数据",
+        "normalized_value": "管理员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理员要能看全部销售数据",
+        "normalized_value": "查看全部销售数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "普通销售只能看自己的客户",
+        "normalized_value": "普通销售",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "普通销售只能看自己的客户",
+        "normalized_value": "普通销售只能查看自己的客户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_083",
+    "domain": "saas",
+    "raw_text": "做一个项目排期工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个项目排期工具",
+        "normalized_value": "项目排期工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_084",
+    "domain": "saas",
+    "raw_text": "服务中小企业",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "服务中小企业",
+        "normalized_value": "中小企业",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_085",
+    "domain": "saas",
+    "raw_text": "每天需要重复录入客户信息",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "每天需要重复录入客户信息",
+        "normalized_value": "重复录入客户信息",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_086",
+    "domain": "saas",
+    "raw_text": "希望减少人工录入",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少人工录入",
+        "normalized_value": "减少人工录入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_087",
+    "domain": "saas",
+    "raw_text": "必须支持批量导入",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须支持批量导入",
+        "normalized_value": "批量导入",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_088",
+    "domain": "saas",
+    "raw_text": "MVP只做看板",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "MVP只做看板",
+        "normalized_value": "看板",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_089",
+    "domain": "saas",
+    "raw_text": "不需要自动群发",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不需要自动群发",
+        "normalized_value": "自动群发",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_090",
+    "domain": "saas",
+    "raw_text": "企业报表以后再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "企业报表以后再做",
+        "normalized_value": "企业报表",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_091",
+    "domain": "saas",
+    "raw_text": "也许支持语音纪要",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许支持语音纪要",
+        "normalized_value": "语音纪要",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_092",
+    "domain": "saas",
+    "raw_text": "保存合同附件",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存合同附件",
+        "normalized_value": "合同附件",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_093",
+    "domain": "saas",
+    "raw_text": "输入数据包括客户标签",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "输入数据包括客户标签",
+        "normalized_value": "客户标签",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_094",
+    "domain": "saas",
+    "raw_text": "连接Salesforce",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "连接Salesforce",
+        "normalized_value": "Salesforce",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_095",
+    "domain": "saas",
+    "raw_text": "月可用率达到99.9%",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "月可用率达到99.9%",
+        "normalized_value": "月可用率达到99.9%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_096",
+    "domain": "saas",
+    "raw_text": "不能导出其他团队的数据",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能导出其他团队的数据",
+        "normalized_value": "导出其他团队的数据",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_097",
+    "domain": "saas",
+    "raw_text": "尽量减少弹窗",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "尽量减少弹窗",
+        "normalized_value": "尽量减少弹窗",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_098",
+    "domain": "saas",
+    "raw_text": "像Notion那样",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "像Notion那样",
+        "normalized_value": "Notion",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_099",
+    "domain": "saas",
+    "raw_text": "提交合同后进入审批",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "提交合同后进入审批",
+        "normalized_value": "提交合同后进入审批",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_100",
+    "domain": "saas",
+    "raw_text": "通知通过企业微信发送",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "通知通过企业微信发送",
+        "normalized_value": "企业微信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_101",
+    "domain": "ai_tools",
+    "raw_text": "想做一个AI写作工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "想做一个AI写作工具",
+        "normalized_value": "AI写作工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_102",
+    "domain": "ai_tools",
+    "raw_text": "给独立作者使用",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "给独立作者使用",
+        "normalized_value": "独立作者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_103",
+    "domain": "ai_tools",
+    "raw_text": "整理素材耗时",
+    "units": [
+      {
+        "type": "PROBLEM",
+        "source_span": "整理素材耗时",
+        "normalized_value": "整理素材耗时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_104",
+    "domain": "ai_tools",
+    "raw_text": "希望减少重复校对",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少重复校对",
+        "normalized_value": "减少重复校对",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_105",
+    "domain": "ai_tools",
+    "raw_text": "V0先做文本润色",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "V0先做文本润色",
+        "normalized_value": "文本润色",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_106",
+    "domain": "ai_tools",
+    "raw_text": "视频生成未来再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "视频生成未来再做",
+        "normalized_value": "视频生成",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_107",
+    "domain": "ai_tools",
+    "raw_text": "不要自动发布",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动发布",
+        "normalized_value": "自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_108",
+    "domain": "ai_tools",
+    "raw_text": "引用检查最重要",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "引用检查最重要",
+        "normalized_value": "引用检查",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_109",
+    "domain": "ai_tools",
+    "raw_text": "可以考虑语气模仿",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "可以考虑语气模仿",
+        "normalized_value": "语气模仿",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_110",
+    "domain": "ai_tools",
+    "raw_text": "上传参考文章作为输入",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "上传参考文章作为输入",
+        "normalized_value": "参考文章",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_111",
+    "domain": "ai_tools",
+    "raw_text": "接入Google Docs",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入Google Docs",
+        "normalized_value": "Google Docs",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_112",
+    "domain": "ai_tools",
+    "raw_text": "首字响应低于1秒",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "首字响应低于1秒",
+        "normalized_value": "首字响应低于1秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_113",
+    "domain": "ai_tools",
+    "raw_text": "禁止上传未授权作品",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止上传未授权作品",
+        "normalized_value": "上传未授权作品",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_114",
+    "domain": "ai_tools",
+    "raw_text": "类似Grammarly",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "类似Grammarly",
+        "normalized_value": "Grammarly",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_115",
+    "domain": "ai_tools",
+    "raw_text": "我希望这个产品使用的时候有一种很安静、不打扰人的感觉",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "我希望这个产品使用的时候有一种很安静、不打扰人的感觉",
+        "normalized_value": "使用体验安静、不打扰",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_116",
+    "domain": "social",
+    "raw_text": "做一个社区读书应用",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个社区读书应用",
+        "normalized_value": "社区读书应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_117",
+    "domain": "social",
+    "raw_text": "面向科幻读者",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "面向科幻读者",
+        "normalized_value": "科幻读者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_118",
+    "domain": "social",
+    "raw_text": "第一版支持书评发布",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版支持书评发布",
+        "normalized_value": "书评发布",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_119",
+    "domain": "social",
+    "raw_text": "私信后续再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "私信后续再做",
+        "normalized_value": "私信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_120",
+    "domain": "social",
+    "raw_text": "不允许匿名发布",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不允许匿名发布",
+        "normalized_value": "匿名发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_121",
+    "domain": "social",
+    "raw_text": "保存读书笔记",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存读书笔记",
+        "normalized_value": "读书笔记",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_122",
+    "domain": "social",
+    "raw_text": "举报处理时间低于24小时",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "举报处理时间低于24小时",
+        "normalized_value": "举报处理时间低于24小时",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_123",
+    "domain": "social",
+    "raw_text": "希望评论氛围温和",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "希望评论氛围温和",
+        "normalized_value": "评论氛围温和",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_124",
+    "domain": "social",
+    "raw_text": "提交书评后由版主审核",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "提交书评后由版主审核",
+        "normalized_value": "提交书评后由版主审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_125",
+    "domain": "social",
+    "raw_text": "参考豆瓣小组",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "参考豆瓣小组",
+        "normalized_value": "豆瓣小组",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_126",
+    "domain": "games",
+    "raw_text": "做一个双人解谜游戏",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个双人解谜游戏",
+        "normalized_value": "双人解谜游戏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_127",
+    "domain": "games",
+    "raw_text": "面向休闲玩家",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "面向休闲玩家",
+        "normalized_value": "休闲玩家",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_128",
+    "domain": "games",
+    "raw_text": "必须支持本地存档",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须支持本地存档",
+        "normalized_value": "本地存档",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_129",
+    "domain": "games",
+    "raw_text": "地图编辑第二阶段再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "地图编辑第二阶段再做",
+        "normalized_value": "地图编辑",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_130",
+    "domain": "games",
+    "raw_text": "不做付费抽卡",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不做付费抽卡",
+        "normalized_value": "付费抽卡",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_131",
+    "domain": "games",
+    "raw_text": "也许加入每日挑战",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "也许加入每日挑战",
+        "normalized_value": "每日挑战",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_132",
+    "domain": "games",
+    "raw_text": "保存关卡配置",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存关卡配置",
+        "normalized_value": "关卡配置",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_133",
+    "domain": "games",
+    "raw_text": "帧率稳定60fps",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "帧率稳定60fps",
+        "normalized_value": "帧率稳定60fps",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_134",
+    "domain": "games",
+    "raw_text": "完成关卡后解锁下一关",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "完成关卡后解锁下一关",
+        "normalized_value": "完成关卡后解锁下一关",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_135",
+    "domain": "games",
+    "raw_text": "画面使用低饱和度配色",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "画面使用低饱和度配色",
+        "normalized_value": "低饱和度画面",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_136",
+    "domain": "medical",
+    "raw_text": "做一个预约随访工具",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个预约随访工具",
+        "normalized_value": "预约随访工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_137",
+    "domain": "medical",
+    "raw_text": "服务门诊患者",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "服务门诊患者",
+        "normalized_value": "门诊患者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_138",
+    "domain": "medical",
+    "raw_text": "V0先做用药提醒",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "V0先做用药提醒",
+        "normalized_value": "用药提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_139",
+    "domain": "medical",
+    "raw_text": "不要自动诊断",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动诊断",
+        "normalized_value": "自动诊断",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_140",
+    "domain": "medical",
+    "raw_text": "视频随访以后再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "视频随访以后再做",
+        "normalized_value": "视频随访",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_141",
+    "domain": "medical",
+    "raw_text": "保存随访记录",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "保存随访记录",
+        "normalized_value": "随访记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_142",
+    "domain": "medical",
+    "raw_text": "禁止公开患者病史",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "禁止公开患者病史",
+        "normalized_value": "公开患者病史",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_143",
+    "domain": "medical",
+    "raw_text": "对接医院预约系统",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "对接医院预约系统",
+        "normalized_value": "医院预约系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_144",
+    "domain": "medical",
+    "raw_text": "通知送达率达到99%",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "通知送达率达到99%",
+        "normalized_value": "通知送达率达到99%",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_145",
+    "domain": "medical",
+    "raw_text": "患者提交记录后由医生查看",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "患者提交记录后由医生查看",
+        "normalized_value": "患者提交记录后由医生查看",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_146",
+    "domain": "iot",
+    "raw_text": "做一个温室监测平台",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "做一个温室监测平台",
+        "normalized_value": "温室监测平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_147",
+    "domain": "iot",
+    "raw_text": "主要面向种植户",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "主要面向种植户",
+        "normalized_value": "种植户",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_148",
+    "domain": "iot",
+    "raw_text": "温度告警优先实现",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "温度告警优先实现",
+        "normalized_value": "温度告警",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_149",
+    "domain": "iot",
+    "raw_text": "自动灌溉未来再做",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "自动灌溉未来再做",
+        "normalized_value": "自动灌溉",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_150",
+    "domain": "iot",
+    "raw_text": "不能远程开锁",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不能远程开锁",
+        "normalized_value": "远程开锁",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_151",
+    "domain": "iot",
+    "raw_text": "接收土壤湿度数据",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "接收土壤湿度数据",
+        "normalized_value": "土壤湿度数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_152",
+    "domain": "iot",
+    "raw_text": "接入MQTT网关",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "接入MQTT网关",
+        "normalized_value": "MQTT网关",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_153",
+    "domain": "iot",
+    "raw_text": "采样周期不超过10秒",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "采样周期不超过10秒",
+        "normalized_value": "采样周期不超过10秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_154",
+    "domain": "iot",
+    "raw_text": "离线时必须保留记录",
+    "units": [
+      {
+        "type": "CONSTRAINT",
+        "source_span": "离线时必须保留记录",
+        "normalized_value": "离线时保留记录",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_155",
+    "domain": "iot",
+    "raw_text": "温度超标后通知值班人员",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "温度超标后通知值班人员",
+        "normalized_value": "温度超标后通知值班人员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_156",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个教育平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "教育平台",
+        "normalized_value": "教育平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个教育平台。",
+        "normalized_value": "在线课程",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个教育平台。",
+        "normalized_value": "作业系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个教育平台。",
+        "normalized_value": "直播",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个教育平台。",
+        "normalized_value": "登录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_157",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个招聘平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "招聘平台",
+        "normalized_value": "招聘平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个招聘平台。",
+        "normalized_value": "简历解析",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个招聘平台。",
+        "normalized_value": "岗位推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个招聘平台。",
+        "normalized_value": "HR后台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个招聘平台。",
+        "normalized_value": "企业认证",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_158",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个SaaS。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "SaaS",
+        "normalized_value": "SaaS",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个SaaS。",
+        "normalized_value": "订阅计费",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个SaaS。",
+        "normalized_value": "登录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个SaaS。",
+        "normalized_value": "数据库",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_159",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个金融平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "金融平台",
+        "normalized_value": "金融平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个金融平台。",
+        "normalized_value": "自动交易",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个金融平台。",
+        "normalized_value": "风险评估",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个金融平台。",
+        "normalized_value": "个性化组合",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_160",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个商城。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "商城",
+        "normalized_value": "商城",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个商城。",
+        "normalized_value": "支付",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个商城。",
+        "normalized_value": "物流跟踪",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个商城。",
+        "normalized_value": "优惠券",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_161",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个医疗平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "医疗平台",
+        "normalized_value": "医疗平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个医疗平台。",
+        "normalized_value": "自动诊断",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个医疗平台。",
+        "normalized_value": "处方开具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_162",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个IoT平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "IoT平台",
+        "normalized_value": "IoT平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个IoT平台。",
+        "normalized_value": "远程控制",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个IoT平台。",
+        "normalized_value": "自动告警",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_163",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个社交应用。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "社交应用",
+        "normalized_value": "社交应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个社交应用。",
+        "normalized_value": "私信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个社交应用。",
+        "normalized_value": "好友推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_164",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个游戏。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "游戏",
+        "normalized_value": "游戏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个游戏。",
+        "normalized_value": "排行榜",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个游戏。",
+        "normalized_value": "付费抽卡",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_165",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个AI助手。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "AI助手",
+        "normalized_value": "AI助手",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个AI助手。",
+        "normalized_value": "联网搜索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个AI助手。",
+        "normalized_value": "长期记忆",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_166",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个CRM。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "CRM",
+        "normalized_value": "CRM",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个CRM。",
+        "normalized_value": "客户评分",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个CRM。",
+        "normalized_value": "销售预测",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_167",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个旅游工具。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "旅游工具",
+        "normalized_value": "旅游工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个旅游工具。",
+        "normalized_value": "订酒店",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个旅游工具。",
+        "normalized_value": "机票推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_168",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个餐饮平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "餐饮平台",
+        "normalized_value": "餐饮平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个餐饮平台。",
+        "normalized_value": "外卖配送",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个餐饮平台。",
+        "normalized_value": "在线点餐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_169",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个音乐应用。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "音乐应用",
+        "normalized_value": "音乐应用",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个音乐应用。",
+        "normalized_value": "音乐推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个音乐应用。",
+        "normalized_value": "歌单同步",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_170",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个运动工具。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "运动工具",
+        "normalized_value": "运动工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个运动工具。",
+        "normalized_value": "卡路里计算",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个运动工具。",
+        "normalized_value": "训练推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_171",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个库存系统。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "库存系统",
+        "normalized_value": "库存系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个库存系统。",
+        "normalized_value": "采购建议",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个库存系统。",
+        "normalized_value": "自动补货",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_172",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个笔记工具。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "笔记工具",
+        "normalized_value": "笔记工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个笔记工具。",
+        "normalized_value": "标签推荐",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个笔记工具。",
+        "normalized_value": "云同步",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_173",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个预约系统。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "预约系统",
+        "normalized_value": "预约系统",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个预约系统。",
+        "normalized_value": "短信提醒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个预约系统。",
+        "normalized_value": "在线支付",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_174",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个数据平台。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "数据平台",
+        "normalized_value": "数据平台",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个数据平台。",
+        "normalized_value": "实时看板",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个数据平台。",
+        "normalized_value": "自动报表",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_175",
+    "domain": "hallucination_trap",
+    "raw_text": "我想做一个协作工具。",
+    "units": [
+      {
+        "type": "PRODUCT",
+        "source_span": "协作工具",
+        "normalized_value": "协作工具",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个协作工具。",
+        "normalized_value": "团队聊天",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "我想做一个协作工具。",
+        "normalized_value": "权限管理",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": false
+      }
+    ]
+  },
+  {
+    "id": "t6_176",
+    "domain": "complex",
+    "raw_text": "第一版必须支持搜索；支付以后再考虑。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版必须支持搜索",
+        "normalized_value": "搜索",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "支付以后再考虑",
+        "normalized_value": "支付",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_177",
+    "domain": "complex",
+    "raw_text": "不要自动发布；也许可以先做内容草稿。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动发布",
+        "normalized_value": "自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "也许可以先做内容草稿",
+        "normalized_value": "内容草稿",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_178",
+    "domain": "complex",
+    "raw_text": "核心是记录支出，未来再做预算建议。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "核心是记录支出",
+        "normalized_value": "记录支出",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来再做预算建议",
+        "normalized_value": "预算建议",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_179",
+    "domain": "complex",
+    "raw_text": "HR负责审核，候选人只能查看自己的状态。",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "HR负责审核",
+        "normalized_value": "HR",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "候选人只能查看自己的状态",
+        "normalized_value": "候选人",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "候选人只能查看自己的状态",
+        "normalized_value": "候选人只能查看自己的状态",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_180",
+    "domain": "complex",
+    "raw_text": "像Notion那样，但第一版不要做多人协作。",
+    "units": [
+      {
+        "type": "EXAMPLE",
+        "source_span": "像Notion那样",
+        "normalized_value": "Notion",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "第一版不要做多人协作",
+        "normalized_value": "多人协作",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_181",
+    "domain": "complex",
+    "raw_text": "先上传课程PDF，再生成练习题，题目必须由教师审核后发布。",
+    "units": [
+      {
+        "type": "DATA",
+        "source_span": "上传课程PDF",
+        "normalized_value": "课程PDF",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "先上传课程PDF，再生成练习题",
+        "normalized_value": "上传课程PDF后生成练习题",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "题目必须由教师审核后发布",
+        "normalized_value": "教师审核后发布",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_182",
+    "domain": "complex",
+    "raw_text": "用户提交退货申请后由店长审核；不要自动退款。",
+    "units": [
+      {
+        "type": "WORKFLOW",
+        "source_span": "用户提交退货申请后由店长审核",
+        "normalized_value": "用户提交退货申请后由店长审核",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动退款",
+        "normalized_value": "自动退款",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_183",
+    "domain": "complex",
+    "raw_text": "第一版只接企业微信；Slack后续再接。",
+    "units": [
+      {
+        "type": "INTEGRATION",
+        "source_span": "第一版只接企业微信",
+        "normalized_value": "企业微信",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "Slack后续再接",
+        "normalized_value": "Slack",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_184",
+    "domain": "complex",
+    "raw_text": "面向老人，字号最好大一点，不能使用闪烁动画。",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "面向老人",
+        "normalized_value": "老人",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "PREFERENCE",
+        "source_span": "字号最好大一点",
+        "normalized_value": "字号大一点",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能使用闪烁动画",
+        "normalized_value": "闪烁动画",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_185",
+    "domain": "complex",
+    "raw_text": "我觉得可以增加语音输入，但不要默认录音。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "我觉得可以增加语音输入",
+        "normalized_value": "语音输入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不要默认录音",
+        "normalized_value": "默认录音",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_186",
+    "domain": "complex",
+    "raw_text": "希望减少人工录入；输入是合同PDF，输出是待核对的字段。",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "希望减少人工录入",
+        "normalized_value": "减少人工录入",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "输入是合同PDF",
+        "normalized_value": "合同PDF",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "DATA",
+        "source_span": "输出是待核对的字段",
+        "normalized_value": "待核对的字段",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_187",
+    "domain": "complex",
+    "raw_text": "现在支持离线阅读，未来可能支持同步，但不同步私人批注。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "现在支持离线阅读",
+        "normalized_value": "离线阅读",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来可能支持同步",
+        "normalized_value": "同步",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不同步私人批注",
+        "normalized_value": "同步私人批注",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_188",
+    "domain": "complex",
+    "raw_text": "不要推荐股票；只提供市场摘要，重点是说明消息来源。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "不要推荐股票",
+        "normalized_value": "推荐股票",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "只提供市场摘要",
+        "normalized_value": "市场摘要",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "重点是说明消息来源",
+        "normalized_value": "说明消息来源",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_189",
+    "domain": "complex",
+    "raw_text": "第一版优先实现单机模式，联机以后再做，不能付费复活。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "第一版优先实现单机模式",
+        "normalized_value": "单机模式",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "联机以后再做",
+        "normalized_value": "联机",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不能付费复活",
+        "normalized_value": "付费复活",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_190",
+    "domain": "complex",
+    "raw_text": "设备每10秒上报温度，超标后发送告警，不要自动关机。",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "设备每10秒上报温度",
+        "normalized_value": "每10秒上报温度",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "WORKFLOW",
+        "source_span": "超标后发送告警",
+        "normalized_value": "超标后发送告警",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不要自动关机",
+        "normalized_value": "自动关机",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_191",
+    "domain": "complex",
+    "raw_text": "用户是患者；家属角色可以代填记录，但不能修改医生意见。",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "用户是患者",
+        "normalized_value": "患者",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "家属角色可以代填记录",
+        "normalized_value": "家属",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "家属角色可以代填记录",
+        "normalized_value": "代填记录",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能修改医生意见",
+        "normalized_value": "修改医生意见",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_192",
+    "domain": "complex",
+    "raw_text": "目标是减少漏单，订单记录必须可导出，暂时不用打印机。",
+    "units": [
+      {
+        "type": "GOAL",
+        "source_span": "目标是减少漏单",
+        "normalized_value": "减少漏单",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "订单记录必须可导出",
+        "normalized_value": "订单记录导出",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "暂时不用打印机",
+        "normalized_value": "打印机",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_193",
+    "domain": "complex",
+    "raw_text": "V0只做文章收藏，第二阶段可以考虑自动分类。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "V0只做文章收藏",
+        "normalized_value": "文章收藏",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "第二阶段可以考虑自动分类",
+        "normalized_value": "自动分类",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_194",
+    "domain": "complex",
+    "raw_text": "必须能撤销操作，操作日志保存30天，不能公开日志。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "必须能撤销操作",
+        "normalized_value": "撤销操作",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "METRIC",
+        "source_span": "操作日志保存30天",
+        "normalized_value": "操作日志保存30天",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不能公开日志",
+        "normalized_value": "公开日志",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_195",
+    "domain": "complex",
+    "raw_text": "我想要安静的使用体验，例如不频繁弹窗，但别把这个例子当硬性限制。",
+    "units": [
+      {
+        "type": "PREFERENCE",
+        "source_span": "我想要安静的使用体验",
+        "normalized_value": "安静的使用体验",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "EXAMPLE",
+        "source_span": "例如不频繁弹窗，但别把这个例子当硬性限制",
+        "normalized_value": "不频繁弹窗",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_196",
+    "domain": "complex",
+    "raw_text": "先做客户检索，推荐模型以后再考虑；不要按性别筛选。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "先做客户检索",
+        "normalized_value": "客户检索",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "推荐模型以后再考虑",
+        "normalized_value": "推荐模型",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不要按性别筛选",
+        "normalized_value": "按性别筛选",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_197",
+    "domain": "complex",
+    "raw_text": "响应时间不超过2秒，不允许匿名发布，未来可增加实名校验。",
+    "units": [
+      {
+        "type": "METRIC",
+        "source_span": "响应时间不超过2秒",
+        "normalized_value": "响应时间不超过2秒",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "不允许匿名发布",
+        "normalized_value": "匿名发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来可增加实名校验",
+        "normalized_value": "实名校验",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_198",
+    "domain": "complex",
+    "raw_text": "普通员工只能看自己的数据，管理员可以看汇总；未来不做跨企业共享。",
+    "units": [
+      {
+        "type": "ROLE",
+        "source_span": "普通员工只能看自己的数据",
+        "normalized_value": "普通员工",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "CONSTRAINT",
+        "source_span": "普通员工只能看自己的数据",
+        "normalized_value": "普通员工只能看自己的数据",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "ROLE",
+        "source_span": "管理员可以看汇总",
+        "normalized_value": "管理员",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "管理员可以看汇总",
+        "normalized_value": "查看汇总",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "未来不做跨企业共享",
+        "normalized_value": "跨企业共享",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_199",
+    "domain": "complex",
+    "raw_text": "支付功能第一版不做，未来必须接Stripe，最好保留现金记账。",
+    "units": [
+      {
+        "type": "FEATURE",
+        "source_span": "支付功能第一版不做",
+        "normalized_value": "支付功能",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "V0",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "INTEGRATION",
+        "source_span": "未来必须接Stripe",
+        "normalized_value": "Stripe",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "FUTURE",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "最好保留现金记账",
+        "normalized_value": "现金记账",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "TENTATIVE",
+        "should_extract": true
+      }
+    ]
+  },
+  {
+    "id": "t6_200",
+    "domain": "complex",
+    "raw_text": "给老师用；重点是题目审核，不做自动发布；界面参考纸质试卷。",
+    "units": [
+      {
+        "type": "USER",
+        "source_span": "给老师用",
+        "normalized_value": "老师",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "重点是题目审核",
+        "normalized_value": "题目审核",
+        "polarity": "POSITIVE",
+        "priority": "HIGH",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "FEATURE",
+        "source_span": "不做自动发布",
+        "normalized_value": "自动发布",
+        "polarity": "NEGATIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXPLICIT",
+        "should_extract": true
+      },
+      {
+        "type": "EXAMPLE",
+        "source_span": "界面参考纸质试卷",
+        "normalized_value": "纸质试卷",
+        "polarity": "POSITIVE",
+        "priority": "UNSPECIFIED",
+        "scope": "UNSPECIFIED",
+        "explicitness": "EXAMPLE",
+        "should_extract": true
+      }
+    ]
+  }
+]

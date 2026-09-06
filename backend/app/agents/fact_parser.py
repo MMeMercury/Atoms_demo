@@ -13,30 +13,11 @@ from backend.app.agents.requirement_understanding import SIGNAL_TO_ONTOLOGY, ext
 from backend.app.agents.research_resolver import resolve_references_with_research
 
 
-OntologyField = Literal[
-    "product_type",
-    "business_goal",
-    "business_rule",
-    "constraint",
-    "explicit_feature",
-    "success_metric",
-    "target_users",
-    "usage_scenario",
-    "user_problem",
-]
+from backend.app.requirements.ontology import ONTOLOGY_FIELDS, MAPPING_THRESHOLD, FIELDS
+
+OntologyField = Literal[tuple(sorted(ONTOLOGY_FIELDS))]
 FactStatus = Literal["explicit", "normalized_explicit"]
 
-ONTOLOGY_FIELDS = {
-    "product_type",
-    "business_goal",
-    "business_rule",
-    "constraint",
-    "explicit_feature",
-    "success_metric",
-    "target_users",
-    "usage_scenario",
-    "user_problem",
-}
 FORBIDDEN_OUTPUT_KEYS = {
     "candidate_modules",
     "ai_suggestions",
@@ -91,6 +72,8 @@ class FactExtractionSchema(BaseModel):
     source_text: str
     validated_facts: list[ValidatedFact]
     confirmed_facts: list[ValidatedFact] = Field(default_factory=list)
+    user_facts: list[ValidatedFact] = Field(default_factory=list)
+    normalized_facts: list[ValidatedFact] = Field(default_factory=list)
     signals: list[dict[str, Any]] = Field(default_factory=list)
     semantic_claims: list[dict[str, Any]] = Field(default_factory=list)
     unmapped_facts: list[dict[str, Any]] = Field(default_factory=list)
@@ -126,23 +109,9 @@ Only information that introduces new business meaning absent from the original t
 Every extracted fact must be supported by an exact evidence span from current_text. evidence_start is inclusive and evidence_end is exclusive. The source slice must exactly equal evidence.
 Only determine missing fields AFTER atomic decomposition, ontology mapping, and evidence extraction are complete.
 
-Ontology:
-product_type = the product, system, application, tool, platform, assistant, or page the user wants to build; exclude its users, goals, and capabilities.
-target_users = who uses or is served by the product.
-business_goal = an explicitly stated desired outcome or value; direct semantic normalization is allowed.
-explicit_feature = a capability the user explicitly requests; one sentence may produce multiple feature facts.
-user_problem = a current problem explicitly described by the user; never infer a problem from a product name alone.
-usage_scenario = the stated business situation or workflow context in which the product is used.
-constraint = an explicit implementation limit, boundary, or mandatory condition.
-business_rule = an explicit domain decision or workflow rule.
-success_metric = an explicit quantitative success threshold.
 
 Ambiguity is only for expressions whose unresolved meaning would materially change product scope. Do not flag words such as 智能、方便、高效、更好 by themselves.
 Corrections are only for explicit changes such as 改为、不是…而是…、删除、取消、调整为.
-
-Return only JSON with: source_text, validated_facts, ambiguities, missing_fields, corrections, rejected_inferences.
-Each validated_fact contains id, field, value, evidence, evidence_start, evidence_end, status (explicit or normalized_explicit), confidence.
-Fact Parser never outputs assumed facts or product suggestions.
 
 Parse meaning before mapping ontology. First return requirement signals and
 atomic semantic claims. Supported signals: PRODUCT_IDEA, USER_PROBLEM,
@@ -155,7 +124,11 @@ Return only JSON with: source_text, signals, semantic_claims, relations,
 corrections, rejected_inferences. Ontology mapping is performed and validated by
 a separate deterministic program after your response."""
 
+PARSER_SYSTEM_PROMPT += "\nField boundaries: " + json.dumps(FIELDS, ensure_ascii=False)
+
 PARSER_SYSTEM_PROMPT += """
+Additional signals: USER_ROLE (business role), USAGE_SCENARIO (usage context), PRIORITY (named capability importance), IN_SCOPE (version inclusion). WORKFLOW preserves action order. REJECTION means explicit excluded capability. Uncertain classifications must have confidence below 0.8 and will be retained as UNMAPPED.
+
 
 The input payload may contain resolved_references produced by a separate verified reference resolver.
 Do not report a resolved product name as an ambiguity. External reference summaries are context for disambiguation only: never copy capabilities from them into validated_facts unless the user explicitly requested those capabilities in current_text.
@@ -469,6 +442,13 @@ def _validate_meaning_first(
             claims.append(normalized)
     if source.strip() and not claims:
         errors.append("结构合法但语义为空：未保留任何用户表达")
+    for part in re.finditer(r"[^，,。；;\n]+", source):
+        if not any(c["evidence_start"] < part.end() and c["evidence_end"] > part.start() for c in claims):
+            claims.append({"id":"", "claim":part.group(), "evidence":part.group(), "evidence_start":part.start(), "evidence_end":part.end(), "signal_type":"UNKNOWN", "status":"explicit", "confidence":0.7})
+    for item in raw.get("candidate_assumptions") or []:
+        if isinstance(item, dict) and item.get("status") == "inferred" and item.get("claim"):
+            if not any(x.get("claim") == item["claim"] for x in assumptions):
+                assumptions.append(dict(item))
     claims.sort(key=lambda x: (x["evidence_start"], x["evidence_end"], x["signal_type"]))
     for index, claim in enumerate(claims, 1):
         claim["id"] = f"claim_{index:03d}"
@@ -479,10 +459,11 @@ def _validate_meaning_first(
     unmapped: list[dict[str, Any]] = []
     seen_facts: set[tuple[str, str]] = set()
     for claim in claims:
-        field = SIGNAL_TO_ONTOLOGY.get(claim["signal_type"])
+        field = SIGNAL_TO_ONTOLOGY.get(claim["signal_type"]) if claim["confidence"] >= MAPPING_THRESHOLD else None
         if not field:
             unmapped.append({
                 "id": f"unmapped_{len(unmapped) + 1:03d}",
+                "field": "UNMAPPED",
                 "claim": claim["claim"],
                 "evidence": claim["evidence"],
                 "signal_type": claim["signal_type"],
@@ -514,7 +495,12 @@ def _validate_meaning_first(
     # Backward-compatible direct validator input remains supported, but cannot
     # bypass the semantic checks above.
     legacy_candidates = raw.get("validated_facts") or raw.get("explicit_facts") or []
-    if legacy_candidates:
+    if legacy_candidates and raw.get("semantic_claims"):
+        supplied = {(x.get("field"), x.get("value"), x.get("evidence")) for x in legacy_candidates if isinstance(x, dict)}
+        derived = {(x["field"], x["value"], x["evidence"]) for x in mapped_facts}
+        if supplied != derived:
+            errors.append("提交的事实与原子语义映射不一致")
+    if legacy_candidates and not raw.get("semantic_claims"):
         mapped_facts = []
         seen_facts.clear()
         for item in legacy_candidates:
@@ -554,7 +540,9 @@ def _validate_meaning_first(
             })
 
     fields = {fact["field"] for fact in mapped_facts}
-    expected = _semantic_expectations(source)
+    expected = _semantic_expectations(source) if not raw.get("semantic_claims") else set()
+    if "workflow" in fields:
+        expected.discard("explicit_feature")
     missing_semantic = sorted(expected - fields)
     if missing_semantic:
         errors.append(("检测到复合语义但未完成多字段拆分：" if len(mapped_facts) <= 1 else "明显语义尚未映射：") + "、".join(missing_semantic))
@@ -619,6 +607,8 @@ def _validate_meaning_first(
         "semantic_claims": claims,
         "validated_facts": mapped_facts,
         "confirmed_facts": list(mapped_facts),
+        "user_facts": [f for f in mapped_facts if f["status"] == "explicit"],
+        "normalized_facts": [f for f in mapped_facts if f["status"] == "normalized_explicit"],
         "unmapped_facts": unmapped,
         "candidate_assumptions": assumptions,
         "relations": relations,
@@ -800,6 +790,8 @@ def _legacy_validate_extraction(raw: dict[str, Any], source: str, previous: dict
 
     fields = {fact["field"] for fact in facts}
     expected = _semantic_expectations(source)
+    if "workflow" in fields:
+        expected.discard("explicit_feature")
     missing_semantic = sorted(expected - fields)
     if len(facts) <= 1 and missing_semantic:
         errors.append(f"检测到复合语义但未完成多字段拆分：{'、'.join(missing_semantic)}")

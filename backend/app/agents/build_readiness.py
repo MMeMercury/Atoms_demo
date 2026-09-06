@@ -239,6 +239,12 @@ def apply_build_readiness(
     previous_state: dict[str, Any] | None,
     round_number: int,
 ) -> dict[str, Any]:
+    # A proposal model may suggest capabilities, but cannot rewrite user facts.
+    facts = _facts_by_field(extraction)
+    state["confirmed_facts"] = [x["value"] for x in extraction.get("validated_facts") or [] if x.get("status") in {"explicit", "normalized_explicit"}]
+    state["target_users"] = facts.get("target_users", [])
+    for field in ("business_goal", "user_problem"):
+        state[field] = "；".join(facts.get(field, [])) or "尚未由用户明确表达"
     readiness, fact_counts = evaluate_build_readiness(extraction, state, previous_state, round_number)
     payload = readiness.model_dump()
     state["build_readiness"] = payload

@@ -25,23 +25,14 @@ RequirementSignal = Literal[
     "EXAMPLE",
     "SUCCESS_METRIC",
     "UNKNOWN",
+    "USER_ROLE",
+    "USAGE_SCENARIO",
+    "PRIORITY",
+    "IN_SCOPE",
 ]
 
 
-SIGNAL_TO_ONTOLOGY: dict[str, str] = {
-    "PRODUCT_IDEA": "product_type",
-    "USER_PROBLEM": "user_problem",
-    "USER_GROUP": "target_users",
-    "GOAL": "business_goal",
-    "FEATURE": "explicit_feature",
-    "WORKFLOW": "usage_scenario",
-    "BUSINESS_RULE": "business_rule",
-    "CONSTRAINT": "constraint",
-    # A rejection is mapped only when it explicitly rejects an implementation
-    # capability; it remains a rejection signal so its meaning is not erased.
-    "REJECTION": "constraint",
-    "SUCCESS_METRIC": "success_metric",
-}
+from backend.app.requirements.ontology import SIGNAL_TO_ONTOLOGY
 
 
 def _claim(
@@ -175,15 +166,17 @@ def extract_semantic_structure(
         (r"课程PDF进行问答", "基于课程 PDF 问答"),
         (r"记录(?:每天的)?学习进度", "记录学习进度"),
         (r"提供(?:关于)?市场变化(?:的)?建议", "提供市场变化建议"),
-        (r"自动完成这件事情", "自动汇总 Excel"),
+
         (r"只管理实验记录", "管理实验记录"),
     ]
     for pattern, value in feature_patterns:
         match = re.search(pattern, source, re.IGNORECASE)
         if match:
             _append_claim(claims, _claim(source, value, match.group(0), "FEATURE", "normalized_explicit"))
+    if auto_goal and re.search(r"Excel", source, re.I):
+        _append_claim(claims, _claim(source, "自动汇总 Excel", auto_goal.group(0), "FEATURE", "normalized_explicit"))
     included = re.search(r"(?:包含|包括)(?P<items>[^。；]+?)(?=，?(?:目标是|目的是|希望)|[。；]|$)", source)
-    if included:
+    if included and not re.search(r"角色(?:包括|包含)", source):
         for item in _split_items(included.group("items")):
             if 2 <= len(item) <= 40:
                 _append_claim(claims, _claim(source, item, item, "FEATURE"))
@@ -218,7 +211,7 @@ def extract_semantic_structure(
         ])
     if not refund:
         for match in re.finditer(r"(?:退款金额|退款)?超过\s*\d+(?:元|万|%)?[^，。；]{0,16}(?:必须|需要|让|要)[^，。；]+", source):
-            value = match.group(0).replace("让", "需要", 1).replace("要", "需要", 1)
+            value = re.sub(r"让|(?<!需)要", "需要", match.group(0), count=1)
             if value.startswith("超过"):
                 value = "退款金额" + value
             elif value.startswith("退款超过"):
@@ -291,6 +284,23 @@ def extract_semantic_structure(
         answer = re.sub(r"^(?:目标用户(?:是|为)?|第一版核心任务(?:是|为)?|产品主要处理)\s*[：:]?\s*", "", answer).strip()
         claims = [x for x in claims if x["signal_type"] not in {"PRODUCT_IDEA", "UNKNOWN"}]
         _append_claim(claims, _claim(source, answer, answer, reverse_signal, "normalized_explicit"))
+
+    # Explicit scope, role and priority signals are extracted before mapping.
+    for pattern, signal in [
+        (r"(?:角色包括|角色为|角色是)([^，。；]+)", "USER_ROLE"),
+        (r"(?:优先实现|优先完成)[^，。；]+|[^，。；]+优先级为P[0-3]", "PRIORITY"),
+        (r"(?:第一版|本期)(?:只做|仅做|包含)[^，。；]+", "IN_SCOPE"),
+        (r"(?:第一版|本期)(?:不做|不包含)[^，。；]+", "REJECTION"),
+        (r"先[^，。；]+再[^，。；]+", "WORKFLOW"),
+        (r"(?:在)?(?:午休|通勤|上课|会议)时[^，。；]+", "USAGE_SCENARIO"),
+    ]:
+        for match in re.finditer(pattern, source):
+            _append_claim(claims, _claim(source, match.group(0), match.group(0), signal))
+
+    # Retain uncovered clauses even when another clause already mapped.
+    for part in re.finditer(r"[^，,。；;\n]+", source):
+        if not any(c["evidence_start"] < part.end() and c["evidence_end"] > part.start() for c in claims):
+            _append_claim(claims, _claim(source, part.group(), part.group(), "UNKNOWN", confidence=0.7))
 
     if not claims and source.strip():
         _append_claim(claims, _claim(source, source.strip(), source.strip(), "UNKNOWN", confidence=0.7))

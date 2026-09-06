@@ -228,6 +228,33 @@ class UserIsolationTest(unittest.TestCase):
         self.assertIn("身份与权限：V0.1 不引入登录", prd)
         self.assertIn("V0.1范围", prd)
 
+    def test_global_intent_routes_without_starting_build(self):
+        for prompt,intent,workflow in [("设计一个课程管理工具","REQUIREMENT","REQUIREMENT_DISCOVERY"),("修复页面白屏","CODING","CODING_WORKSPACE"),("改一下","UNKNOWN","CLARIFICATION")]:
+            response=self.client_a.post("/api/intent/route",json={"prompt":prompt})
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.json()["primary_intent"],intent)
+            self.assertEqual(response.json()["workflow"],workflow)
+        chosen=self.client_a.post("/api/intent/route",json={"prompt":"改一下","selected_intent":"CODING"})
+        self.assertEqual(chosen.json()["primary_intent"],"CODING")
+
+    def test_global_intent_requires_auth_and_project_ownership(self):
+        with TestClient(self.client_a.app) as anonymous:
+            self.assertEqual(anonymous.post("/api/intent/route",json={"prompt":"写代码"}).status_code,401)
+        created=self.client_a.post("/api/projects",json={"title":"Router test","prompt":"任务工具"})
+        self.assertEqual(created.status_code,201)
+        project_id=created.json()["project"]["id"]
+        self.addCleanup(lambda: self.client_a.delete(f"/api/projects/{project_id}"))
+        denied=self.client_b.post("/api/intent/route",json={"prompt":"改一下","project_id":project_id})
+        self.assertEqual(denied.status_code,404)
+        with database_module.database() as connection:
+            connection.execute("UPDATE projects SET build_state='PREVIEW_READY', workspace_path='test-only' WHERE id=?",(project_id,))
+        routed=self.client_a.post("/api/intent/route",json={"prompt":"把背景换成蓝色","project_id":project_id})
+        self.assertEqual(routed.json()["primary_intent"],"CODING")
+        with database_module.database() as connection:
+            self.assertEqual(connection.execute("SELECT build_state FROM projects WHERE id=?",(project_id,)).fetchone()[0],"PREVIEW_READY")
+        invalid=self.client_a.post("/api/intent/route",json={"prompt":"   "})
+        self.assertEqual(invalid.status_code,422)
+
     def test_fact_parser_is_separate_and_programmatically_validated(self) -> None:
         prompt = "给运营人员使用的活动页，包含活动说明和报名入口"
         extracted = self.client_a.post(

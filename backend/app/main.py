@@ -20,7 +20,9 @@ from pydantic import BaseModel, Field
 from backend.app.agents.travel_agent import generate_trip_plan
 from backend.app.agents.app_builder import analyze_requirements, build_demo, generate_product_proposal, write_prd
 from backend.app.agents.fact_parser import extract_requirement_facts
-from backend.app.agents.agentic_generation import build_manager
+from backend.app.agents.global_intent_router import route_intent, RoutingContext, IntentRoute
+from typing import Literal
+from backend.app.agents.agentic_generation import build_manager, _browser_executable
 from backend.app.auth import JWT_SECRET, AuthUser, create_access_token, current_user, hash_password, verify_password
 from backend.app.database import database, initialize_database
 from backend.app.email_service import (
@@ -96,9 +98,21 @@ class AnalyzeRequest(BaseModel):
     round_number: int = Field(default=1, ge=1, le=100)
 
 
+class IntentRouteRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=5000, pattern=r"\S")
+    project_id: int | None = Field(default=None, ge=1)
+    selected_intent: Literal["REQUIREMENT", "CODING"] | None = None
+
+
 class FactExtractRequest(BaseModel):
     prompt: str = Field(min_length=3, max_length=5000)
     previous_extraction: dict[str, Any] = Field(default_factory=dict)
+
+
+class SemanticDecomposeRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=10000, pattern=r"\S")
+    use_verifier: bool = False
+    allow_external_processing: bool = Field(default=False, description="Explicit consent to send this text to the configured model provider.")
 
 
 class ProductProposalRequest(BaseModel):
@@ -548,6 +562,27 @@ def generation_analyze(request: AnalyzeRequest, _: AuthUser = Depends(current_us
         raise HTTPException(status_code=502, detail="需求分析 Agent 调用失败，请检查模型配置。") from exc
 
 
+@app.post("/api/intent/route", response_model=IntentRoute, tags=["AI 生成"])
+def global_intent_route(request: IntentRouteRequest, user: AuthUser = Depends(current_user)) -> IntentRoute:
+    context = RoutingContext()
+    if request.project_id is not None:
+        row = owned_project(request.project_id, user)
+        try:
+            state = json.loads(row["requirement_state"] or "{}")
+        except (ValueError, TypeError):
+            state = {}
+        if not isinstance(state, dict):
+            state = {}
+        raw_questions = state.get("questions")
+        questions = [q for q in raw_questions if isinstance(q, dict)] if isinstance(raw_questions, list) else []
+        context = RoutingContext(
+            has_workspace=row["build_state"] == "PREVIEW_READY" and bool(row["workspace_path"]),
+            requirement_question_pending=row["requirement_status"] == "clarifying" and bool(questions),
+            answer_options=[option for q in questions for option in (q.get("options") if isinstance(q.get("options"), list) else []) if isinstance(option, str)],
+        )
+    return route_intent(request.prompt, context, request.selected_intent)
+
+
 @app.post("/api/generation/extract", tags=["AI 生成"])
 def generation_extract(request: FactExtractRequest, _: AuthUser = Depends(current_user)) -> dict:
     try:
@@ -559,6 +594,17 @@ def generation_extract(request: FactExtractRequest, _: AuthUser = Depends(curren
         }
     except Exception as exc:
         raise HTTPException(status_code=502, detail="事实提取器调用失败，请稍后重试。") from exc
+
+
+@app.post("/api/requirements/decompose", tags=["AI 生成"])
+def semantic_decompose(request: SemanticDecomposeRequest, _: AuthUser = Depends(current_user)) -> dict:
+    from backend.app.requirements.decomposition.pipeline import decompose
+    from backend.app.requirements.decomposition.llm import LLMExtractor
+    from backend.app.config import settings
+    extractor = None
+    if request.allow_external_processing and settings.DEEPSEEK_API_KEY:
+        extractor = LLMExtractor(settings.DEEPSEEK_MODEL, settings.DEEPSEEK_API_KEY, settings.DEEPSEEK_BASE_URL)
+    return decompose(request.text, extractor, request.use_verifier).model_dump()
 
 
 @app.post("/api/generation/propose", tags=["AI 生成"])
@@ -728,8 +774,7 @@ def health_check() -> dict[str, Any]:
     except Exception as exc:
         checks["database"] = f"error: {exc}"
     checks["node"] = "ok" if (shutil.which("npm") or shutil.which("npm.cmd")) else "missing"
-    chrome_candidates = [shutil.which("chrome"), shutil.which("chromium"), shutil.which("chromium-browser"), "/usr/bin/chromium", "/usr/bin/chromium-browser", r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
-    checks["browser"] = "ok" if any(path and Path(path).is_file() for path in chrome_candidates) else "missing"
+    checks["browser"] = "ok" if _browser_executable() else "missing"
     try:
         GENERATED_ROOT.mkdir(parents=True, exist_ok=True)
         checks["generatedStorage"] = "ok" if os.access(GENERATED_ROOT, os.W_OK) else "read-only"

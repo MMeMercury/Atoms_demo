@@ -1,0 +1,274 @@
+[
+  {
+    "id": "case_01",
+    "text": "做一个任务管理工具",
+    "expected": [
+      {
+        "field": "product_type",
+        "value": "任务管理工具"
+      }
+    ]
+  },
+  {
+    "id": "case_02",
+    "text": "目标用户是大学生",
+    "expected": [
+      {
+        "field": "target_users",
+        "value": "大学生"
+      }
+    ]
+  },
+  {
+    "id": "case_03",
+    "text": "角色包括审批主管",
+    "expected": [
+      {
+        "field": "user_role",
+        "value": "角色包括审批主管"
+      }
+    ]
+  },
+  {
+    "id": "case_04",
+    "text": "手动汇总很麻烦",
+    "expected": [
+      {
+        "field": "user_problem",
+        "value": "手动汇总很麻烦"
+      }
+    ]
+  },
+  {
+    "id": "case_05",
+    "text": "目标是减少人工汇总工作",
+    "expected": [
+      {
+        "field": "business_goal",
+        "value": "减少人工汇总工作"
+      }
+    ]
+  },
+  {
+    "id": "case_06",
+    "text": "准确率达到90%",
+    "expected": [
+      {
+        "field": "success_metric",
+        "value": "准确率达到90%"
+      }
+    ]
+  },
+  {
+    "id": "case_07",
+    "text": "响应时间控制在2秒以内",
+    "expected": [
+      {
+        "field": "success_metric",
+        "value": "响应时间2秒以内"
+      }
+    ]
+  },
+  {
+    "id": "case_08",
+    "text": "支持添加任务",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "添加任务"
+      }
+    ]
+  },
+  {
+    "id": "case_09",
+    "text": "支持查看订单",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "查看订单"
+      }
+    ]
+  },
+  {
+    "id": "case_10",
+    "text": "支持上传文件",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "上传文件"
+      }
+    ]
+  },
+  {
+    "id": "case_11",
+    "text": "可以记录训练时长",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "记录训练时长"
+      }
+    ]
+  },
+  {
+    "id": "case_12",
+    "text": "可以查看本周训练记录",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "查看本周训练记录"
+      }
+    ]
+  },
+  {
+    "id": "case_13",
+    "text": "先上传文件再审核",
+    "expected": [
+      {
+        "field": "workflow",
+        "value": "先上传文件再审核"
+      }
+    ]
+  },
+  {
+    "id": "case_14",
+    "text": "通勤时查看消息",
+    "expected": [
+      {
+        "field": "usage_scenario",
+        "value": "通勤时查看消息"
+      }
+    ]
+  },
+  {
+    "id": "case_15",
+    "text": "必须使用React",
+    "expected": [
+      {
+        "field": "constraint",
+        "value": "必须使用React"
+      }
+    ]
+  },
+  {
+    "id": "case_16",
+    "text": "必须部署在内网",
+    "expected": [
+      {
+        "field": "constraint",
+        "value": "必须部署在内网"
+      }
+    ]
+  },
+  {
+    "id": "case_17",
+    "text": "退款超过500元需要主管审批",
+    "expected": [
+      {
+        "field": "business_rule",
+        "value": "退款金额超过500元需要主管审批"
+      }
+    ]
+  },
+  {
+    "id": "case_18",
+    "text": "优先实现任务创建",
+    "expected": [
+      {
+        "field": "priority",
+        "value": "优先实现任务创建"
+      }
+    ]
+  },
+  {
+    "id": "case_19",
+    "text": "导出报表优先级为P0",
+    "expected": [
+      {
+        "field": "priority",
+        "value": "导出报表优先级为P0"
+      }
+    ]
+  },
+  {
+    "id": "case_20",
+    "text": "第一版只做任务管理",
+    "expected": [
+      {
+        "field": "in_scope",
+        "value": "第一版只做任务管理"
+      }
+    ]
+  },
+  {
+    "id": "case_21",
+    "text": "第一版不做支付",
+    "expected": [
+      {
+        "field": "out_of_scope",
+        "value": "第一版不做支付"
+      }
+    ]
+  },
+  {
+    "id": "case_22",
+    "text": "不需要登录",
+    "expected": [
+      {
+        "field": "out_of_scope",
+        "value": "不需要登录"
+      }
+    ]
+  },
+  {
+    "id": "case_23",
+    "text": "不要数据库",
+    "expected": [
+      {
+        "field": "out_of_scope",
+        "value": "不要数据库"
+      }
+    ]
+  },
+  {
+    "id": "case_24",
+    "text": "像那种感觉",
+    "expected": [
+      {
+        "field": "UNMAPPED",
+        "value": "像那种感觉"
+      }
+    ]
+  },
+  {
+    "id": "case_25",
+    "text": "支持添加任务、查看任务并且删除任务",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "添加任务"
+      },
+      {
+        "field": "explicit_feature",
+        "value": "查看任务"
+      },
+      {
+        "field": "explicit_feature",
+        "value": "删除任务"
+      }
+    ]
+  },
+  {
+    "id": "case_26",
+    "text": "支持上传文件；像那种感觉",
+    "expected": [
+      {
+        "field": "explicit_feature",
+        "value": "上传文件"
+      },
+      {
+        "field": "UNMAPPED",
+        "value": "像那种感觉"
+      }
+    ]
+  }
+]
